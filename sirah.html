@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ms" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سيره — درجه 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efe2c8; --paper:#fbf5e8; --ink:#3a2d1f; --muted:#7a6a52;
+  --head:#8c3320; --acc:#17726a; --acc-soft:#dceeea;
+  --line:#d8c6a4; --chip:#f3e9d3; --chip-line:#cdb98f;
+  --ok:#1d7c3c; --ok-bg:#e2f2e5; --bad:#b3271e; --bad-bg:#f9e4e1;
+  --route:#b0532f; --seg-hollow:#efe2c8;
+}
+[data-theme="dark"]{
+  --bg:#121b26; --paper:#1b2836; --ink:#ecdfc4; --muted:#9d8f74;
+  --head:#f0dcb0; --acc:#4fd1c5; --acc-soft:#173a3c;
+  --line:#31465c; --chip:#223347; --chip-line:#3c5570;
+  --ok:#57c787; --ok-bg:#173226; --bad:#f08a80; --bad-bg:#3a1f1e;
+  --route:#4fd1c5; --seg-hollow:#121b26;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Naskh Arabic',serif;line-height:1.9;
+  background-image:radial-gradient(circle at 20% 0%, rgba(140,51,32,.05), transparent 45%);}
+h1,h2,h3,.brand{font-family:'Aref Ruqaa',serif;color:var(--head);line-height:1.6;margin:.2em 0 .35em}
+h2{font-size:1.45rem} h3{font-size:1.2rem;color:var(--acc)}
+.ayat{font-family:'Amiri',serif;font-size:1.5rem;line-height:2.4;text-align:center;color:var(--ink)}
+mark{background:var(--acc-soft);color:inherit;padding:0 .18em;border-radius:.3em}
+button{font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer}
+
+/* ── top bar ─────────────────────────────── */
+#topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--line);
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#brand{display:flex;align-items:center;justify-content:space-between;padding:.35rem .8rem 0}
+.brand{font-size:1.35rem;margin:0}
+#navtabs{display:flex;gap:.25rem;padding:.25rem .5rem .45rem;overflow-x:auto}
+.navtab{flex:1;min-height:46px;border:none;background:transparent;border-radius:.6rem .6rem 0 0;
+  font-family:'Aref Ruqaa',serif;font-size:1.12rem;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;padding:.2rem .6rem}
+.navtab.on{color:var(--head);border-bottom-color:var(--route);background:var(--acc-soft)}
+#themebtn{min-width:46px;min-height:40px;border:1.5px solid var(--line);border-radius:2rem;background:var(--chip);font-size:1.1rem}
+
+/* ── progress strip ──────────────────────── */
+#progress{background:var(--paper);border-bottom:1px dashed var(--line);padding:.45rem .8rem .55rem;font-size:.86rem}
+#progtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem}
+#progcount{font-weight:700;color:var(--head)}
+#progcorrect{color:var(--ok);font-weight:700}
+#savedline{color:var(--muted);font-size:.78rem}
+#segwrap{display:flex;gap:.65rem;margin-top:.35rem;flex-wrap:wrap}
+.segfasal{display:flex;gap:3px;align-items:center}
+.seglabel{font-size:.72rem;color:var(--muted);margin-inline-start:.15rem}
+.seg{width:13px;height:13px;transform:rotate(45deg);border:1.6px solid var(--route);
+  background:var(--seg-hollow);border-radius:2px;padding:0;cursor:pointer}
+.seg.part{background:var(--route);opacity:.35}
+.seg.full{background:var(--route);opacity:1}
+.seg.green{background:var(--ok);border-color:var(--ok);opacity:1}
+.seg.red{background:var(--bad);border-color:var(--bad);opacity:1}
+
+/* ── layout ──────────────────────────────── */
+main{max-width:760px;margin:0 auto;padding:0 .7rem 5rem}
+.fasaltabs{display:flex;gap:.35rem;overflow-x:auto;padding:.7rem .1rem .5rem;position:sticky;top:0;z-index:5}
+.ftab{min-height:44px;border:1.5px solid var(--line);background:var(--chip);border-radius:2rem;
+  padding:.15rem .85rem;white-space:nowrap;font-size:.95rem}
+.ftab.on{background:var(--head);border-color:var(--head);color:var(--paper);font-weight:700}
+[data-theme="dark"] .ftab.on{color:#121b26}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:1rem 1rem 1.1rem;margin:0 0 1.1rem;
+  box-shadow:0 1px 4px rgba(0,0,0,.05)}
+
+/* caravan route (signature) */
+.route{border:none;border-top:2px dashed var(--route);position:relative;margin:1.6rem 10% 1.6rem;opacity:.8}
+.route::after{content:'◆';position:absolute;top:-0.72rem;right:calc(50% - .5rem);color:var(--route);font-size:.8rem;background:var(--bg);padding:0 .3rem}
+.unithead{position:relative;padding-inline-start:1.15rem;margin-top:1.3rem}
+.unithead::before{content:'◆';color:var(--route);position:absolute;right:0;top:.1rem;font-size:.75rem}
+.unithead::after{content:'';position:absolute;right:.31rem;top:1.5rem;bottom:-.9rem;border-right:2px dashed var(--route);opacity:.45}
+
+/* ── notes ───────────────────────────────── */
+.dalil{background:var(--acc-soft);border:1.5px solid var(--acc);border-radius:1rem;padding:.9rem 1rem;margin:.3rem 0 1rem;text-align:center}
+.dalil .ref{color:var(--acc);font-weight:700;font-size:.9rem;margin:.35rem 0}
+.dalil .ms{font-size:.98rem;text-align:right}
+.dalil .src{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 .8rem;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:right;vertical-align:top}
+th{background:var(--chip);color:var(--head);font-weight:700}
+.isipenting li{margin-bottom:.35rem}
+.tipbox{background:var(--chip);border:1.5px dashed var(--route);border-radius:1rem;padding:.7rem 1rem;margin:.8rem 0}
+.tipbox h3{margin-top:0}
+/* mind map: nested tree */
+.mmap ul{list-style:none;padding-inline-start:1.1rem;margin:.2rem 0;border-right:2px solid var(--route);}
+.mmap>ul{border-right:none;padding-inline-start:0}
+.mmap li{position:relative;padding:.12rem .8rem .12rem 0;margin:0}
+.mmap li::before{content:'';position:absolute;right:0;top:.95rem;width:.65rem;border-top:2px solid var(--route)}
+.mmap>ul>li::before{display:none}
+.mmap .n0{font-family:'Aref Ruqaa',serif;font-size:1.15rem;color:var(--head)}
+.mmap .n1{color:var(--acc);font-weight:700}
+
+/* ── quiz ────────────────────────────────── */
+.qsec{background:var(--paper);border:1px solid var(--line);border-radius:1rem;margin:0 0 1.3rem;overflow:hidden}
+.qsechead{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;background:var(--chip);border-bottom:1px solid var(--line)}
+.qbadge{width:2rem;height:2rem;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--head);color:var(--paper);border-radius:50%;font-family:'Aref Ruqaa',serif;font-size:1.05rem}
+[data-theme="dark"] .qbadge{color:#121b26}
+.qsechead h3{margin:0;color:var(--head);font-size:1.1rem}
+.qbody{padding:.8rem .9rem .4rem}
+.q{border-bottom:1px dashed var(--line);padding:.55rem 0 .8rem;margin-bottom:.3rem}
+.q:last-child{border-bottom:none}
+.qtext{font-weight:500;margin-bottom:.45rem}
+.qno{color:var(--acc);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:.4rem}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{min-height:46px;text-align:right;border:1.5px solid var(--chip-line);background:var(--chip);
+  border-radius:.7rem;padding:.35rem .8rem;line-height:1.7}
+.opt.sel{border-color:var(--acc);background:var(--acc-soft);border-width:2.5px;font-weight:700}
+.opt.okmark{border-color:var(--ok);background:var(--ok-bg);border-width:2.5px}
+.opt.badmark{border-color:var(--bad);background:var(--bad-bg);border-width:2.5px}
+.locked .opt,.locked .chip,.locked .blank,.locked .binbox,.locked .word,.locked .slotchip{pointer-events:none;opacity:.92}
+.markline{margin-top:.4rem;font-weight:700}
+.markline.ok{color:var(--ok)} .markline.bad{color:var(--bad)}
+.fb{font-weight:400;font-size:.9rem;color:var(--muted)}
+.reveal{margin-top:.35rem;border:1.5px dashed var(--bad);background:transparent;color:var(--bad);
+  border-radius:.6rem;min-height:40px;padding:.2rem .8rem}
+.ansbox{margin-top:.45rem;background:var(--acc-soft);border:1.5px solid var(--acc);border-radius:.7rem;padding:.5rem .8rem;font-size:.95rem}
+.secfoot{display:flex;gap:.6rem;align-items:center;padding:.7rem .9rem 1rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.submitbtn{background:var(--acc);color:#fff;border:none;border-radius:.7rem;min-height:48px;padding:.3rem 1.3rem;font-weight:700;font-size:1.05rem}
+[data-theme="dark"] .submitbtn{color:#0d1620}
+.resetbtn{background:transparent;border:1.5px solid var(--line);border-radius:.7rem;min-height:48px;padding:.3rem 1rem}
+.score{font-family:'Aref Ruqaa',serif;font-size:1.3rem;color:var(--head);margin-inline-start:auto}
+.score.perfect{color:var(--ok)}
+/* fill blanks */
+.blank{display:inline-block;min-width:5.2rem;min-height:2rem;border-bottom:2.5px solid var(--acc);
+  background:var(--acc-soft);border-radius:.4rem .4rem 0 0;text-align:center;padding:0 .5rem;vertical-align:bottom;cursor:pointer;font-weight:700}
+.chip{min-height:44px;border:1.5px solid var(--chip-line);background:var(--chip);border-radius:2rem;padding:.15rem .85rem}
+.chip.used{opacity:.35;text-decoration:line-through}
+.chipbank{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+/* matching */
+.padangrid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.padL,.padR{min-height:52px;text-align:right;border:1.5px solid var(--chip-line);background:var(--chip);border-radius:.7rem;padding:.3rem .6rem;position:relative;font-size:.92rem;line-height:1.6}
+.padL.armed{border-color:var(--acc);border-width:2.5px;background:var(--acc-soft)}
+.pairno{position:absolute;top:-8px;left:-4px;background:var(--acc);color:#fff;border-radius:50%;
+  width:1.45rem;height:1.45rem;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .pairno{color:#0d1620}
+.padL.okmark,.padR.okmark{border-color:var(--ok);background:var(--ok-bg);border-width:2.5px}
+.padL.badmark,.padR.badmark{border-color:var(--bad);background:var(--bad-bg);border-width:2.5px}
+/* susun */
+.slotstrip{display:flex;gap:.4rem;flex-wrap:wrap;min-height:52px;border:1.5px dashed var(--acc);border-radius:.7rem;padding:.35rem .5rem;margin-top:.45rem;background:var(--acc-soft)}
+.slotchip{position:relative;min-height:44px;border:1.5px solid var(--acc);background:var(--paper);border-radius:.6rem;padding:.15rem 1.5rem .15rem .7rem}
+.slotchip .ordno{position:absolute;top:-8px;right:-6px;background:var(--head);color:var(--paper);border-radius:50%;width:1.4rem;height:1.4rem;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.slotstrip.okmark{border-color:var(--ok);background:var(--ok-bg)}
+.slotstrip.badmark{border-color:var(--bad);background:var(--bad-bg)}
+/* klasifikasi */
+.binwrap{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.binbox{border:1.5px dashed var(--chip-line);border-radius:.8rem;min-height:70px;padding:.4rem .5rem}
+.binbox.armedok{border-color:var(--acc)}
+.binname{font-weight:700;color:var(--head);font-size:.92rem;margin-bottom:.25rem;text-align:center}
+.binitems{display:flex;flex-wrap:wrap;gap:.3rem}
+.binbox .chip{font-size:.88rem;min-height:40px}
+.chip.okmark{border-color:var(--ok);background:var(--ok-bg);border-width:2.5px}
+.chip.badmark{border-color:var(--bad);background:var(--bad-bg);border-width:2.5px}
+.chip.armed{border-color:var(--acc);border-width:2.5px;background:var(--acc-soft)}
+/* kesan salah */
+.wordline{line-height:2.6}
+.word{display:inline-block;border-bottom:2px dotted transparent;border-radius:.35rem;padding:0 .15rem;cursor:pointer}
+.word.picked{background:var(--bad-bg);border-bottom:2.5px solid var(--bad);font-weight:700}
+.sublabel{font-size:.85rem;color:var(--muted);margin:.35rem 0 .2rem;font-weight:700}
+/* glossary */
+#glosearch{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:.8rem;background:var(--paper);
+  font-family:inherit;font-size:1rem;padding:.3rem .9rem;color:var(--ink)}
+.glositem{border-bottom:1px dashed var(--line);padding:.5rem 0}
+.gloterm{font-weight:700;color:var(--head);font-size:1.05rem}
+.glotag{font-size:.72rem;background:var(--chip);border:1px solid var(--chip-line);border-radius:2rem;padding:.05rem .55rem;color:var(--muted);margin-inline-start:.4rem;white-space:nowrap}
+/* timeline page */
+.tl{position:relative;padding-inline-start:1.4rem;margin:.4rem 0 .8rem}
+.tl::before{content:'';position:absolute;right:.35rem;top:.4rem;bottom:.4rem;border-right:2.5px dashed var(--route)}
+.tlitem{position:relative;padding:0 1rem .75rem 0}
+.tlitem::before{content:'◆';position:absolute;right:-1.28rem;top:.35rem;color:var(--route);font-size:.75rem;background:var(--bg)}
+.tldate{font-family:'Aref Ruqaa',serif;color:var(--head);font-size:1.02rem}
+.tldesc{font-size:.93rem}
+.wipebtn{display:block;margin:1.5rem auto .5rem;border:1.5px solid var(--bad);color:var(--bad);background:transparent;border-radius:.8rem;min-height:48px;padding:.3rem 1.5rem}
+footer{color:var(--muted);font-size:.75rem;text-align:center;padding:1rem;line-height:1.7}
+@media (min-width:560px){ .binwrap{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div id="brand"><h1 class="brand">سيره درجه 6 ◆ رحله علمو</h1><button id="themebtn" aria-label="توكر تيما">🌙</button></div>
+  <nav id="navtabs">
+    <button class="navtab on" data-page="nota">نوتا</button>
+    <button class="navtab" data-page="kuiz">كويز</button>
+    <button class="navtab" data-page="masa">ݢاريس ماس</button>
+    <button class="navtab" data-page="glos">ݢلوساري</button>
+  </nav>
+</header>
+<div id="progress">
+  <div id="progtop">
+    <span id="progcount"></span><span id="progcorrect" hidden></span><span id="savedline"></span>
+  </div>
+  <div id="segwrap"></div>
+</div>
+<main>
+  <section id="page-nota"><div class="fasaltabs" id="ftabs-nota"></div><div id="body-nota"></div></section>
+  <section id="page-kuiz" hidden><div class="fasaltabs" id="ftabs-kuiz"></div><div id="body-kuiz"></div></section>
+  <section id="page-masa" hidden><div id="body-masa"></div></section>
+  <section id="page-glos" hidden><div id="body-glos"></div></section>
+  <button id="wipebtn" class="wipebtn">ڤادم سموا جواڤن</button>
+  <footer>ايجاءن جاوي هندقله دسمق اوليه ڬورو / ايبو باڤ — ايجاءن بوليه بر‌بيذا مڠيكوت سكوله.<br>سومبر: بوكو تيك سيره درجه 6.</footer>
+</main>
+<script>
+/* ═══════════ ENGINE ═══════════ */
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+function seedrand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=(h<<13)|(h>>>19);}return function(){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return (h^(h>>>16))>>>0;};}
+function shuffled(arr,seed){const rnd=seedrand(seed);const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rnd()%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+const KEY='sirah_d6_v1', THEMEKEY='sirah_d6_theme';
+let S={ans:{},grade:{},t:null};
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&o.ans){S=o;}}}catch(e){}}
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}updateSavedLine();refreshProgress();}
+function updateSavedLine(){const el=$('#savedline');if(!el)return;if(S.t==null){el.textContent='';return;}const d=new Date(S.t);const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');el.textContent='دسيمڤن ڤد '+AR(hh)+':'+AR(mm);}
+const qKey=(f,s,q)=>f+'-'+s+'-'+q, sKey=(f,s)=>f+'-'+s;
+function getAns(f,s,q){const v=S.ans[qKey(f,s,q)];return v===undefined?null:v;}
+function setAns(f,s,q,v){if(v===null||v===undefined){delete S.ans[qKey(f,s,q)];}else{S.ans[qKey(f,s,q)]=v;}save();}
+/* answered / correct — explicit null & empty-string guards (bug #1) */
+function isAnswered(sec,item,v){
+  if(v===null||v===undefined||v==='')return false;
+  switch(sec.type){
+    case 'susun': return Array.isArray(v)&&v.length===item.steps.length;
+    case 'ks': return v&&typeof v==='object'&&v.k!=null&&v.k!==''&&v.s!=null&&v.s!=='';
+    case 'salah': return v&&typeof v==='object'&&v.w!=null&&v.r!=null&&v.r!=='';
+    case 'klas': return typeof v==='number';
+    default: return true;
+  }
+}
+function isCorrect(sec,item,v){
+  if(!isAnswered(sec,item,v))return false;
+  switch(sec.type){
+    case 'mcq': case 'kenal': case 'situasi': return v===item.ans;
+    case 'tf': return v===(item.ans?'b':'s');
+    case 'isi': return v===item.ans;
+    case 'padan': return v===item.rid;
+    case 'susun': return Array.isArray(v)&&v.length===item.steps.length&&v.every((x,i)=>x===i);
+    case 'ks': return v.k===item.ansK&&v.s===item.ansS;
+    case 'klas': return v===item.bin;
+    case 'salah': return v.w===item.wrong&&v.r===item.ansR;
+  }
+  return false;
+}
+function ansText(sec,item){
+  switch(sec.type){
+    case 'mcq': case 'kenal': case 'situasi': return item.opts.find(o=>o.id===item.ans).t;
+    case 'tf': return item.ans?'بتول':'ساله';
+    case 'isi': return item.ans;
+    case 'padan': return item.r;
+    case 'susun': return item.steps.join(' ← ');
+    case 'ks': return 'كسن: '+item.kesan.find(o=>o.id===item.ansK).t+' ◆ سبب: '+item.sebab.find(o=>o.id===item.ansS).t;
+    case 'klas': return sec.bins[item.bin];
+    case 'salah': return 'ڤركاتاءن ساله: «'+item.words[item.wrong]+'» — ݢنتي دڠن: «'+item.repl.find(o=>o.id===item.ansR).t+'»';
+  }
+  return '';
+}
+/* ── page nav ── */
+let curPage='nota', curF={nota:0,kuiz:0};
+function showPage(p){curPage=p;$$('.navtab').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  ['nota','kuiz','masa','glos'].forEach(x=>{$('#page-'+x).hidden=(x!==p);});
+  if(p==='nota')renderNota(curF.nota);
+  if(p==='kuiz')renderKuiz(curF.kuiz);
+}
+function buildFtabs(){['nota','kuiz'].forEach(pg=>{const wrap=$('#ftabs-'+pg);wrap.innerHTML='';
+  DATA.forEach((f,i)=>{const b=document.createElement('button');b.className='ftab';b.textContent='ڤلاجرن '+AR(i+1);b.title=f.nama;
+    b.addEventListener('click',()=>{curF[pg]=i;if(pg==='nota')renderNota(i);else renderKuiz(i);});wrap.appendChild(b);});});}
+function markFtabs(pg,i){$$('#ftabs-'+pg+' .ftab').forEach((b,j)=>b.classList.toggle('on',j===i));}
+/* ── notes ── */
+function renderNota(fi){markFtabs('nota',fi);const f=DATA[fi];const w=$('#body-nota');w.innerHTML='';
+  const card=document.createElement('div');card.className='card';
+  let h='<h2>ڤلاجرن '+AR(fi+1)+': '+f.nama+'</h2>';
+  h+='<div class="dalil"><div class="ayat">'+f.nota.dalil.ar+'</div><div class="ref">('+f.nota.dalil.ref+')</div><div class="ms">'+f.nota.dalil.ms+'</div>'+(f.nota.dalil.src?'<div class="src">'+f.nota.dalil.src+'</div>':'')+'</div>';
+  h+=f.nota.html;
+  card.innerHTML=h;w.appendChild(card);}
+/* ── quiz ── */
+function renderKuiz(fi){markFtabs('kuiz',fi);const f=DATA[fi];const w=$('#body-kuiz');w.innerHTML='';
+  f.kuiz.forEach((sec,si)=>{w.appendChild(buildSection(fi,si,sec));});
+  applyGradeState(fi);}
+function buildSection(fi,si,sec){
+  const el=document.createElement('div');el.className='qsec';el.id='sec-'+fi+'-'+si;
+  el.innerHTML='<div class="qsechead"><span class="qbadge">'+AR(si+1)+'</span><h3>'+sec.tajuk+'</h3></div>'+
+    '<div class="qbody"></div>'+
+    '<div class="secfoot"><button class="submitbtn">سمق جواڤن</button><button class="resetbtn">چوبا لاݢي</button><span class="score"></span></div>';
+  const body=el.querySelector('.qbody');
+  sec.items.forEach((item,qi)=>{body.appendChild(buildQ(fi,si,sec,qi,item));});
+  el.querySelector('.submitbtn').addEventListener('click',()=>gradeSection(fi,si));
+  el.querySelector('.resetbtn').addEventListener('click',()=>resetSection(fi,si));
+  return el;
+}
+function qShell(fi,si,qi,inner){
+  const d=document.createElement('div');d.className='q';d.id='q-'+fi+'-'+si+'-'+qi;
+  d.innerHTML='<div class="qtext"><span class="qno">'+AR(qi+1)+'.</span> </div>';
+  d.querySelector('.qtext').appendChild(inner.head);
+  inner.body.forEach(b=>d.appendChild(b));
+  const mk=document.createElement('div');mk.className='markline';mk.hidden=true;d.appendChild(mk);
+  const rv=document.createElement('button');rv.className='reveal';rv.textContent='تونجوق جواڤن';rv.hidden=true;d.appendChild(rv);
+  const ab=document.createElement('div');ab.className='ansbox';ab.hidden=true;d.appendChild(ab);
+  rv.addEventListener('click',()=>{const sec=DATA[fi].kuiz[si],item=sec.items[qi];
+    if(ab.hidden){ab.innerHTML=ansText(sec,item)+(item.fb?'<div class="fb">'+item.fb+'</div>':'');ab.hidden=false;rv.textContent='سمبوڽيكن جواڤن';}
+    else{ab.innerHTML='';ab.hidden=true;rv.textContent='تونجوق جواڤن';}});
+  return d;
+}
+function span(t,cls){const s=document.createElement('span');if(cls)s.className=cls;s.innerHTML=t;return s;}
+function optBtn(t,cls){const b=document.createElement('button');b.className=cls||'opt';b.innerHTML=t;return b;}
+function buildQ(fi,si,sec,qi,item){
+  const seed=KEY+fi+'-'+si+'-'+qi; const cur=getAns(fi,si,qi);
+  const head=span(''),body=[];
+  const pick=(v)=>{setAns(fi,si,qi,v);};
+  if(sec.type==='mcq'||sec.type==='kenal'||sec.type==='situasi'){
+    head.innerHTML=item.q;
+    const wrap=document.createElement('div');wrap.className='opts';
+    shuffled(item.opts,seed).forEach(o=>{const b=optBtn(o.t);b.dataset.oid=o.id;
+      if(cur===o.id)b.classList.add('sel');
+      b.addEventListener('click',()=>{wrap.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick(o.id);});
+      wrap.appendChild(b);});
+    body.push(wrap);
+  }
+  else if(sec.type==='tf'){
+    head.innerHTML=item.q;
+    const wrap=document.createElement('div');wrap.className='opts row';
+    [{id:'b',t:'بتول ✓'},{id:'s',t:'ساله ✗'}].forEach(o=>{const b=optBtn(o.t);b.dataset.oid=o.id;b.style.flex='1';
+      if(cur===o.id)b.classList.add('sel');
+      b.addEventListener('click',()=>{wrap.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick(o.id);});
+      wrap.appendChild(b);});
+    body.push(wrap);
+  }
+  else if(sec.type==='isi'){
+    head.innerHTML=item.pre+' <span class="blank" data-blank></span> '+item.post;
+    const blank=head.querySelector('.blank'); if(cur!=null&&cur!=='')blank.textContent=cur;
+    const bank=document.createElement('div');bank.className='chipbank';
+    shuffled(item.bank,seed).forEach(wd=>{const c=optBtn(wd,'chip');c.dataset.w=wd;c.draggable=true;
+      c.addEventListener('click',()=>{blank.textContent=wd;syncBank();pick(wd);});
+      c.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/plain',wd);});
+      bank.appendChild(c);});
+    blank.addEventListener('click',()=>{blank.textContent='';syncBank();pick(null);});
+    blank.addEventListener('dragover',ev=>ev.preventDefault());
+    blank.addEventListener('drop',ev=>{ev.preventDefault();const wd=ev.dataTransfer.getData('text/plain');if(wd){blank.textContent=wd;syncBank();pick(wd);}});
+    function syncBank(){bank.querySelectorAll('.chip').forEach(c=>c.classList.toggle('used',c.dataset.w===blank.textContent&&blank.textContent!==''));}
+    syncBank();
+    body.push(bank);
+  }
+  else if(sec.type==='susun'){
+    head.innerHTML=item.q;
+    const strip=document.createElement('div');strip.className='slotstrip';strip.setAttribute('data-strip','');
+    const bank=document.createElement('div');bank.className='chipbank';
+    const order=shuffled(item.steps.map((t,i)=>({t,i})),seed);
+    let chosen=Array.isArray(cur)?cur.slice():[];
+    function redraw(){
+      strip.innerHTML='';chosen.forEach((stepIdx,pos)=>{const sc=optBtn(item.steps[stepIdx]+'<span class="ordno">'+AR(pos+1)+'</span>','slotchip');
+        sc.addEventListener('click',()=>{chosen.splice(pos,1);commit();});strip.appendChild(sc);});
+      bank.querySelectorAll('.chip').forEach(c=>c.classList.toggle('used',chosen.includes(+c.dataset.i)));
+    }
+    function commit(){redraw();pick(chosen.length?chosen.slice():null);}
+    order.forEach(o=>{const c=optBtn(o.t,'chip');c.dataset.i=o.i;
+      c.addEventListener('click',()=>{if(!chosen.includes(o.i)){chosen.push(o.i);commit();}});bank.appendChild(c);});
+    redraw();
+    body.push(bank,span('<div class="sublabel">سوسونن كامو:</div>'),strip);
+  }
+  else if(sec.type==='padan'){
+    head.innerHTML=item.q||'ڤادنكن:';
+    const grid=document.createElement('div');grid.className='padangrid';
+    const L=optBtn(item.l,'padL'),R=optBtn('؟','padR');R.dataset.filled='';
+    const bank=document.createElement('div');bank.className='chipbank';
+    shuffled(sec.rights,seed+'r').forEach(r=>{const c=optBtn(r.t,'chip');c.dataset.rid=r.id;
+      c.addEventListener('click',()=>{R.innerHTML=r.t;R.dataset.filled=r.id;pick(r.id);});bank.appendChild(c);});
+    R.addEventListener('click',()=>{R.innerHTML='؟';R.dataset.filled='';pick(null);});
+    if(cur!=null&&cur!==''){const r=sec.rights.find(x=>x.id===cur);if(r){R.innerHTML=r.t;R.dataset.filled=r.id;}}
+    grid.appendChild(L);grid.appendChild(R);
+    body.push(grid,span('<div class="sublabel">ڤيليه معنى / ڤاسڠن يڠ بتول:</div>'),bank);
+  }
+  else if(sec.type==='ks'){
+    head.innerHTML=item.q;
+    const mk=(label,list,keyName,seedx)=>{const wrap=document.createElement('div');
+      wrap.appendChild(span('<div class="sublabel">'+label+'</div>'));
+      const opts=document.createElement('div');opts.className='opts';opts.dataset.grp=keyName;
+      shuffled(list,seed+seedx).forEach(o=>{const b=optBtn(o.t);b.dataset.oid=o.id;
+        const c=getAns(fi,si,qi);if(c&&c[keyName]===o.id)b.classList.add('sel');
+        b.addEventListener('click',()=>{opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+          const old=getAns(fi,si,qi)||{k:null,s:null};const nv={k:old.k,s:old.s};nv[keyName]=o.id;pick(nv);});
+        opts.appendChild(b);});
+      wrap.appendChild(opts);return wrap;};
+    body.push(mk('كسن:',item.kesan,'k','k'),mk('سبب:',item.sebab,'s','s'));
+  }
+  else if(sec.type==='klas'){
+    head.innerHTML=item.t;
+    const wrap=document.createElement('div');wrap.className='opts row';
+    shuffled(sec.bins.map((t,i)=>({t,i})),seed).forEach(o=>{const b=optBtn(o.t);b.dataset.bin=o.i;b.style.flex='1';
+      if(cur===o.i)b.classList.add('sel');
+      b.addEventListener('click',()=>{wrap.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick(o.i);});
+      wrap.appendChild(b);});
+    body.push(span('<div class="sublabel">'+ (sec.arah||'ڤيليه كومڤولن يڠ بتول:') +'</div>'),wrap);
+  }
+  else if(sec.type==='salah'){
+    head.innerHTML='چاري ڤركاتاءن يڠ <b>ساله</b> دان ݢنتيكنڽ:';
+    const line=document.createElement('div');line.className='wordline';
+    const replWrap=document.createElement('div');replWrap.className='chipbank';replWrap.hidden=true;
+    let st=(cur&&typeof cur==='object')?{w:cur.w,r:cur.r}:{w:null,r:null};
+    item.words.forEach((wd,wi)=>{const s=optBtn(wd,'word');s.dataset.wi=wi;
+      s.addEventListener('click',()=>{line.querySelectorAll('.word').forEach(x=>x.classList.remove('picked'));s.classList.add('picked');
+        st={w:wi,r:null};replWrap.hidden=false;replWrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('armed'));
+        pick(st);});
+      line.appendChild(s);line.appendChild(document.createTextNode(' '));});
+    shuffled(item.repl,seed).forEach(r=>{const c=optBtn(r.t,'chip');c.dataset.rid=r.id;
+      c.addEventListener('click',()=>{if(st.w==null)return;replWrap.querySelectorAll('.chip').forEach(x=>x.classList.remove('armed'));c.classList.add('armed');
+        st={w:st.w,r:r.id};pick(st);});
+      replWrap.appendChild(c);});
+    if(st.w!=null){line.querySelectorAll('.word')[st.w].classList.add('picked');replWrap.hidden=false;
+      if(st.r!=null){const c=replWrap.querySelector('[data-rid="'+st.r+'"]');if(c)c.classList.add('armed');}}
+    body.push(line,span('<div class="sublabel">ݢنتيكن دڠن:</div>'),replWrap);
+  }
+  return qShell(fi,si,qi,{head,body});
+}
+/* ── grading ── */
+function gradeSection(fi,si){
+  const sec=DATA[fi].kuiz[si];let score=0;const res={};
+  sec.items.forEach((item,qi)=>{const ok=isCorrect(sec,item,getAns(fi,si,qi));res[qi]=ok;if(ok)score++;});
+  S.grade[sKey(fi,si)]={score,res};save();
+  paintSection(fi,si);
+}
+function resetSection(fi,si){
+  const sec=DATA[fi].kuiz[si];
+  delete S.grade[sKey(fi,si)];
+  sec.items.forEach((item,qi)=>{delete S.ans[qKey(fi,si,qi)];});
+  save();
+  const old=document.getElementById('sec-'+fi+'-'+si);
+  if(old){const fresh=buildSection(fi,si,sec);old.replaceWith(fresh);}
+}
+function paintSection(fi,si){
+  const el=document.getElementById('sec-'+fi+'-'+si);if(!el)return;
+  const sec=DATA[fi].kuiz[si];const g=S.grade[sKey(fi,si)];
+  const scoreEl=el.querySelector('.score');const body=el.querySelector('.qbody');
+  /* clear marks first — classList only, never overwrite className (bug #4) */
+  body.classList.remove('locked');
+  el.querySelectorAll('.okmark,.badmark').forEach(x=>{x.classList.remove('okmark');x.classList.remove('badmark');});
+  el.querySelectorAll('.markline').forEach(x=>{x.hidden=true;x.textContent='';x.classList.remove('ok');x.classList.remove('bad');});
+  el.querySelectorAll('.reveal').forEach(x=>{x.hidden=true;x.textContent='تونجوق جواڤن';});
+  el.querySelectorAll('.ansbox').forEach(x=>{x.hidden=true;x.innerHTML='';});
+  if(!g){scoreEl.textContent='';scoreEl.classList.remove('perfect');return;}
+  body.classList.add('locked');
+  scoreEl.textContent=AR(g.score)+' / '+AR(sec.items.length);
+  scoreEl.classList.toggle('perfect',g.score===sec.items.length);
+  sec.items.forEach((item,qi)=>{
+    const qEl=document.getElementById('q-'+fi+'-'+si+'-'+qi);if(!qEl)return;
+    const ok=!!g.res[qi];const v=getAns(fi,si,qi);
+    /* mark ONLY the child's own choice */
+    const mark=(sel)=>{if(sel)sel.classList.add(ok?'okmark':'badmark');};
+    if(sec.type==='mcq'||sec.type==='kenal'||sec.type==='situasi'||sec.type==='tf'){
+      if(v!=null&&v!=='')mark(qEl.querySelector('.opt[data-oid="'+v+'"]'));
+    }else if(sec.type==='isi'){
+      mark(qEl.querySelector('.blank'));
+    }else if(sec.type==='padan'){
+      mark(qEl.querySelector('.padR'));mark(qEl.querySelector('.padL'));
+    }else if(sec.type==='susun'){
+      mark(qEl.querySelector('.slotstrip'));
+    }else if(sec.type==='ks'){
+      if(v&&v.k!=null)mark(qEl.querySelector('[data-grp="k"] .opt[data-oid="'+v.k+'"]'));
+      if(v&&v.s!=null)mark(qEl.querySelector('[data-grp="s"] .opt[data-oid="'+v.s+'"]'));
+    }else if(sec.type==='klas'){
+      if(typeof v==='number')mark(qEl.querySelector('.opt[data-bin="'+v+'"]'));
+    }else if(sec.type==='salah'){
+      if(v&&v.w!=null)mark(qEl.querySelectorAll('.word')[v.w]);
+      if(v&&v.r!=null)mark(qEl.querySelector('.chip[data-rid="'+v.r+'"]'));
+    }
+    const mk=qEl.querySelector('.markline');mk.hidden=false;
+    if(ok){mk.classList.add('ok');mk.innerHTML='✓ بتول'+(item.fb?' <span class="fb">— '+item.fb+'</span>':'');}
+    else{mk.classList.add('bad');mk.textContent='✗ ساله';qEl.querySelector('.reveal').hidden=false;}
+  });
+}
+function applyGradeState(fi){DATA[fi].kuiz.forEach((sec,si)=>{if(S.grade[sKey(fi,si)])paintSection(fi,si);});}
+/* ── progress ── */
+function refreshProgress(){
+  let answered=0,correct=0,anyGraded=false;
+  DATA.forEach((f,fi)=>f.kuiz.forEach((sec,si)=>{
+    const g=S.grade[sKey(fi,si)];if(g){anyGraded=true;correct+=g.score;}
+    sec.items.forEach((item,qi)=>{if(isAnswered(sec,item,getAns(fi,si,qi)))answered++;});
+  }));
+  $('#progcount').textContent='دجواب: '+AR(answered)+' / '+AR(TOTALQ);
+  const pc=$('#progcorrect');pc.hidden=!anyGraded;if(anyGraded)pc.textContent='بتول: '+AR(correct);
+  const wrap=$('#segwrap');wrap.innerHTML='';
+  DATA.forEach((f,fi)=>{const grp=document.createElement('span');grp.className='segfasal';
+    grp.appendChild(span('ڤ'+AR(fi+1),'seglabel'));
+    f.kuiz.forEach((sec,si)=>{
+      const g=S.grade[sKey(fi,si)];
+      let n=0;sec.items.forEach((item,qi)=>{if(isAnswered(sec,item,getAns(fi,si,qi)))n++;});
+      const b=document.createElement('button');b.className='seg';b.title='ڤلاجرن '+AR(fi+1)+' — بهاݢين '+AR(si+1);
+      if(g){b.classList.add(g.score===sec.items.length?'green':'red');}
+      else if(n===sec.items.length&&n>0){b.classList.add('full');}
+      else if(n>0){b.classList.add('part');}
+      b.addEventListener('click',()=>{curF.kuiz=fi;showPage('kuiz');
+        const t=document.getElementById('sec-'+fi+'-'+si);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+      grp.appendChild(b);});
+    wrap.appendChild(grp);});
+}
+/* ── glossary ── */
+function renderGlos(){
+  const w=$('#body-glos');w.innerHTML='';
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML='<h2>ݢلوساري</h2><input id="glosearch" type="search" placeholder="چاري ايستيله اتاو معنى…"><div class="fasaltabs" id="glofilter"></div><div id="glolist"></div>';
+  w.appendChild(card);
+  const filt=card.querySelector('#glofilter');let curFasal=-1;
+  const mk=(label,val)=>{const b=document.createElement('button');b.className='ftab'+(val===curFasal?' on':'');b.textContent=label;
+    b.addEventListener('click',()=>{curFasal=val;draw();filt.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));b.classList.add('on');});filt.appendChild(b);};
+  mk('سموا',-1);DATA.forEach((f,i)=>mk('ڤلاجرن '+AR(i+1),i));
+  const inp=card.querySelector('#glosearch'),list=card.querySelector('#glolist');
+  function draw(){const q=inp.value.trim();list.innerHTML='';
+    let found=0;
+    GLOS.forEach(g=>{if(curFasal>=0&&g.f!==curFasal)return;
+      if(q&&!(g.t.includes(q)||g.d.includes(q)))return;
+      found++;
+      const it=document.createElement('div');it.className='glositem';
+      it.innerHTML='<span class="gloterm">'+g.t+'</span><span class="glotag">ڤلاجرن '+AR(g.f+1)+'</span><div>'+g.d+'</div>';
+      list.appendChild(it);});
+    if(!found)list.innerHTML='<div style="color:var(--muted);padding:.8rem 0">تيادا ايستيله دجومڤاي.</div>';}
+  inp.addEventListener('input',draw);draw();
+}
+/* ── timeline ── */
+function renderMasa(){
+  const w=$('#body-masa');w.innerHTML='';
+  MASA.forEach(blk=>{const card=document.createElement('div');card.className='card';
+    let h='<h2>'+blk.h+'</h2>';if(blk.note)h+='<div style="font-size:.9rem;color:var(--muted)">'+blk.note+'</div>';
+    h+='<div class="tl">'+blk.items.map(it=>'<div class="tlitem"><div class="tldate">'+it.d+'</div><div class="tldesc">'+it.t+'</div></div>').join('')+'</div>';
+    card.innerHTML=h;w.appendChild(card);});
+}
+/* ── wipe & theme ── */
+function initChrome(){
+  $$('.navtab').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  $('#wipebtn').addEventListener('click',()=>{
+    if(confirm('ڤادم سموا جواڤن دان مركه؟ تيندقن اين تيدق بوليه دأوندور.')){
+      S={ans:{},grade:{},t:null};
+      try{localStorage.removeItem(KEY);}catch(e){}
+      updateSavedLine();refreshProgress();
+      renderNota(curF.nota);if(curPage==='kuiz')renderKuiz(curF.kuiz);
+      save();
+    }});
+  const tb=$('#themebtn');
+  function setTheme(t){document.documentElement.dataset.theme=t;tb.textContent=(t==='dark')?'☀️':'🌙';
+    try{localStorage.setItem(THEMEKEY,t);}catch(e){}}
+  tb.addEventListener('click',()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');});
+  let saved='light';try{saved=localStorage.getItem(THEMEKEY)||'light';}catch(e){}
+  setTheme(saved);
+}
+let TOTALQ=0;
+function boot(){
+  load();
+  TOTALQ=DATA.reduce((a,f)=>a+f.kuiz.reduce((b,s)=>b+s.items.length,0),0);
+  initChrome();buildFtabs();renderGlos();renderMasa();
+  const m=location.hash.match(/^#(nota|kuiz|masa|glos)(?:-(\d))?/);
+  if(m){if(m[2]!=null){curF[m[1]]=Math.min(4,Math.max(0,+m[2]-1));}showPage(m[1]);}
+  else showPage('nota');
+  updateSavedLine();refreshProgress();
+}
+
+/* ═══ ڤلاجرن ١ — سيره رسول الله ﷺ (اونيت ١–٣) ═══ */
+const P1={nama:'سيره رسول الله ﷺ',
+nota:{dalil:{ar:'لَقَدْ نَصَرَكُمُ ٱللَّهُ فِى مَوَاطِنَ كَثِيرَةٍ ۙ وَيَوْمَ حُنَيْنٍ ۙ إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ فَلَمْ تُغْنِ عَنكُمْ شَيْـًٔا',
+ref:'سورة التوبة، ٢٥',
+ms:'سسوڠݢوهڽ الله تله مڽولوڠ كامو منچاڤاي كمناڠن دالم باڽق مدن ڤرتمڤورن، دان تراوتماڽ ڤد هاري ڤرڠ <mark>حنين</mark>، ياءيت كتيك كامو مراس مڬه دڠن سبب <mark>بيلاڠن كامو يڠ راماي</mark>؛ مك بيلاڠن يڠ راماي ايت تيدق ممبري فاعيدة سديكيت ڤون كڤد كامو.',
+src:'اونيت ١، م/س ٤'},
+html:`
+<div class="unithead"><h3>اونيت ١ — ڤرڠ حنين (م/س ٢–٥)</h3></div>
+<p>ڤرڠ حنين برلاكو ڤد <mark>١٠ شوال تاهون ٨ هجرة</mark> د لمبه حنين، انتارا مكه دان طائف. ڤونچاڽ: قبيله <mark>هوازن</mark> دان <mark>ثقيف</mark> برسام جشم دان سعد بن بكر تيدق داڤت منريما ككواتن إسلام سلڤس ڤمبوكاءن كوتا مكه. تنترا إسلام سراماي <mark>١٢،٠٠٠</mark> اورڠ — ١٠،٠٠٠ مهاجرين دان انصار دان ٢،٠٠٠ مؤلف — منجاديكن سباهاݢين تنترا <mark>تكبور</mark> دڠن بيلاڠن يڠ راماي. موسوه دبواه ڤيمڤينن <mark>مالك بن عوف</mark> ملانچركن <mark>سراڠن هندڤ</mark> دلمبه سمڤيت ايت سهيڠݢ تنترا إسلام برڤچه. رسول الله ﷺ ككل تݢوه دان مڽوروه <mark>سيدنا عباس</mark> مڽرو سمولا تنترا يڠ لاري. الله منورونكن <mark>بنتوان ملائكة</mark> دان تنترا إسلام منڠ.</p>
+<ul class="isipenting">
+<li><b>كسن:</b> ١٤ اورڠ شهيد؛ <mark>٦،٠٠٠</mark> تاونن ڤرڠ (٨٠ اورڠ ممولوق إسلام)؛ هرتا رمڤسن دكومڤولكن د <mark>الجعرانة</mark>، كيرا٢ ١٠ باتو اوتارا مكه.</li>
+<li><b>ڤڠاجرن:</b> كمناڠن داتڠ درڤد الله، بوكن درڤد بيلاڠن يڠ راماي؛ جاڠن تكبور.</li></ul>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٢ — ڤرڠ طائف (م/س ٦–٩)</h3></div>
+<p>سلڤس تيوس د حنين، ثقيف برندور ك كوتا طائف. ڤونچا ڤرڠ طائف اياله <mark>بالس دندم</mark> اتس ككالهن دالم ڤرڠ حنين. طائف مموڽاءي <mark>كوبو يڠ كوكوه</mark> دان بكالن ماكنن اونتوق <mark>ستاهون</mark>، سهيڠݢ سراڠن ترس تيدق برجاي. رسول الله ﷺ مڠڤوڠ كوتا ايت سلاما <mark>٢٠ هاري ٢٠ مالم</mark>، كمودين مڠنچم اكن ممسنهكن <mark>كبون اڠݢور</mark> — سومبر ايكونومي اوتام ثقيف. اخيرڽ اوتوسن دهنتر، دان <mark>مالك بن عوف</mark> مڽره سرتا ممولوق إسلام.</p>
+<ul class="isipenting"><li>سلڤس ايت رسول الله ﷺ ك <mark>الجعرانة</mark>: ممباهاݢي هرتا رمڤسن، ممبيبسكن تاونن، دان مڠرجاكن <mark>عمرة</mark>.</li>
+<li>باݢيندا ڤولڠ ك مدينه ڤد <mark>ذوالقعدة تاهون ٨ هجرة</mark>.</li>
+<li><b>ڤڠاجرن:</b> ستراتيݢي بيجق لبيه بركسن درڤد ككراسن؛ ڤينتو توبت سنتياس تربوك.</li></ul>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٣ — ڤرڠ تبوك (م/س ١٠–١٤)</h3></div>
+<p>ڤرڠ تبوك برلاكو ڤد <mark>رجب تاهون ٩ هجرة</mark> دالم <mark>چواچ ڤانس ترءيق</mark>. ڤونچاڽ اياله <mark>ڤاكتن كرجاءن روم دڠن ڤندودوق شام</mark> اونتوق مڽرڠ مدينه. تنترا إسلام سراماي <mark>٣٠،٠٠٠</mark> اورڠ ترماسوق <mark>١٠،٠٠٠</mark> اورڠ بركودا، مڠهادڤي تنترا روم دبواه <mark>هرقل</mark>. اين اياله <mark>ڤرڠ ترأخير</mark> يڠ دسرتاي رسول الله ﷺ.</p>
+<p>اومت إسلام برلومبا٢ برقربان: <mark>عثمان بن عفان</mark> مندرمكن <mark>١،٠٠٠ دينار</mark>. سبالیقڽ <mark>ݢولوڠن منافق</mark> ممبري ڤلباݢاي العسن اونتوق تيدق كلوار برڤرڠ. سسمڤاي د تبوك، تنترا روم <mark>اوندور</mark> تنڤا برتمڤور؛ رسول الله ﷺ برأدا د سيتو <mark>٢٠ هاري</mark>، دان <mark>يوحنا بن رؤبة</mark> ڤمرينته ايلة مموهون جامينن كسلامتن دڠن ممبايرکن <mark>جزية</mark>.</p>
+<div class="dalil" style="text-align:right"><div class="ayat" style="font-size:1.25rem">وَقَالُوا۟ لَا تَنفِرُوا۟ فِى ٱلْحَرِّ ۗ قُلْ نَارُ جَهَنَّمَ أَشَدُّ حَرًّا</div><div class="ref">سورة التوبة، ٨١ (اونيت ٣، م/س ١٤)</div><div class="ms">دان مريك بركات: «جاڠنله كامو كلوار برڤرڠ دالم كڤاناسن اين.» كاتاكنله: «اڤي نراك جهنم لبيه سڠت ڤانس.»</div></div>
+<h3>جدوال ڤربنديڠن تيݢ ڤرڠ</h3>
+<table><tr><th>ڤركارا</th><th>حنين</th><th>طائف</th><th>تبوك</th></tr>
+<tr><td>تاريخ</td><td>١٠ شوال ٨ه</td><td>شوال ٨ه</td><td>رجب ٩ه</td></tr>
+<tr><td>ڤونچا</td><td>هوازن & ثقيف تولق ككواتن إسلام</td><td>بالس دندم ككالهن حنين</td><td>ڤاكتن روم–شام</td></tr>
+<tr><td>موسوه</td><td>مالك بن عوف</td><td>ثقيف دالم كوبو</td><td>هرقل (روم)</td></tr>
+<tr><td>تنترا إسلام</td><td>١٢،٠٠٠</td><td>ساماء دڠن حنين</td><td>٣٠،٠٠٠</td></tr>
+<tr><td>تمڤوه</td><td>سهاري</td><td>٢٠ هاري ٢٠ مالم</td><td>٢٠ هاري د تبوك</td></tr>
+<tr><td>كسودهن</td><td>منڠ؛ ٦،٠٠٠ تاونن</td><td>مالك بن عوف ممولوق إسلام</td><td>روم اوندور؛ ايلة بايق جزية</td></tr></table>
+<h3>ڤتا مايندا</h3>
+<div class="mmap"><ul><li><span class="n0">ڤرڠ٢ اخير</span><ul>
+<li><span class="n1">حنين</span><ul><li>١٠ شوال ٨ه</li><li>مالك بن عوف</li><li>تكبور ← سراڠن هندڤ</li><li>سيدنا عباس مڽرو</li><li>الجعرانة</li></ul></li>
+<li><span class="n1">طائف</span><ul><li>بالس دندم</li><li>كوبو + بكالن ستاهون</li><li>كڤوڠن ٢٠ هاري</li><li>انچمن كبون اڠݢور</li><li>مالك مموق إسلام</li></ul></li>
+<li><span class="n1">تبوك</span><ul><li>رجب ٩ه، چواچ ڤانس</li><li>ڤاكتن روم–شام</li><li>٣٠،٠٠٠ تنترا</li><li>عثمان ١،٠٠٠ دينار</li><li>منافق برأليران</li><li>ايلة بايق جزية</li></ul></li></ul></li></ul></div>
+<div class="tipbox"><h3>تيڤ ڤمبلاجرن</h3>
+<p><b>اوروتن تيݢ ڤرڠ:</b> <mark>ح · ط · ت</mark> — «<b>ح</b>نين دهولو، <b>ط</b>ائف كمودين، <b>ت</b>بوك ترأخير». هوروف ح-ط-ت مڠيكوت اوروتن ماس.</p>
+<p><b>اڠك ڤنتيڠ:</b> ١٢ ريبو (حنين) → ٢٠ هاري (طائف) → ٣٠ ريبو (تبوك). ناءيق: ١٢ · ٢٠ · ٣٠.</p>
+<p><b>ايمڤت قبيله د حنين:</b> <mark>هوازن، ثقيف، جشم، سعد بن بكر</mark> — «<b>ه</b>-<b>ث</b>-<b>ج</b>-<b>س</b>».</p></div>
+<p style="font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.6rem">اونيت ٤ (حجة الوداع) دان اونيت ٥ (كوفاتن نبي ﷺ) بلوم دمواتكن — منونڬڬو هلامن ١٥–٢٨.</p>
+`},
+kuiz:[
+{tajuk:'اوبجيكتيف',type:'mcq',items:[
+{q:'بيلاكه ڤرڠ حنين برلاكو؟',opts:[{id:'a',t:'١٠ شوال تاهون ٨ هجرة'},{id:'b',t:'١٠ رجب تاهون ٩ هجرة'},{id:'c',t:'١ رمضان تاهون ٨ هجرة'},{id:'d',t:'ذوالقعدة تاهون ٨ هجرة'}],ans:'a',fb:'اونيت ١، م/س ٢'},
+{q:'سياڤاكه ڤميمڤين تنترا موسوه دالم ڤرڠ حنين؟',opts:[{id:'a',t:'مالك بن عوف'},{id:'b',t:'هرقل'},{id:'c',t:'يوحنا بن رؤبة'},{id:'d',t:'صفوان بن أمية'}],ans:'a',fb:'اونيت ١، م/س ٣'},
+{q:'برڤاكه جوملة تنترا إسلام دالم ڤرڠ حنين؟',opts:[{id:'a',t:'١٢،٠٠٠ اورڠ'},{id:'b',t:'١٠،٠٠٠ اورڠ'},{id:'c',t:'٢،٠٠٠ اورڠ'},{id:'d',t:'٣٠،٠٠٠ اورڠ'}],ans:'a',fb:'١٠،٠٠٠ مهاجرين & انصار + ٢،٠٠٠ مؤلف — اونيت ١، م/س ٣'},
+{q:'برڤا لاماكه كوتا طائف دكڤوڠ اوليه تنترا إسلام؟',opts:[{id:'a',t:'٢٠ هاري ٢٠ مالم'},{id:'b',t:'١٠ هاري ١٠ مالم'},{id:'c',t:'ستاهون'},{id:'d',t:'٢٢ هاري'}],ans:'a',fb:'اونيت ٢، م/س ٧'},
+{q:'اڤاكه ڤونچا اوتام ڤرڠ طائف؟',opts:[{id:'a',t:'بالس دندم ثقيف اتس ككالهن دالم ڤرڠ حنين'},{id:'b',t:'ڤاكتن كرجاءن روم دڠن ڤندودوق شام'},{id:'c',t:'مريك مڠهالڠ اومت إسلام مڠرجاكن عمرة'},{id:'d',t:'مريك مموڠكيري ڤرجنجيان حديبية'}],ans:'a',fb:'اونيت ٢، م/س ٦'},
+{q:'اڤاكه ڤونچا برلاكوڽ ڤرڠ تبوك؟',opts:[{id:'a',t:'ڤاكتن كرجاءن روم دڠن ڤندودوق شام اونتوق مڽرڠ مدينه'},{id:'b',t:'ثقيف اڠݢن ممبايركن جزية'},{id:'c',t:'هوازن مڽرڠ كافيله ڤرنياݢاءن مدينه'},{id:'d',t:'ڤمبوكاءن كوتا مكه'}],ans:'a',fb:'اونيت ٣، م/س ١٠'},
+{q:'برڤاكه جوملة درما عثمان بن عفان اونتوق ڤرڠ تبوك؟',opts:[{id:'a',t:'١،٠٠٠ دينار'},{id:'b',t:'١٠٠ دينار'},{id:'c',t:'١٢،٠٠٠ دينار'},{id:'d',t:'٣٠،٠٠٠ دينار'}],ans:'a',fb:'اونيت ٣، م/س ١١'},
+{q:'ڤرڠ ماناكه يڠ مروڤاكن ڤرڠ ترأخير يڠ دسرتاي رسول الله ﷺ؟',opts:[{id:'a',t:'ڤرڠ تبوك'},{id:'b',t:'ڤرڠ طائف'},{id:'c',t:'ڤرڠ حنين'},{id:'d',t:'ڤرڠ خيبر'}],ans:'a',fb:'اونيت ٣، م/س ١٠'}]},
+
+{tajuk:'بتول اتاو ساله',type:'tf',items:[
+{q:'ڤرڠ حنين برلاكو د لمبه حنين، انتارا مكه دان طائف.',ans:true,fb:'اونيت ١، م/س ٢'},
+{q:'تنترا إسلام منڠ دالم ڤرڠ حنين كران بيلاڠن مريك يڠ راماي.',ans:false,fb:'كمناڠن دڠن بنتوان الله دان ملائكة — اونيت ١، م/س ٤'},
+{q:'سيدنا عباس مڽرو سمولا تنترا إسلام يڠ برڤچه دالم ڤرڠ حنين.',ans:true,fb:'اونيت ١، م/س ٣'},
+{q:'سراماي ١٤ اورڠ تنترا إسلام تله شهيد دالم ڤرڠ حنين.',ans:true,fb:'اونيت ١، م/س ٤'},
+{q:'كوتا طائف براي دتاكلوق كران تيادا بكالن ماكنن دالمڽ.',ans:false,fb:'طائف مموڽاءي كوبو كوكوه دان بكالن ستاهون — اونيت ٢، م/س ٦'},
+{q:'مالك بن عوف ممولوق إسلام سلڤس مڽره دالم ڤرڠ طائف.',ans:true,fb:'اونيت ٢، م/س ٨'},
+{q:'ڤرڠ تبوك برلاكو دالم چواچ سجوق دان بردبو.',ans:false,fb:'چواچ ڤانس ترءيق — اونيت ٣، م/س ١٠'},
+{q:'تنترا روم اوندور تنڤا برتمڤور دڠن تنترا إسلام د تبوك.',ans:true,fb:'اونيت ٣، م/س ١٢'}]},
+
+{tajuk:'ايسي تمڤت كوسوڠ',type:'isi',items:[
+{pre:'هرتا رمڤسن ڤرڠ حنين دكومڤولكن د',post:'.',bank:['الجعرانة','مدينه','تبوك','ايلة'],ans:'الجعرانة',fb:'كيرا٢ ١٠ باتو اوتارا مكه — اونيت ١، م/س ٤'},
+{pre:'سراماي',post:'اورڠ تاونن ڤرڠ حنين تله دتاون.',bank:['٦،٠٠٠','١٢،٠٠٠','١٤','٨٠'],ans:'٦،٠٠٠',fb:'٨٠ درڤداڽ مموق إسلام — اونيت ١، م/س ٤'},
+{pre:'رسول الله ﷺ مڠنچم اكن ممسنهكن',post:'مليك ثقيف.',bank:['كبون اڠݢور','كوبو ڤرتاهنن','ماسجد','ڤريݢي اءير'],ans:'كبون اڠݢور',fb:'سومبر ايكونومي اوتام ثقيف — اونيت ٢، م/س ٧'},
+{pre:'سلڤس ڤرڠ طائف، رسول الله ﷺ مڠرجاكن',post:'د مكه.',bank:['عمرة','حج','اعتكاف','قربان'],ans:'عمرة',fb:'اونيت ٢، م/س ٨'},
+{pre:'ڤرڠ تبوك برلاكو ڤد بولن',post:'تاهون ٩ هجرة.',bank:['رجب','شوال','رمضان','ذوالحجة'],ans:'رجب',fb:'اونيت ٣، م/س ١٠'},
+{pre:'راج روم يڠ مڠهادڤي تنترا إسلام دالم ڤرڠ تبوك اياله',post:'.',bank:['هرقل','كسرى','نجاشي','مقوقس'],ans:'هرقل',fb:'اونيت ٣، م/س ١٠'},
+{pre:'يوحنا بن رؤبة ڤمرينته ايلة برستوجو ممبايركن',post:'كڤد كرجاءن إسلام.',bank:['جزية','زكاة','فديه','خراج'],ans:'جزية',fb:'اونيت ٣، م/س ١٢'},
+{pre:'ݢولوڠن',post:'ممبري ڤلباݢاي العسن اونتوق تيدق مڽرتاي ڤرڠ تبوك.',bank:['منافق','مؤلف','انصار','مهاجرين'],ans:'منافق',fb:'اونيت ٣، م/س ١٣–١٤'}]},
+
+{tajuk:'ڤادنكن',type:'padan',
+rights:[{id:'r1',t:'ڤميمڤين تنترا هوازن دان ثقيف'},{id:'r2',t:'مڽرو سمولا تنترا يڠ برڤچه د حنين'},{id:'r3',t:'راج روم دالم ڤرڠ تبوك'},{id:'r4',t:'ڤمرينته ايلة يڠ ممبايركن جزية'},{id:'r5',t:'تمڤت هرتا رمڤسن ڤرڠ حنين دباهاݢي'},{id:'r6',t:'مندرمكن ١،٠٠٠ دينار اونتوق ڤرڠ تبوك'},{id:'r7',t:'سومبر ايكونومي اوتام ڤندودوق طائف'},{id:'r8',t:'تمڤوه كڤوڠن كوتا طائف'}],
+items:[{l:'مالك بن عوف',rid:'r1',fb:'اونيت ١، م/س ٣'},{l:'سيدنا عباس',rid:'r2',fb:'اونيت ١، م/س ٣'},{l:'هرقل',rid:'r3',fb:'اونيت ٣، م/س ١٠'},{l:'يوحنا بن رؤبة',rid:'r4',fb:'اونيت ٣، م/س ١٢'},{l:'الجعرانة',rid:'r5',fb:'اونيت ١، م/س ٤'},{l:'عثمان بن عفان',rid:'r6',fb:'اونيت ٣، م/س ١١'},{l:'كبون اڠݢور',rid:'r7',fb:'اونيت ٢، م/س ٧'},{l:'٢٠ هاري ٢٠ مالم',rid:'r8',fb:'اونيت ٢، م/س ٧'}]},
+
+{tajuk:'سوسون مڠيكوت اوروتن',type:'susun',items:[
+{q:'سوسون ڤريستيوا ڤرڠ حنين:',steps:['هوازن دان ثقيف مڠومڤول تنترا','تنترا إسلام كلوار سراماي ١٢،٠٠٠ اورڠ','سراڠن هندڤ د لمبه حنين','سيدنا عباس مڽرو سمولا تنترا','تنترا إسلام منڠ دان مناون موسوه'],fb:'اونيت ١، م/س ٢–٤'},
+{q:'سوسون ڤريستيوا ڤرڠ طائف:',steps:['ثقيف برندور ك كوتا طائف','تنترا إسلام مڠڤوڠ كوبو طائف','انچمن ممسنهكن كبون اڠݢور','اوتوسن ثقيف مڽره','مالك بن عوف مموق إسلام'],fb:'اونيت ٢، م/س ٦–٨'},
+{q:'سوسون ڤريستيوا ڤرڠ تبوك:',steps:['برايتا ڤاكتن روم دان شام','سروان برقربان هرتا دان تنترا','٣٠،٠٠٠ تنترا برݢرق ك تبوك','تنترا روم اوندور تنڤا برتمڤور','ايلة ممبايركن جزية'],fb:'اونيت ٣، م/س ١٠–١٢'},
+{q:'سوسون تيݢ ڤرڠ اين مڠيكوت اوروتن ماس:',steps:['ڤرڠ حنين','ڤرڠ طائف','ڤرڠ تبوك'],fb:'حنين & طائف تاهون ٨ه، تبوك تاهون ٩ه'},
+{q:'سوسون تيندقن رسول الله ﷺ د الجعرانة:',steps:['ممباهاݢي هرتا رمڤسن','ممبيبسكن تاونن ڤرڠ','مڠرجاكن عمرة','ڤولڠ ك مدينه'],fb:'اونيت ٢، م/س ٨'},
+{q:'سوسون كدودوقن اڠك دري كچيل ك بسر:',steps:['١٤ اورڠ شهيد د حنين','٢٠ هاري كڤوڠن طائف','٦،٠٠٠ تاونن حنين','١٢،٠٠٠ تنترا حنين','٣٠،٠٠٠ تنترا تبوك'],fb:'اونيت ١–٣'},
+{q:'سوسون لڠكه ستراتيݢي رسول الله ﷺ منوندوقكن طائف:',steps:['سراڠن ترس ك كوبو','كڤوڠن برڤنجڠن','انچمن اتس سومبر ايكونومي','رونديڠن دڠن اوتوسن'],fb:'اونيت ٢، م/س ٧'},
+{q:'سوسون كسن ڤرڠ حنين:',steps:['١٤ اورڠ تنترا إسلام شهيد','٦،٠٠٠ تاونن ڤرڠ دتاون','٨٠ اورڠ تاونن مموق إسلام','هرتا رمڤسن دباهاݢي د الجعرانة'],fb:'اونيت ١، م/س ٤'}]},
+
+{tajuk:'كنل ڤستي',type:'kenal',items:[
+{q:'سياڤاكه اكو؟ اكو ممیمڤین هوازن دان ثقيف، ماله اكو اخيرڽ مڽره دان ممولوق إسلام د طائف.',opts:[{id:'a',t:'مالك بن عوف'},{id:'b',t:'سيدنا عباس'},{id:'c',t:'يوحنا بن رؤبة'},{id:'d',t:'هرقل'}],ans:'a',fb:'اونيت ١–٢'},
+{q:'اڤاكه اكو؟ اكو تمڤت كيرا٢ ١٠ باتو د اوتارا مكه، تمڤت هرتا رمڤسن دباهاݢي.',opts:[{id:'a',t:'الجعرانة'},{id:'b',t:'تبوك'},{id:'c',t:'ايلة'},{id:'d',t:'لمبه حنين'}],ans:'a',fb:'اونيت ١، م/س ٤'},
+{q:'كنل ڤستي ڤرڠ اين: بربنتوق كڤوڠن، تيادا ڤرتمڤورن بسر، دان براخير دڠن رونديڠن.',opts:[{id:'a',t:'ڤرڠ طائف'},{id:'b',t:'ڤرڠ حنين'},{id:'c',t:'ڤرڠ تبوك'},{id:'d',t:'ڤرڠ بدر'}],ans:'a',fb:'اونيت ٢'},
+{q:'كنل ڤستي ݢولوڠن اين: مريك ممبري العسن ڤالسو اونتوق تيدق كلوار برڤرڠ ك تبوك.',opts:[{id:'a',t:'ݢولوڠن منافق'},{id:'b',t:'ݢولوڠن مؤلف'},{id:'c',t:'ݢولوڠن انصار'},{id:'d',t:'ݢولوڠن مهاجرين'}],ans:'a',fb:'اونيت ٣، م/س ١٣'},
+{q:'كنل ڤستي ڤرڠ اين: تنترا إسلام ڤالیڠ راماي، تتاڤي تيادا ڤرتمڤورن برلاكو.',opts:[{id:'a',t:'ڤرڠ تبوك'},{id:'b',t:'ڤرڠ حنين'},{id:'c',t:'ڤرڠ طائف'},{id:'d',t:'ڤرڠ أحد'}],ans:'a',fb:'اونيت ٣، م/س ١٠–١٢'},
+{q:'كنل ڤستي سيفت اين: اي مڽببكن تنترا إسلام هامڤير كالح ڤد اول ڤرڠ حنين.',opts:[{id:'a',t:'تكبور دڠن بيلاڠن يڠ راماي'},{id:'b',t:'تيدق چوكوڤ سنجات'},{id:'c',t:'كتيادأن بكالن ماكنن'},{id:'d',t:'چواچ يڠ ترلالو ڤانس'}],ans:'a',fb:'سورة التوبة ٢٥ — اونيت ١، م/س ٤'},
+{q:'كنل ڤستي: بايرن يڠ دكناكن كأتس ڤندودوق بوكن إسلام سباݢاي ݢنتي جامينن كسلامتن.',opts:[{id:'a',t:'جزية'},{id:'b',t:'زكاة'},{id:'c',t:'صدقة'},{id:'d',t:'فديه'}],ans:'a',fb:'اونيت ٣، م/س ١٢'},
+{q:'كنل ڤستي ڤرڠ اين: برلاكو دالم بولن يڠ سام دڠن ڤرڠ سبلومڽ، دان ڤونچاڽ اياله بالس دندم.',opts:[{id:'a',t:'ڤرڠ طائف'},{id:'b',t:'ڤرڠ تبوك'},{id:'c',t:'ڤرڠ حنين'},{id:'d',t:'ڤرڠ خندق'}],ans:'a',fb:'كدواڽ دالم شوال ٨ه — اونيت ١–٢'}]},
+
+{tajuk:'كسن دان سبب',type:'ks',items:[
+{q:'ڤد ڤرمولاءن ڤرڠ حنين، اڤاكه يڠ برلاكو دان مڠاڤا؟',kesan:[{id:'k1',t:'تنترا إسلام برڤچه دان لاري'},{id:'k2',t:'تنترا إسلام تروس منڠ'},{id:'k3',t:'موسوه مڽره سرتا مرتا'},{id:'k4',t:'ڤرڠ دتڠݢوهکن'}],sebab:[{id:'s1',t:'كران تركجوت دڠن سراڠن هندڤ سلڤس مراسا مݢه دڠن بيلاڠن يڠ راماي'},{id:'s2',t:'كران بكالن ماكنن حبيس'},{id:'s3',t:'كران چواچ ترلالو ڤانس'},{id:'s4',t:'كران سنجات تيدق منچوكوڤي'}],ansK:'k1',ansS:'s1',fb:'اونيت ١، م/س ٣–٤'},
+{q:'اڤاكه كسن سراڠن ترس ك كوبو طائف دان مڠاڤا؟',kesan:[{id:'k1',t:'سراڠن ايت تيدق برجاي'},{id:'k2',t:'كوبو طائف روبوه سرتا مرتا'},{id:'k3',t:'ثقيف مڽره ڤد هاري ڤرتام'},{id:'k4',t:'تنترا إسلام مندڤت هرتا رمڤسن'}],sebab:[{id:'s1',t:'كران كوبوڽ كوكوه دان مريك مموڽاءي بكالن ماكنن اونتوق ستاهون'},{id:'s2',t:'كران تنترا إسلام ترلالو سديكيت'},{id:'s3',t:'كران هوجن تورون دڠن لبت'},{id:'s4',t:'كران رسول الله ﷺ ملارڠ سراڠن'}],ansK:'k1',ansS:'s1',fb:'اونيت ٢، م/س ٦–٧'},
+{q:'اڤاكه كسن انچمن ترهادڤ كبون اڠݢور طائف دان مڠاڤا؟',kesan:[{id:'k1',t:'ثقيف مڠهنتر اوتوسن اونتوق مڽره'},{id:'k2',t:'ثقيف مڽرڠ بالس دڠن لبيه كوات'},{id:'k3',t:'تنترا إسلام برندور'},{id:'k4',t:'كوتا طائف دباكر'}],sebab:[{id:'s1',t:'كران كبون اڠݢور مروڤاكن سومبر ايكونومي اوتام مريك'},{id:'s2',t:'كران مريك تاكوتكن بيلاڠن تنترا إسلام'},{id:'s3',t:'كران مريك كهابيسن سنجات'},{id:'s4',t:'كران مالك بن عوف تله شهيد'}],ansK:'k1',ansS:'s1',fb:'اونيت ٢، م/س ٧'},
+{q:'اڤاكه كسن تندقن عثمان بن عفان دان مڠاڤا اي ڤنتيڠ؟',kesan:[{id:'k1',t:'ڤرسياڤن تنترا تبوك داڤت دلڠكڤكن'},{id:'k2',t:'تنترا روم تروس مڽره'},{id:'k3',t:'ڤرڠ تبوك دباتلكن'},{id:'k4',t:'ݢولوڠن منافق برتوبت'}],sebab:[{id:'s1',t:'كران درماڽ ممبنتو مڽدياكن بكالن اونتوق تنترا يڠ راماي'},{id:'s2',t:'كران بيلاڠن تنترا برتمبه دوا كالي ݢنده'},{id:'s3',t:'كران روم تاكوتكن نامڽ'},{id:'s4',t:'كران اي منجادي ڤانݢليما ڤرڠ'}],ansK:'k1',ansS:'s1',fb:'اونيت ٣، م/س ١١'},
+{q:'اڤاكه كسن ككداتڠن تنترا إسلام ك تبوك دان مڠاڤا؟',kesan:[{id:'k1',t:'تنترا روم اوندور تنڤا برتمڤور'},{id:'k2',t:'برلاكو ڤرتمڤورن يڠ هيبت'},{id:'k3',t:'تنترا إسلام كالح'},{id:'k4',t:'رسول الله ﷺ ڤولڠ سرتا مرتا'}],sebab:[{id:'s1',t:'كران مريك ݢنتر ملیهت جوملة دان كسدياءن تنترا إسلام'},{id:'s2',t:'كران مريك تله ممولوق إسلام'},{id:'s3',t:'كران راج مريك منيڠݢل دنيا'},{id:'s4',t:'كران چواچ ترلالو سجوق'}],ansK:'k1',ansS:'s1',fb:'اونيت ٣، م/س ١٢'},
+{q:'اڤاكه كسن ڤرڠ حنين ترهادڤ ٨٠ اورڠ تاونن دان مڠاڤا؟',kesan:[{id:'k1',t:'مريك ممولوق إسلام'},{id:'k2',t:'مريك دبونوه'},{id:'k3',t:'مريك دحنتر ك تبوك'},{id:'k4',t:'مريك ممبايركن جزية'}],sebab:[{id:'s1',t:'كران مريك مليهت سنديري اخلاق دان لايانن بايق اومت إسلام'},{id:'s2',t:'كران مريك دڤقسا'},{id:'s3',t:'كران مريك اڠݢن ممبايركن تبوسن'},{id:'s4',t:'كران مريك تركاءيت دڠن كلوارݢ نبي ﷺ'}],ansK:'k1',ansS:'s1',fb:'اونيت ١، م/س ٤'},
+{q:'اڤاكه كسن ݢولوڠن منافق تيدق كلوار ك تبوك دان اڤا سببڽ دبوڠكر؟',kesan:[{id:'k1',t:'ككورڠن مريك ددده اوليه الله دالم القرءان'},{id:'k2',t:'مريك دبري ݢنجرن'},{id:'k3',t:'مريك دلنتيق سباݢاي ڤمیمڤین'},{id:'k4',t:'مريك دبنركن تيڠݢل'}],sebab:[{id:'s1',t:'كران العسن مريك تنتڠ كڤاناسن هاڽله ڤورا٢، سدڠكن اڤي نراك لبيه ڤانس'},{id:'s2',t:'كران مريك سبنرڽ ساكيت'},{id:'s3',t:'كران مريك مندرمكن هرتا سچارا سمبوڽي'},{id:'s4',t:'كران مريك تله برتوبت'}],ansK:'k1',ansS:'s1',fb:'سورة التوبة ٨١ — اونيت ٣، م/س ١٤'},
+{q:'اڤاكه كسن ڤرجنجيان دڠن ايلة دان مڠاڤا اي منونتوڠكن؟',kesan:[{id:'k1',t:'ايلة مندڤت جامينن كسلامتن درڤد كرجاءن إسلام'},{id:'k2',t:'ايلة دتاكلوق دڠن ككراسن'},{id:'k3',t:'ڤندودوق ايلة دحاولو كلوار'},{id:'k4',t:'ايلة منجادي ڤوست ڤنتدبيرن إسلام'}],sebab:[{id:'s1',t:'كران مريك برستوجو ممبايركن جزية سباݢاي ݢنتي ڤرليندوڠن'},{id:'s2',t:'كران مريك سموا ممولوق إسلام'},{id:'s3',t:'كران مريك برڤرڠ منتڠ روم'},{id:'s4',t:'كران مريك مروڤاكن سكوتو هوازن'}],ansK:'k1',ansS:'s1',fb:'اونيت ٣، م/س ١٢'}]},
+
+{tajuk:'كلاسيفيكاسي',type:'klas',bins:['حنين','طائف','تبوك'],arah:'ڤريستيوا اين ترماسوق دالم ڤرڠ يڠ مان؟',items:[
+{t:'سراڠن هندڤ د لمبه سمڤيت',bin:0,fb:'اونيت ١، م/س ٣'},
+{t:'كڤوڠن سلاما ٢٠ هاري ٢٠ مالم',bin:1,fb:'اونيت ٢، م/س ٧'},
+{t:'عثمان بن عفان مندرمكن ١،٠٠٠ دينار',bin:2,fb:'اونيت ٣، م/س ١١'},
+{t:'هرتا رمڤسن دباهاݢي د الجعرانة',bin:0,fb:'اونيت ١، م/س ٤'},
+{t:'انچمن ممسنهكن كبون اڠݢور',bin:1,fb:'اونيت ٢، م/س ٧'},
+{t:'يوحنا بن رؤبة ممبايركن جزية',bin:2,fb:'اونيت ٣، م/س ١٢'},
+{t:'سيدنا عباس مڽرو سمولا تنترا',bin:0,fb:'اونيت ١، م/س ٣'},
+{t:'ݢولوڠن منافق ممبري العسن كڤاناسن',bin:2,fb:'اونيت ٣، م/س ١٤'}]},
+
+{tajuk:'سيتواسي',type:'situasi',items:[
+{q:'ڤاسوقن بولا سيكوله كامو ممڤوڽاءي ڤمائن ڤاليڠ راماي دان ڤاليڠ بسر. راكن كامو بركات، «كيت ڤستي منڠ، تق ڤايه لاتيهن.» اڤاكه تيندقن ترباءيق؟',opts:[{id:'a',t:'مڠيڠتكن مريك بهاوا كمناڠن داتڠ درڤد الله، لالو تروس برلاتيه دان برتوكل'},{id:'b',t:'برستوجو، كران بيلاڠن يڠ راماي سوده چوكوڤ اونتوق منڠ'},{id:'c',t:'برهنتي دري ڤاسوقن كران مريك سومبوڠ'},{id:'d',t:'ممبريتاهو ݢورو سوڤايا ڤرلاوانن دباتلكن'}],ans:'a',fb:'ڤڠاجرن ڤرڠ حنين: جاڠن تكبور دڠن ككواتن سنديري — م/س ٥'},
+{q:'كامو مڠهادڤي ماسئله دڠن جيرن يڠ كراس هاتي. مڠيكوت ستراتيݢي رسول الله ﷺ د طائف، اڤاكه لڠكه يڠ ڤاليڠ سسواي؟',opts:[{id:'a',t:'منچاري جالن يڠ بيجق دان ترتيب سهيڠݢ مريك سنديري بردسر اونتوق برونديڠ'},{id:'b',t:'تروس برݢادوه سهيڠݢ مريك كالح'},{id:'c',t:'ممبيارکن ساج تنڤا سبارڠ تيندقن'},{id:'d',t:'ممينته اورڠ لاءين مموسوهي مريك'}],ans:'a',fb:'ستراتيݢي كڤوڠن دان رونديڠن — اونيت ٢، م/س ٧–٨'},
+{q:'سيكوله كامو مڠومڤول درما اونتوق منڠݢوڠ كوس ڤرتنديڠن. كامو ممڤوڽاءي سديكيت واڠ سيمڤنن. اڤاكه سيكڤ يڠ ڤاليڠ حمڤير دڠن تلادن عثمان بن عفان؟',opts:[{id:'a',t:'مڽومبڠ مڠيكوت كمامڤوان دڠن اخلاص، تنڤا مڠهارڤكن ڤوجين'},{id:'b',t:'مڽومبڠ هاڽ جك نام كامو دأومومكن'},{id:'c',t:'تيدق مڽومبڠ كران اورڠ لاءين لبيه كاي'},{id:'d',t:'مڽومبڠ سموا واڠ سهيڠݢ كامو تيدق داڤت ماكن'}],ans:'a',fb:'اونيت ٣، م/س ١١'},
+{q:'راكن كامو مڠلق كرجا ݢوتوڠ‌رويوڠ دڠن العسن «چواچ ڤانس». مڠيكوت سورة التوبة ٨١، اڤاكه ڤريڠتن يڠ ڤاليڠ تڤت؟',opts:[{id:'a',t:'مڠاجقڽ سچارا بايق دان مڠيڠتكن بهاوا اڤي نراك جاءوه لبيه ڤانس'},{id:'b',t:'ممبيارکنڽ كران چواچ ممڠ ڤانس'},{id:'c',t:'مماره دان مڠهيناڽ دهادڤن راماي'},{id:'d',t:'ايكوت ساج تيدق داتڠ برسام‌سام'}],ans:'a',fb:'اونيت ٣، م/س ١٤'},
+{q:'كامو مڽرتاي ڤرتنديڠن دان مندڤتي لاون كامو سوده مڠاكو كالح سبلوم برمولا. اڤاكه سيكڤ ترباءيق برداسركن ڤريستيوا ڤرڠ تبوك؟',opts:[{id:'a',t:'ككل برسدیا سڤنوهڽ، كران كسدياءن ايت سنديري سوده منجادي ككواتن'},{id:'b',t:'برهنتي برلاتيه كران ڤستي منڠ'},{id:'c',t:'مڠجق راكن مڠجيك لاون ايت'},{id:'d',t:'مموهون ڤرتنديڠن دباتلكن'}],ans:'a',fb:'روم اوندور كران كسدياءن تنترا إسلام — اونيت ٣، م/س ١٢'},
+{q:'كامو ملیهت راكن باروك يڠ بارو ممولوق إسلام دبيارکن كسڤين. اڤاكه تيندقن يڠ ڤاليڠ سسواي دڠن لايانن رسول الله ﷺ كڤد ݢولوڠن مؤلف؟',opts:[{id:'a',t:'مندكاتيڽ، مڽمبوتڽ دڠن بايق دان ممبنتوڽ بلاجر'},{id:'b',t:'ممبيارکنڽ سهيڠݢ اي بياس سنديري'},{id:'c',t:'مڽوروهڽ مڠهافل سموا حكوم دهولو'},{id:'d',t:'مڽوروهڽ برݢاءول دڠن كومڤولن لاءين'}],ans:'a',fb:'٢،٠٠٠ مؤلف دسرتاكن دالم ڤرڠ حنين — اونيت ١، م/س ٣'},
+{q:'كتوا كلس ممبواة كسيلاڤن سهيڠݢ اهلي كومڤولن كلام‌كابوت. اڤاكه تيندقن يڠ ممبريكن كسن ڤاليڠ بايق، برداسركن ڤرانن سيدنا عباس؟',opts:[{id:'a',t:'مڠومڤول سمولا اهلي دان مڽوسون سمولا اتورن دڠن تنڠ'},{id:'b',t:'مڽالهكن كتوا كلس دهادڤن سموا اورڠ'},{id:'c',t:'ملاريكن ديري درڤد كومڤولن ايت'},{id:'d',t:'منوڠݢو ݢورو داتڠ منيليك'}],ans:'a',fb:'اونيت ١، م/س ٣'},
+{q:'كامو دمينتا ممبنتو موسوه لام يڠ بارو ساج ممينته معاف. اڤاكه تيندقن يڠ سلاري دڠن لايانن رسول الله ﷺ كڤد مالك بن عوف؟',opts:[{id:'a',t:'منريما كمبالي دان ملايانڽ دڠن بايق تنڤا مڠوڠكيت كسالهن لڤس'},{id:'b',t:'منريماڽ تتاڤي تروس مڠيڠتكن كسالهنڽ'},{id:'c',t:'مڽينكيرکنڽ كران اي ڤرنه مموسوهي كامو'},{id:'d',t:'منريماڽ هاڽ جك اي ممبايركن دندا'}],ans:'a',fb:'مالك بن عوف دترما دان مموق إسلام — اونيت ٢، م/س ٨'}]},
+
+{tajuk:'كسن ساله',type:'salah',items:[
+{words:['ڤرڠ','حنين','برلاكو','ڤد','بولن','رجب','تاهون','٨','هجرة'],wrong:5,repl:[{id:'a',t:'شوال'},{id:'b',t:'رمضان'},{id:'c',t:'ذوالحجة'},{id:'d',t:'محرم'}],ansR:'a',fb:'اونيت ١، م/س ٢'},
+{words:['تنترا','إسلام','دالم','ڤرڠ','حنين','براوملاه','٣٠،٠٠٠','اورڠ'],wrong:5,repl:[{id:'a',t:'١٢،٠٠٠'},{id:'b',t:'١٠،٠٠٠'},{id:'c',t:'٢،٠٠٠'},{id:'d',t:'٦،٠٠٠'}],ansR:'a',fb:'٣٠،٠٠٠ اياله تنترا تبوك — م/س ٣، ١٠'},
+{words:['كوتا','طائف','دكڤوڠ','سلاما','١٠','هاري','١٠','مالم'],wrong:4,repl:[{id:'a',t:'٢٠'},{id:'b',t:'٣٠'},{id:'c',t:'٢٢'},{id:'d',t:'١٤'}],ansR:'a',fb:'اونيت ٢، م/س ٧'},
+{words:['رسول','الله','ﷺ','مڠنچم','ممسنهكن','كبون','كورما','مليك','ثقيف'],wrong:6,repl:[{id:'a',t:'اڠݢور'},{id:'b',t:'زيتون'},{id:'c',t:'تين'},{id:'d',t:'ݢندوم'}],ansR:'a',fb:'اونيت ٢، م/س ٧'},
+{words:['ڤرڠ','تبوك','مڠهادڤي','كرجاءن','ڤرسي','دبواه','ڤيمڤينن','هرقل'],wrong:4,repl:[{id:'a',t:'روم'},{id:'b',t:'حبشة'},{id:'c',t:'مصر'},{id:'d',t:'يمن'}],ansR:'a',fb:'اونيت ٣، م/س ١٠'},
+{words:['عثمان','بن','عفان','مندرمكن','١٠٠','دينار','اونتوق','ڤرڠ','تبوك'],wrong:4,repl:[{id:'a',t:'١،٠٠٠'},{id:'b',t:'١٠،٠٠٠'},{id:'c',t:'٦،٠٠٠'},{id:'d',t:'٣٠٠'}],ansR:'a',fb:'اونيت ٣، م/س ١١'},
+{words:['هرتا','رمڤسن','ڤرڠ','حنين','دكومڤولكن','د','تبوك'],wrong:6,repl:[{id:'a',t:'الجعرانة'},{id:'b',t:'مدينه'},{id:'c',t:'ايلة'},{id:'d',t:'طائف'}],ansR:'a',fb:'اونيت ١، م/س ٤'},
+{words:['يوحنا','بن','رؤبة','برستوجو','ممبايركن','زكاة','كڤد','كرجاءن','إسلام'],wrong:5,repl:[{id:'a',t:'جزية'},{id:'b',t:'فديه'},{id:'c',t:'خراج'},{id:'d',t:'صدقة'}],ansR:'a',fb:'اونيت ٣، م/س ١٢'}]}
+]};
+
+/* ═══ ڤلاجرن ٢ — خليفة إسلام ═══ */
+const P2={nama:'خليفة إسلام',
+nota:{dalil:{ar:'كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ',
+ref:'حديث رواية البخاري دان مسلم',
+ms:'ستياڤ كامو اداله <mark>ڤميمڤين</mark>، دان ستياڤ كامو اكن <mark>دسوءال</mark> تنتڠ اڤ يڠ دڤيمڤينڽ.',
+src:'اونيت ٢، م/س ٣٧ — اين حديث، بوكن ايات القرءان'},
+html:`
+<div class="unithead"><h3>اونيت ١ — عثمان بن عفان (م/س ٣٠–٣٣)</h3></div>
+<p>نام ڤنوه باݢيندا اياله <mark>عثمان بن عفان بن أبي العاص</mark>. باݢيندا دلاهيركن <mark>٦ تاهون سلڤس</mark> كلاهيرن رسول الله ﷺ. باݢيندا برݢلر <mark>ذو النورين</mark> ياءيت «ڤميليق دوا چهاي» كران بركهوين دڠن دوا اورڠ ڤوتري رسول الله ﷺ — <mark>رقية</mark> دان كمودين <mark>أم كلثوم</mark>. باݢيندا اداله <mark>خليفة كتيݢ</mark>، دلنتيق اوليه <mark>مجليس شورى</mark> ڤد تاهون <mark>٢٣ هجرة</mark> دان ممرينته سلاما <mark>١٢ تاهون</mark>.</p>
+<h3>سومبڠن عثمان بن عفان</h3>
+<table><tr><th>بيدڠ</th><th>سومبڠن</th></tr>
+<tr><td>ڤنتدبيرن</td><td>ملنتيق ݢابنور يڠ عاديل دان براماناه</td></tr>
+<tr><td>ڤرلواسن</td><td>أرمينيا، أفريقا اوتارا دان چيڤروس (دبواه أحنف بن قيس)</td></tr>
+<tr><td>القرءان</td><td>مڽراݢمكن باچاءن دان مڽوسون <mark>مصحف عثماني</mark></td></tr>
+<tr><td>ايكونومي رعيت</td><td>مڠمباليكن حق تانه كڤد رعيت</td></tr>
+<tr><td>عبادة</td><td>ممولاكن <mark>اذان ڤرتام</mark> ڤد هاري جمعة</td></tr></table>
+<p>اخير ڤمرينتهنڽ دچمري <mark>حاسوتن عبدالله بن سبأ</mark>. رومه باݢيندا دكڤوڠ سلاما <mark>٢٢ هاري</mark>، دان باݢيندا دتيكم اوليه <mark>الغفاري</mark> ڤد <mark>١٨ ذوالحجة تاهون ٣٥ هجرة</mark> كتيك برأوسيا <mark>٨٢ تاهون</mark> سماس ممباچ القرءان.</p>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٢ — علي بن ابي طالب (م/س ٣٥–٣٧)</h3></div>
+<p>نام ڤنوه باݢيندا اياله <mark>علي بن أبي طالب بن عبد المطلب</mark>، دلاهيركن ڤد تاهون <mark>٦٠٢ مسيحي</mark> ياءيت <mark>٢١ تاهون سبلوم هجرة</mark>. ايبوڽ <mark>فاطمة بنت أسد</mark> دري <mark>بني هاشم</mark>. باݢيندا برݢلر <mark>كرم الله وجهه</mark>. سبلوم منجادي خليفة، باݢيندا اداله <mark>ڤنوليس وحيو</mark> دان ڤنوليس <mark>سورت ڤرجنجيان حديبية</mark>. باݢيندا اداله <mark>خليفة كأمڤت</mark>.</p>
+<ul class="isipenting">
+<li>مڽياست ڤمبونوهن عثمان مڠيكوت <mark>سالورن اوندڠ٢</mark>، بوكن دڠن بالس دندم.</li>
+<li>ملنتيق <mark>ݢابنور بهارو</mark> باݢي مڠݢنتيكن ڤنتدبير لام.</li>
+<li>ممينداهكن <mark>ڤوست ڤنتدبيرن</mark> دري مدينه ك <mark>كوفة</mark>.</li>
+<li><mark>معاوية</mark> د دمشق مندسق قصاص دلقساناكن ترلبيه دهولو ← برچتوس <mark>ڤرڠ صفين</mark>.</li></ul>
+<h3>ڤربنديڠن دوا خليفة</h3>
+<table><tr><th>ڤركارا</th><th>عثمان بن عفان</th><th>علي بن ابي طالب</th></tr>
+<tr><td>ترتيب</td><td>خليفة كتيݢ</td><td>خليفة كأمڤت</td></tr>
+<tr><td>ݢلرن</td><td>ذو النورين</td><td>كرم الله وجهه</td></tr>
+<tr><td>ڤلنتيقن</td><td>مجليس شورى، ٢٣ هجرة</td><td>سلڤس كوفاتن عثمان</td></tr>
+<tr><td>ڤوست ڤنتدبيرن</td><td>مدينه</td><td>كوفة</td></tr>
+<tr><td>چابرن اوتام</td><td>حاسوتن عبدالله بن سبأ</td><td>دسقن قصاص اوليه معاوية</td></tr>
+<tr><td>سومبڠن ترسرله</td><td>مصحف عثماني</td><td>ڤنوليس وحيو & ڤرجنجيان حديبية</td></tr></table>
+<h3>ڤتا مايندا</h3>
+<div class="mmap"><ul><li><span class="n0">خليفة إسلام</span><ul>
+<li><span class="n1">عثمان بن عفان</span><ul><li>ذو النورين — رقية & أم كلثوم</li><li>مجليس شورى ٢٣ه · ١٢ تاهون</li><li>مصحف عثماني</li><li>أرمينيا · أفريقا اوتارا · چيڤروس</li><li>اذان جمعة</li><li>حاسوتن عبدالله بن سبأ ← كڤوڠن ٢٢ هاري</li></ul></li>
+<li><span class="n1">علي بن ابي طالب</span><ul><li>٦٠٢م · بني هاشم</li><li>كرم الله وجهه</li><li>ڤنوليس وحيو</li><li>سالورن اوندڠ٢</li><li>ڤوست ڤنتدبيرن ك كوفة</li><li>معاوية ← ڤرڠ صفين</li></ul></li></ul></li></ul></div>
+<div class="tipbox"><h3>تيڤ ڤمبلاجرن</h3>
+<p><b>ليم سومبڠن عثمان:</b> «<b>ݢ</b>ابنور · <b>و</b>ايلايه · <b>م</b>صحف · <b>ت</b>انه · <b>ا</b>ذان» — «ݢـ-و-م-ت-ا».</p>
+<p><b>اڠك عثمان:</b> ٦ (لاهير سلڤس نبي) · ٢٣ (دلنتيق) · ١٢ (تاهون ممرينته) · ٢٢ (هاري كڤوڠن) · ٨٢ (اوسيا وفات).</p>
+<p><b>بيذا ݢلرن:</b> عثمان = دوا <mark>چهاي</mark> (دوا ايستري). علي = كرم الله وجهه.</p></div>
+<p style="font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.6rem">هلامن ٣٤ (ڤڠاجرن & كوسا كات اونيت ١) بلوم دمواتكن.</p>
+`},
+kuiz:[
+{tajuk:'اوبجيكتيف',type:'mcq',items:[
+{q:'اڤاكه ݢلرن عثمان بن عفان؟',opts:[{id:'a',t:'ذو النورين'},{id:'b',t:'كرم الله وجهه'},{id:'c',t:'الصديق'},{id:'d',t:'الفاروق'}],ans:'a',fb:'اونيت ١، م/س ٣٠'},
+{q:'عثمان بن عفان اداله خليفة يڠ ك برڤا؟',opts:[{id:'a',t:'كتيݢ'},{id:'b',t:'كدوا'},{id:'c',t:'كأمڤت'},{id:'d',t:'كليم'}],ans:'a',fb:'اونيت ١، م/س ٣٠'},
+{q:'برڤا لاماكه عثمان بن عفان ممرينته؟',opts:[{id:'a',t:'١٢ تاهون'},{id:'b',t:'١٠ تاهون'},{id:'c',t:'٢ تاهون'},{id:'d',t:'٢٣ تاهون'}],ans:'a',fb:'دلنتيق ٢٣ه — اونيت ١، م/س ٣١'},
+{q:'سياڤاكه يڠ مڠتواءي ڤرلواسن ولايه ك چيڤروس ڤد زمان عثمان؟',opts:[{id:'a',t:'أحنف بن قيس'},{id:'b',t:'سعد بن ابي وقاص'},{id:'c',t:'معاوية'},{id:'d',t:'الغفاري'}],ans:'a',fb:'اونيت ١، م/س ٣٣'},
+{q:'سياڤاكه يڠ مڠحاسوت رعيت منتڠ عثمان بن عفان؟',opts:[{id:'a',t:'عبدالله بن سبأ'},{id:'b',t:'معاوية بن ابي سفيان'},{id:'c',t:'مالك بن عوف'},{id:'d',t:'أحنف بن قيس'}],ans:'a',fb:'اونيت ١، م/س ٣٢'},
+{q:'سياڤاكه ايبو كڤد علي بن ابي طالب؟',opts:[{id:'a',t:'فاطمة بنت أسد'},{id:'b',t:'حمنة بنت سفيان'},{id:'c',t:'آمنة بنت وهب'},{id:'d',t:'خديجة بنت خويلد'}],ans:'a',fb:'اونيت ٢، م/س ٣٥'},
+{q:'ك ماناكه علي بن ابي طالب ممينداهكن ڤوست ڤنتدبيرن؟',opts:[{id:'a',t:'كوفة'},{id:'b',t:'دمشق'},{id:'c',t:'مكه'},{id:'d',t:'بصرة'}],ans:'a',fb:'اونيت ٢، م/س ٣٦'},
+{q:'اڤاكه ڤونچا اوتام برچتوسڽ ڤرڠ صفين؟',opts:[{id:'a',t:'معاوية مندسق قصاص كأتس ڤمبونوه عثمان دلقساناكن ترلبيه دهولو'},{id:'b',t:'معاوية مڠاكو ديريڽ نبي'},{id:'c',t:'رعيت كوفة اڠݢن ممبايركن زكاة'},{id:'d',t:'روم مڽرڠ سمڤادن شام'}],ans:'a',fb:'اونيت ٢، م/س ٣٦'}]},
+
+{tajuk:'بتول اتاو ساله',type:'tf',items:[
+{q:'عثمان بن عفان دلاهيركن ٦ تاهون سلڤس كلاهيرن رسول الله ﷺ.',ans:true,fb:'اونيت ١، م/س ٣٠'},
+{q:'عثمان بن عفان دلنتيق منجادي خليفة اوليه مجليس شورى ڤد تاهون ٢٣ هجرة.',ans:true,fb:'اونيت ١، م/س ٣١'},
+{q:'ݢلرن ذو النورين دبريكن كران عثمان مڠحافل القرءان دالم دوا قراءة.',ans:false,fb:'كران بركهوين دڠن دوا ڤوتري نبي ﷺ — م/س ٣٠'},
+{q:'رومه عثمان بن عفان دكڤوڠ سلاما ٢٢ هاري سبلوم باݢيندا دبونوه.',ans:true,fb:'اونيت ١، م/س ٣٢'},
+{q:'عثمان بن عفان وفات كتيك برأوسيا ٨٢ تاهون.',ans:true,fb:'١٨ ذوالحجة ٣٥ه — م/س ٣٢'},
+{q:'علي بن ابي طالب مڠمبيل تيندقن بالس دندم ترهادڤ ڤمبونوه عثمان.',ans:false,fb:'باݢيندا مڽياست مڠيكوت سالورن اوندڠ٢ — م/س ٣٦'},
+{q:'علي بن ابي طالب مروڤاكن سالاه سأورڠ ڤنوليس وحيو.',ans:true,fb:'اونيت ٢، م/س ٣٧'},
+{q:'معاوية بن ابي سفيان براد د كوفة سماس منتڠ علي بن ابي طالب.',ans:false,fb:'معاوية براد د دمشق — م/س ٣٦'}]},
+
+{tajuk:'ايسي تمڤت كوسوڠ',type:'isi',items:[
+{pre:'عثمان بن عفان برݢلر',post:'كران بركهوين دڠن دوا اورڠ ڤوتري رسول الله ﷺ.',bank:['ذو النورين','كرم الله وجهه','الفاروق','الأمين'],ans:'ذو النورين',fb:'اونيت ١، م/س ٣٠'},
+{pre:'عثمان بن عفان مڽراݢمكن باچاءن القرءان دڠن مڽوسون',post:'.',bank:['مصحف عثماني','كتاب الأم','صحيح البخاري','ديوان الجند'],ans:'مصحف عثماني',fb:'اونيت ١، م/س ٣٣'},
+{pre:'عثمان بن عفان ممولاكن اذان ڤرتام ڤد هاري',post:'.',bank:['جمعة','ايسنين','عرفة','راي'],ans:'جمعة',fb:'اونيت ١، م/س ٣٣'},
+{pre:'عثمان بن عفان دبونوه اوليه',post:'كتيك سدڠ ممباچ القرءان.',bank:['الغفاري','عبدالله بن سبأ','أحنف بن قيس','معاوية'],ans:'الغفاري',fb:'اونيت ١، م/س ٣٢'},
+{pre:'علي بن ابي طالب دلاهيركن ڤد تاهون',post:'مسيحي.',bank:['٦٠٢','٦٢٢','٥٧٠','٦٣٢'],ans:'٦٠٢',fb:'٢١ تاهون سبلوم هجرة — م/س ٣٥'},
+{pre:'علي بن ابي طالب براسل درڤد كتورونن',post:'.',bank:['بني هاشم','بني أمية','بني ثقيف','بني هوازن'],ans:'بني هاشم',fb:'اونيت ٢، م/س ٣٥'},
+{pre:'علي بن ابي طالب مروڤاكن ڤنوليس سورت',post:'.',bank:['ڤرجنجيان حديبية','ڤرلمباݢاءن مدينه','مصحف عثماني','ڤرجنجيان عقبة'],ans:'ڤرجنجيان حديبية',fb:'اونيت ٢، م/س ٣٧'},
+{pre:'ڤرتمڤورن انتارا علي دان معاوية دكنلي سباݢاي',post:'.',bank:['ڤرڠ صفين','ڤرڠ تبوك','ڤرڠ حنين','ڤرڠ خيبر'],ans:'ڤرڠ صفين',fb:'اونيت ٢، م/س ٣٦'}]},
+
+{tajuk:'ڤادنكن',type:'padan',
+rights:[{id:'r1',t:'ݢلرن عثمان بن عفان'},{id:'r2',t:'ݢلرن علي بن ابي طالب'},{id:'r3',t:'مڠحاسوت رعيت منتڠ عثمان'},{id:'r4',t:'ڤمبونوه عثمان بن عفان'},{id:'r5',t:'ممیمڤین ڤرلواسن ولايه ك چيڤروس'},{id:'r6',t:'ڤوست ڤنتدبيرن زمان علي'},{id:'r7',t:'ايبو كڤد علي بن ابي طالب'},{id:'r8',t:'ݢابنور دمشق يڠ مندسق قصاص'}],
+items:[{l:'ذو النورين',rid:'r1',fb:'م/س ٣٠'},{l:'كرم الله وجهه',rid:'r2',fb:'م/س ٣٥'},{l:'عبدالله بن سبأ',rid:'r3',fb:'م/س ٣٢'},{l:'الغفاري',rid:'r4',fb:'م/س ٣٢'},{l:'أحنف بن قيس',rid:'r5',fb:'م/س ٣٣'},{l:'كوفة',rid:'r6',fb:'م/س ٣٦'},{l:'فاطمة بنت أسد',rid:'r7',fb:'م/س ٣٥'},{l:'معاوية بن ابي سفيان',rid:'r8',fb:'م/س ٣٦'}]},
+
+{tajuk:'سوسون مڠيكوت اوروتن',type:'susun',items:[
+{q:'سوسون اوروتن خلفاء الراشدين:',steps:['ابو بكر الصديق','عمر الخطاب','عثمان بن عفان','علي بن ابي طالب'],fb:'اونيت ١–٢'},
+{q:'سوسون ڤريستيوا اخير ڤمرينتهن عثمان:',steps:['حاسوتن عبدالله بن سبأ ترسبار','رعيت باڠكيت منتڠ خليفة','رومه خليفة دكڤوڠ ٢٢ هاري','عثمان دتيكم كتيك ممباچ القرءان'],fb:'اونيت ١، م/س ٣٢'},
+{q:'سوسون تيندقن علي سلڤس دلنتيق منجادي خليفة:',steps:['مڽياست ڤمبونوهن عثمان مڠيكوت اوندڠ٢','ملنتيق ݢابنور بهارو','ممينداهكن ڤوست ڤنتدبيرن ك كوفة','مڠهادڤي دسقن معاوية'],fb:'اونيت ٢، م/س ٣٦'},
+{q:'سوسون ڤريستيوا هيدوڤ عثمان بن عفان:',steps:['دلاهيركن ٦ تاهون سلڤس كلاهيرن نبي ﷺ','بركهوين دڠن رقية','بركهوين دڠن أم كلثوم','دلنتيق منجادي خليفة ڤد ٢٣ هجرة','وفات ڤد ١٨ ذوالحجة ٣٥ هجرة'],fb:'اونيت ١، م/س ٣٠–٣٢'},
+{q:'سوسون لڠكه ڤڽوسونن مصحف عثماني:',steps:['تيمبول ڤربيذاءن باچاءن دكالڠن اومت','خليفة عثمان مڠارهكن ڤڽراݢمن','مصحف دسوسون مڠيكوت ساتو باچاءن','مصحف دهنتر ك ولايه٢ إسلام'],fb:'اونيت ١، م/س ٣٣'},
+{q:'سوسون درڤد اول ك اخير زمان ڤمرينتهن:',steps:['ڤرلواسن ولايه ك أرمينيا دان چيڤروس','ڤمبونوهن خليفة عثمان','ڤلنتيقن علي سباݢاي خليفة','ڤرڠ صفين'],fb:'اونيت ١–٢'},
+{q:'سوسون ڤرانن علي سبلوم منجادي خليفة:',steps:['ممولوق إسلام كتيك مودا','منوليس وحيو يڠ دترون','منوليس سورت ڤرجنجيان حديبية','دلنتيق منجادي خليفة كأمڤت'],fb:'اونيت ٢، م/س ٣٥–٣٧'},
+{q:'سوسون اڠك زمان عثمان دري كچيل ك بسر:',steps:['٦ تاهون سلڤس كلاهيرن نبي ﷺ','١٢ تاهون ممرينته','٢٢ هاري كڤوڠن','٢٣ هجرة دلنتيق','٨٢ تاهون اوسيا وفات'],fb:'اونيت ١'}]},
+
+{tajuk:'كنل ڤستي',type:'kenal',items:[
+{q:'سياڤاكه اكو؟ اكو خليفة كتيݢ، دان اكو مڽوسون مصحف اونتوق مڽراݢمكن باچاءن القرءان.',opts:[{id:'a',t:'عثمان بن عفان'},{id:'b',t:'علي بن ابي طالب'},{id:'c',t:'عمر الخطاب'},{id:'d',t:'معاوية'}],ans:'a',fb:'م/س ٣٠، ٣٣'},
+{q:'سياڤاكه اكو؟ اكو منوليس وحيو، دان اكو جوݢ منوليس سورت ڤرجنجيان حديبية.',opts:[{id:'a',t:'علي بن ابي طالب'},{id:'b',t:'عثمان بن عفان'},{id:'c',t:'أحنف بن قيس'},{id:'d',t:'عبدالله بن سبأ'}],ans:'a',fb:'م/س ٣٧'},
+{q:'كنل ڤستي بادن اين: اي ملنتيق عثمان بن عفان سباݢاي خليفة.',opts:[{id:'a',t:'مجليس شورى'},{id:'b',t:'مجليس ݢابنور'},{id:'c',t:'مجليس تنترا'},{id:'d',t:'مجليس قاضي'}],ans:'a',fb:'م/س ٣١'},
+{q:'كنل ڤستي كوتا اين: اي منجادي ڤوست ڤنتدبيرن باهارو زمان علي بن ابي طالب.',opts:[{id:'a',t:'كوفة'},{id:'b',t:'دمشق'},{id:'c',t:'مدينه'},{id:'d',t:'بصرة'}],ans:'a',fb:'م/س ٣٦'},
+{q:'كنل ڤستي ݢلرن اين: مقصودڽ «ڤميليق دوا چهاي».',opts:[{id:'a',t:'ذو النورين'},{id:'b',t:'كرم الله وجهه'},{id:'c',t:'أمين الأمة'},{id:'d',t:'سيف الله'}],ans:'a',fb:'م/س ٣٠'},
+{q:'كنل ڤستي توكوه اين: اي مڽببكن ڤرڤچاهن اومت دڠن حاسوتن ڤالسو تنتڠ خليفة.',opts:[{id:'a',t:'عبدالله بن سبأ'},{id:'b',t:'أحنف بن قيس'},{id:'c',t:'الغفاري'},{id:'d',t:'معاوية'}],ans:'a',fb:'م/س ٣٢'},
+{q:'كنل ڤستي ولايه اين: اي دبوك ڤد زمان عثمان دبواه ڤيمڤينن أحنف بن قيس.',opts:[{id:'a',t:'چيڤروس'},{id:'b',t:'ڤرسي'},{id:'c',t:'يمن'},{id:'d',t:'حبشة'}],ans:'a',fb:'م/س ٣٣'},
+{q:'كنل ڤستي ڤرينسيڤ اين: علي بن ابي طالب مڠݢوناكنڽ اونتوق مڽلسايكن كيس ڤمبونوهن عثمان.',opts:[{id:'a',t:'مڽياست مڠيكوت سالورن اوندڠ٢'},{id:'b',t:'مڠهوكوم تنڤا سياستن'},{id:'c',t:'ممبيارکن كيس ايت'},{id:'d',t:'مڽره كڤد معاوية'}],ans:'a',fb:'م/س ٣٦'}]},
+
+{tajuk:'كسن دان سبب',type:'ks',items:[
+{q:'اڤاكه كسن ڤربيذاءن باچاءن القرءان دكالڠن اومت دان اڤ تيندقن عثمان؟',kesan:[{id:'k1',t:'عثمان مڽوسون مصحف يڠ سراݢم'},{id:'k2',t:'عثمان ملارڠ ڤمباچاءن القرءان'},{id:'k3',t:'عثمان مڠهنتر تنترا ك ولايه'},{id:'k4',t:'عثمان مڠمباليكن حق تانه'}],sebab:[{id:'s1',t:'كران ڤربيذاءن باچاءن بوليه مڽببكن ڤرسليسيهن دكالڠن اومت'},{id:'s2',t:'كران القرءان بلوم دتوليس لڠسوڠ'},{id:'s3',t:'كران رعيت اڠݢن ممباچ القرءان'},{id:'s4',t:'كران باچاءن ايت ساله سموڽ'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٣'},
+{q:'اڤاكه كسن حاسوتن عبدالله بن سبأ دان مڠاڤا اي بربهاي؟',kesan:[{id:'k1',t:'رعيت باڠكيت منتڠ خليفة سهيڠݢ رومهڽ دكڤوڠ'},{id:'k2',t:'رعيت برستوجو دڠن سموا داسر خليفة'},{id:'k3',t:'ولايه إسلام برتمبه لواس'},{id:'k4',t:'مصحف عثماني دباتلكن'}],sebab:[{id:'s1',t:'كران فتنه دان بريتا ڤالسو مموسنهکن كڤرچاياءن رعيت كڤد ڤميمڤين'},{id:'s2',t:'كران خليفة تيدق مڠوروسکن ولايه'},{id:'s3',t:'كران خليفة ملارڠ اذان جمعة'},{id:'s4',t:'كران خليفة تيدق ملنتيق ݢابنور'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٢'},
+{q:'اڤاكه كسن ڤمبونوهن عثمان ترهادڤ ڤمرينتهن علي؟',kesan:[{id:'k1',t:'علي مڠهادڤي دسقن حبت اونتوق ملقساناكن قصاص'},{id:'k2',t:'سموا رعيت برستوجو دڠن علي'},{id:'k3',t:'ولايه إسلام برتمبه امان'},{id:'k4',t:'معاوية دلنتيق منجادي خليفة'}],sebab:[{id:'s1',t:'كران معاوية مندسق قصاص دلقساناكن سبلوم بيعة دبريكن'},{id:'s2',t:'كران علي اڠݢن منجادي خليفة'},{id:'s3',t:'كران ڤمبونوهڽ تيدق دكنلي لڠسوڠ'},{id:'s4',t:'كران عثمان تيادا وارث'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٦'},
+{q:'اڤاكه كسن ڤميندهن ڤوست ڤنتدبيرن ك كوفة دان مڠاڤا؟',kesan:[{id:'k1',t:'ڤنتدبيرن لبيه حمڤير دڠن ولايه يڠ برماسئله'},{id:'k2',t:'مدينه دتيڠݢلكن ترس'},{id:'k3',t:'كوفة منجادي كوتا ڤرنياݢاءن دنيا'},{id:'k4',t:'معاوية مڽره سرتا مرتا'}],sebab:[{id:'s1',t:'كران كدودوقن كوفة مموداهكن كاولن اتس ولايه سبله تيمور'},{id:'s2',t:'كران مدينه تله موسنه'},{id:'s3',t:'كران رعيت مدينه مڽينكيرکن علي'},{id:'s4',t:'كران كوفة اداله كوتا كلاهيرن علي'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٦'},
+{q:'اڤاكه كسن سيكڤ عثمان يڠ ملنتيق ݢابنور عاديل؟',kesan:[{id:'k1',t:'ڤنتدبيرن ولايه برجالن دڠن لبيه تراتور'},{id:'k2',t:'ولايه إسلام برڤچه بله'},{id:'k3',t:'رعيت اڠݢن ممبايركن زكاة'},{id:'k4',t:'ڤرلواسن ولايه ترحنتي'}],sebab:[{id:'s1',t:'كران ڤمیمڤین يڠ عاديل منجاݢ حق دان كڤرچاياءن رعيت'},{id:'s2',t:'كران ݢابنور دلنتيق دري كلوارݢ سنديري'},{id:'s3',t:'كران ݢابنور دبري كواس تنڤا بطسن'},{id:'s4',t:'كران رعيت تاكوتكن ݢابنور'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٣'},
+{q:'اڤاكه كسن ڤرڠ صفين ترهادڤ اومت إسلام؟',kesan:[{id:'k1',t:'برلاكو ڤرڤچاهن دكالڠن اومت إسلام'},{id:'k2',t:'اومت إسلام برساتو سڤنوهڽ'},{id:'k3',t:'ولايه روم دتاكلوق'},{id:'k4',t:'مصحف عثماني دتوليس سمولا'}],sebab:[{id:'s1',t:'كران دوا ڤيهق سسام مسلم برسليسيه فهم تنتڠ چارا منونتوت كأديلن'},{id:'s2',t:'كران روم منچمڤوري اوروسن مريك'},{id:'s3',t:'كران رعيت اڠݢن برهجره'},{id:'s4',t:'كران تيادا خليفة لڠسوڠ ڤد كتيك ايت'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٦'},
+{q:'اڤاكه كسن تيندقن عثمان مڠمباليكن حق تانه كڤد رعيت؟',kesan:[{id:'k1',t:'كهيدوڤن ايكونومي رعيت برتمبه بايق'},{id:'k2',t:'رعيت برڤينده ك كوتا لاءين'},{id:'k3',t:'حاصيل چوكاي ترحنتي'},{id:'k4',t:'ݢابنور دلوچوتكن جواتن'}],sebab:[{id:'s1',t:'كران رعيت بوليه مڠوسهاكن تانه مريك سنديري اونتوق منچاري رزقي'},{id:'s2',t:'كران تانه ايت دجوال كڤد ڤداݢڠ'},{id:'s3',t:'كران رعيت دبيبسكن درڤد زكاة'},{id:'s4',t:'كران تانه ايت دجاديكن كوبو ڤرتاهنن'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٣'},
+{q:'مڠاڤاكه علي منولق تيندقن بالس دندم، دان اڤ كسنڽ؟',kesan:[{id:'k1',t:'كيس ايت دسياست مڠيكوت سالورن اوندڠ٢'},{id:'k2',t:'ڤمبونوه ايت دبونوه سرتا مرتا'},{id:'k3',t:'كيس ايت دتوتوڤ تنڤا سياستن'},{id:'k4',t:'كيس ايت دسرهکن كڤد روم'}],sebab:[{id:'s1',t:'كران كأديلن ڤرلو دتݢقكن دڠن بوقتي، بوكن دڠن امره'},{id:'s2',t:'كران علي تاكوتكن معاوية'},{id:'s3',t:'كران ڤمبونوهڽ تركاءيت دڠن كلوارݢڽ'},{id:'s4',t:'كران رعيت ملارڠ سياستن'}],ansK:'k1',ansS:'s1',fb:'م/س ٣٦'}]},
+
+{tajuk:'كلاسيفيكاسي',type:'klas',bins:['عثمان بن عفان','علي بن ابي طالب'],arah:'ماكلومت اين برككاءن دڠن خليفة يڠ مان؟',items:[
+{t:'ݢلرن ذو النورين',bin:0,fb:'م/س ٣٠'},
+{t:'ݢلرن كرم الله وجهه',bin:1,fb:'م/س ٣٥'},
+{t:'مڽوسون مصحف عثماني',bin:0,fb:'م/س ٣٣'},
+{t:'ممينداهكن ڤوست ڤنتدبيرن ك كوفة',bin:1,fb:'م/س ٣٦'},
+{t:'ممولاكن اذان ڤرتام هاري جمعة',bin:0,fb:'م/س ٣٣'},
+{t:'منوليس سورت ڤرجنجيان حديبية',bin:1,fb:'م/س ٣٧'},
+{t:'دكڤوڠ سلاما ٢٢ هاري د رومهڽ',bin:0,fb:'م/س ٣٢'},
+{t:'مڠهادڤي دسقن معاوية دالم ڤرڠ صفين',bin:1,fb:'م/س ٣٦'}]},
+
+{tajuk:'سيتواسي',type:'situasi',items:[
+{q:'كامو ترديڠر خبر بوروق تنتڠ ݢورو كامو دريڤد راكن، تتاڤي تيادا بوقتي. اڤ تيندقن ترباءيق؟',opts:[{id:'a',t:'تيدق مڽيبركنڽ، دان مڽمق كبنرن دڠن ڤيهق يڠ برتڠݢوڠجواب'},{id:'b',t:'مڽيبركنڽ سوڤايا سموا اورڠ برهاتي٢'},{id:'c',t:'ممڤرچاياءيڽ كران راكن كامو جوجور'},{id:'d',t:'ممبواة عدوان منتڠ ݢورو ايت'}],ans:'a',fb:'كسن حاسوتن عبدالله بن سبأ — م/س ٣٢'},
+{q:'كتوا كلس كامو دتودوه مڠمبيل واڠ كلس. اڤاكه چارا يڠ ڤاليڠ حمڤير دڠن تيندقن علي بن ابي طالب؟',opts:[{id:'a',t:'ممبواة سياستن يڠ اديل دهولو سبلوم مڠمبيل تيندقن'},{id:'b',t:'تروس مڠهوكومڽ دهادڤن كلس'},{id:'c',t:'ممبيارکن ساج ڤركارا ايت'},{id:'d',t:'مڠاجق راكن مموليوڽ'}],ans:'a',fb:'م/س ٣٦'},
+{q:'كلس كامو ممباچ دوعا دڠن چارا يڠ برلاءينن سهيڠݢ برچلارو. اڤاكه چدڠن ترباءيق؟',opts:[{id:'a',t:'مڽتوجوءي ساتو چارا يڠ سه اونتوق دباچ برسام‌سام'},{id:'b',t:'مڠاتاكن هاڽ چارا كامو يڠ بتول'},{id:'c',t:'ممبيارکن ستياڤ اورڠ ممباچ لاءين٢'},{id:'d',t:'برهنتي ممباچ دوعا'}],ans:'a',fb:'ڤرينسيڤ ڤڽراݢمن مصحف عثماني — م/س ٣٣'},
+{q:'كامو دلنتيق منجادي كتوا كومڤولن دان ڤرلو ممیله اهلي جواتنكواس. اڤاكه اساس يڠ ڤاليڠ تڤت؟',opts:[{id:'a',t:'ممیله اورڠ يڠ اماناه دان برككبوليهن، والاوڤون بوكن كاون راڤت'},{id:'b',t:'ممیله كاون راڤت كامو ساج'},{id:'c',t:'ممیله اورڠ يڠ ڤاليڠ ڤوڤولر'},{id:'d',t:'ممیله سچارا اوندي بوتا'}],ans:'a',fb:'عثمان ملنتيق ݢابنور يڠ عاديل — م/س ٣٣'},
+{q:'دوا اورڠ راكن كامو برݢادوه سهيڠݢ كلس ترباݢي دوا كومڤولن. اڤاكه ڤڠاجرن ڤرڠ صفين يڠ ڤاليڠ سسواي؟',opts:[{id:'a',t:'ڤرسليسيهن سسام سنديري مروڬيكن سموا ڤيهق — ڤرلو دداماي‌كن سݢرا'},{id:'b',t:'بياركن مريك برݢادوه سهيڠݢ ساتو ڤيهق منڠ'},{id:'c',t:'ڤيليه ساتو ڤيهق دان سوكوڠ سڤنوهڽ'},{id:'d',t:'كلوار درڤد كلس ايت'}],ans:'a',fb:'م/س ٣٦'},
+{q:'كامو دبري تڠݢوڠجواب منجاݢ ڤرالاتن سوكن سيكوله. اڤاكه سيكڤ يڠ سلاري دڠن حديث «ستياڤ كامو اداله ڤميمڤين»؟',opts:[{id:'a',t:'منجاݢڽ دڠن چرمت كران كامو اكن دسوءال تنتڠ اماناه ايت'},{id:'b',t:'مڠݢوناکنڽ اونتوق ديري سنديري دهولو'},{id:'c',t:'مڽرهکن كڤد اورڠ لاءين كران كامو سيبوق'},{id:'d',t:'منجاݢڽ هاڽ اڤابيلا ݢورو مليهت'}],ans:'a',fb:'م/س ٣٧'},
+{q:'كامو داڤت مڠمباليكن بارڠ يڠ سالاه دأمبيل درڤد راكن سكلس. اڤاكه تيندقن يڠ ڤاليڠ حمڤير دڠن داسر حق تانه عثمان؟',opts:[{id:'a',t:'مڠمباليكن حق ايت كڤد ڤميليقڽ والاوڤون تيدق دمينتا'},{id:'b',t:'مڽيمڤنڽ سهيڠݢ اي داتڠ منونتوت'},{id:'c',t:'ممباهاݢيكنڽ دڠن راكن يڠ لاءين'},{id:'d',t:'مڽرهکنڽ كڤد سسياڤا يڠ ممرلوكن'}],ans:'a',fb:'م/س ٣٣'},
+{q:'كامو مليهت راكن مڽبركن ݢمبر ڤالسو تنتڠ سبواه سيكوله لاءين. اڤاكه تيندقن ترباءيق؟',opts:[{id:'a',t:'مڠيڠتكنڽ بهاوا فتنه بوليه مروسقکن اورڠ يڠ تيدق برسالة'},{id:'b',t:'ايكوت مڽيبركنڽ كران راماي سوده تاهو'},{id:'c',t:'ممبيارکن ساج كران بوكن سيكوله كامو'},{id:'d',t:'ممبواة ݢمبر بالس اونتوق سيكوله ايت'}],ans:'a',fb:'م/س ٣٢'}]},
+
+{tajuk:'كسن ساله',type:'salah',items:[
+{words:['عثمان','بن','عفان','اداله','خليفة','كأمڤت','دالم','إسلام'],wrong:5,repl:[{id:'a',t:'كتيݢ'},{id:'b',t:'كدوا'},{id:'c',t:'ڤرتام'},{id:'d',t:'كليم'}],ansR:'a',fb:'م/س ٣٠'},
+{words:['عثمان','دلنتيق','منجادي','خليفة','ڤد','تاهون','٣٥','هجرة'],wrong:6,repl:[{id:'a',t:'٢٣'},{id:'b',t:'١٢'},{id:'c',t:'٢٢'},{id:'d',t:'٨٢'}],ansR:'a',fb:'٣٥ه اياله تاهون وفات — م/س ٣١–٣٢'},
+{words:['رومه','عثمان','دكڤوڠ','سلاما','١٢','هاري'],wrong:4,repl:[{id:'a',t:'٢٢'},{id:'b',t:'٢٠'},{id:'c',t:'٣٥'},{id:'d',t:'٨٢'}],ansR:'a',fb:'م/س ٣٢'},
+{words:['ݢلرن','ذو','النورين','دبري','كڤد','علي','بن','ابي','طالب'],wrong:5,repl:[{id:'a',t:'عثمان بن عفان'},{id:'b',t:'أحنف بن قيس'},{id:'c',t:'معاوية'},{id:'d',t:'عمر الخطاب'}],ansR:'a',fb:'م/س ٣٠'},
+{words:['علي','بن','ابي','طالب','ممينداهكن','ڤوست','ڤنتدبيرن','ك','دمشق'],wrong:8,repl:[{id:'a',t:'كوفة'},{id:'b',t:'مدينه'},{id:'c',t:'مكه'},{id:'d',t:'بصرة'}],ansR:'a',fb:'دمشق اداله ڤوست معاوية — م/س ٣٦'},
+{words:['ايبو','كڤد','علي','بن','ابي','طالب','اياله','آمنة','بنت','وهب'],wrong:7,repl:[{id:'a',t:'فاطمة'},{id:'b',t:'حمنة'},{id:'c',t:'خديجة'},{id:'d',t:'رقية'}],ansR:'a',fb:'فاطمة بنت أسد — م/س ٣٥'},
+{words:['عثمان','ممولاكن','اذان','ڤرتام','ڤد','هاري','راي'],wrong:6,repl:[{id:'a',t:'جمعة'},{id:'b',t:'ايسنين'},{id:'c',t:'عرفة'},{id:'d',t:'عاشوراء'}],ansR:'a',fb:'م/س ٣٣'},
+{words:['ڤرتمڤورن','انتارا','علي','دان','معاوية','دكنلي','سباݢاي','ڤرڠ','حنين'],wrong:8,repl:[{id:'a',t:'صفين'},{id:'b',t:'تبوك'},{id:'c',t:'طائف'},{id:'d',t:'خيبر'}],ansR:'a',fb:'م/س ٣٦'}]}
+]};
+
+/* ═══ ڤلاجرن ٣ — مبشرين بالجنة ═══ */
+const P3={nama:'مبشرين بالجنة',
+nota:{dalil:{ar:'ارْمِ سَعْدُ، فِدَاكَ أَبِي وَأُمِّي',
+ref:'حديث رواية البخاري دان مسلم',
+ms:'«ڤانهله واهاي <mark>سعد</mark>، ايبو باڤاكو منجادي <mark>جامينن</mark> باڬيمو.» سبدا رسول الله ﷺ كڤد سعد بن ابي وقاص دالم ڤرڠ أحد.',
+src:'اونيت ٢، م/س ٤٣ — اين حديث، بوكن ايات القرءان'},
+html:`
+<p><b>مبشرين بالجنة</b> برمقصود ڤارا صحابة يڠ تله <mark>دبريتاكن خبر ݢمبيرا</mark> اكن ممڤرأوليه <mark>شرݢ</mark> سماس مريك ماسيه هيدوڤ. ڤلاجرن اين مڠنڠكن دوا اورڠ درڤد مريك.</p>
+<div class="unithead"><h3>اونيت ١ — سعيد بن زيد القرشي (م/س ٤١–٤٢)</h3></div>
+<table><tr><th>ڤركارا</th><th>ماكلومت</th></tr>
+<tr><td>نام</td><td>سعيد بن زيد بن عمرو بن نفيل</td></tr>
+<tr><td>ݢلرن</td><td><mark>أبو الأعور</mark></td></tr>
+<tr><td>باڤا</td><td><mark>زيد بن عمرو بن نفيل</mark> — منولق ڤڽمبهن برهالا سبلوم كداتڠن إسلام</td></tr>
+<tr><td>ڤرتالين</td><td><mark>اديق ايڤر عمر الخطاب</mark> — ايستريڽ فاطمة بنت الخطاب</td></tr>
+<tr><td>حديث</td><td>مريوايتكن <mark>٤٨ حديث</mark></td></tr>
+<tr><td>وفات</td><td>هاري <mark>جمعة تاهون ٥١ هجرة</mark> د <mark>العقيق</mark>، دكبوميكن د مدينه</td></tr></table>
+<ul class="isipenting">
+<li>منجادي <mark>ڤڠينتيڤ</mark> ڬرق‌ݢري كافيله قريش سبلوم <mark>ڤرڠ بدر</mark> — توݢس بربهاي يڠ ممرلوكن كبرانين دان كتليتين.</li>
+<li><mark>منولق جواتن ݢابنور دمشق</mark> — بوقتي باݢيندا تيدق ݢيلاكن ڤڠكت دان كواس.</li>
+<li>روميه سعيد اداله فاطمة بنت الخطاب؛ درومه مريكاله عمر الخطاب مندڠر باچاءن القرءان سبلوم ممولوق إسلام.</li></ul>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٢ — سعد بن ابي وقاص (م/س ٤٣–٤٥)</h3></div>
+<table><tr><th>ڤركارا</th><th>ماكلومت</th></tr>
+<tr><td>نام سبنر</td><td><mark>سعد بن مالك الزهري</mark></td></tr>
+<tr><td>ايبو</td><td><mark>حمنة بنت سفيان</mark></td></tr>
+<tr><td>ڤرتالين</td><td>داتوقڽ <mark>وهيب بن عبد مناف</mark> — باڤا سودارا كڤد <mark>آمنة</mark>، ايبو رسول الله ﷺ</td></tr>
+<tr><td>ممولوق إسلام</td><td>ڤد اوسيا <mark>١٧ تاهون</mark>، انتارا <mark>تيݢ اورڠ ترأول</mark></td></tr>
+<tr><td>ݢلرن</td><td><mark>سيڠا يڠ مڽمبوڽيكن كوكوڽ</mark></td></tr>
+<tr><td>كاءستيميواءن</td><td><mark>ڤمانه ڤرتام</mark> دالم إسلام دان اورڠ <mark>ڤرتام ترکنا ڤانه</mark></td></tr>
+<tr><td>ڤرڠ</td><td><mark>ڤاڠليما ڤرڠ ڤرسي</mark> ڤد زمان خليفة عمر الخطاب</td></tr>
+<tr><td>وفات</td><td>تاهون <mark>٥٤ هجرة</mark>، دكبوميكن د <mark>البقيع</mark></td></tr></table>
+<ul class="isipenting">
+<li><b>اوجين ترأيبت:</b> ايبوڽ <mark>موݢوق لاڤر</mark> اونتوق ممقساڽ منيڠݢلكن إسلام. سعد ككل تݢوه — تاعت كڤد ايبو باڤا تيدق ترماسوق دالم ڤركارا يڠ منتڠ الله.</li>
+<li>دالم <mark>ڤرڠ أحد</mark>، رسول الله ﷺ منجاديكن <mark>كدوا ايبو باڤا باݢيندا</mark> سباݢاي جامينن كڤد سعد — ساتو ڤڠهرݢاءن يڠ تيدق دبريكن كڤد صحابة لاءين.</li></ul>
+<h3>ڤربنديڠن دوا صحابة</h3>
+<table><tr><th>ڤركارا</th><th>سعيد بن زيد</th><th>سعد بن ابي وقاص</th></tr>
+<tr><td>ݢلرن</td><td>أبو الأعور</td><td>سيڠا يڠ مڽمبوڽيكن كوكوڽ</td></tr>
+<tr><td>سومبڠن اوتام</td><td>ڤڠينتيڤ سبلوم ڤرڠ بدر</td><td>ڤمانه ڤرتام؛ ڤاڠليما ڤرڠ ڤرسي</td></tr>
+<tr><td>اوجين</td><td>تاورن ڤڠكت (ݢابنور دمشق)</td><td>تكانن ايبو — موݢوق لاڤر</td></tr>
+<tr><td>وفات</td><td>٥١ هجرة، العقيق</td><td>٥٤ هجرة، البقيع</td></tr></table>
+<h3>ڤتا مايندا</h3>
+<div class="mmap"><ul><li><span class="n0">مبشرين بالجنة</span><ul>
+<li><span class="n1">سعيد بن زيد</span><ul><li>أبو الأعور</li><li>اديق ايڤر عمر</li><li>٤٨ حديث</li><li>ڤڠينتيڤ سبلوم بدر</li><li>تولق ݢابنور دمشق</li><li>٥١ه — العقيق</li></ul></li>
+<li><span class="n1">سعد بن ابي وقاص</span><ul><li>سعد بن مالك الزهري</li><li>إسلام اوسيا ١٧</li><li>ڤمانه ڤرتام</li><li>جامينن ايبو باڤا نبي ﷺ</li><li>ڤاڠليما ڤرڠ ڤرسي</li><li>٥٤ه — البقيع</li></ul></li></ul></li></ul></div>
+<div class="tipbox"><h3>تيڤ ڤمبلاجرن</h3>
+<p><b>بيذاكن دوا «سعـ»:</b> <mark>سعيـد</mark> ادا هوروف «ي» — «<b>ي</b>» اونتوق «<b>٥١</b>» (وفات دهولو). <mark>سعد</mark> تيادا «ي» — وفات كمودين، <mark>٥٤</mark>.</p>
+<p><b>تمڤت وفات:</b> سعي<b>د</b> → العقي<b>ق</b> (كدوا٢ڽ برأخير كراس). سع<b>د</b> → البقي<b>ع</b>.</p>
+<p><b>ايمڤت اوجين سعد:</b> «<b>ا</b>يبو موݢوق · <b>ڤ</b>انه أحد · <b>ڤ</b>رڠ ڤرسي · <b>ك</b>سابرن» — «ا-ڤ-ڤ-ك».</p></div>
+`},
+kuiz:[
+{tajuk:'اوبجيكتيف',type:'mcq',items:[
+{q:'اڤاكه مقصود «مبشرين بالجنة»؟',opts:[{id:'a',t:'مريك يڠ دبريتاكن خبر ݢمبيرا اكن ممڤرأوليه شرݢ سماس ماسيه هيدوڤ'},{id:'b',t:'مريك يڠ مڠحافل سلوروه القرءان'},{id:'c',t:'مريك يڠ منجادي خليفة سلڤس نبي ﷺ'},{id:'d',t:'مريك يڠ شهيد دالم ڤرڠ بدر'}],ans:'a',fb:'ڤلاجرن ٣، م/س ٤١'},
+{q:'اڤاكه ݢلرن سعيد بن زيد؟',opts:[{id:'a',t:'أبو الأعور'},{id:'b',t:'أبو حامد'},{id:'c',t:'ذو النورين'},{id:'d',t:'أبو تراب'}],ans:'a',fb:'اونيت ١، م/س ٤١'},
+{q:'برڤا بواه حديث يڠ دريوايتكن اوليه سعيد بن زيد؟',opts:[{id:'a',t:'٤٨ حديث'},{id:'b',t:'١٧ حديث'},{id:'c',t:'٥١ حديث'},{id:'d',t:'٥٤ حديث'}],ans:'a',fb:'اونيت ١، م/س ٤٢'},
+{q:'اڤاكه جواتن يڠ دتولق اوليه سعيد بن زيد؟',opts:[{id:'a',t:'ݢابنور دمشق'},{id:'b',t:'ڤاڠليما ڤرڠ ڤرسي'},{id:'c',t:'قاضي مدينه'},{id:'d',t:'ڤڠاوال بيت المال'}],ans:'a',fb:'اونيت ١، م/س ٤٢'},
+{q:'اڤاكه نام سبنر سعد بن ابي وقاص؟',opts:[{id:'a',t:'سعد بن مالك الزهري'},{id:'b',t:'سعد بن زيد بن نفيل'},{id:'c',t:'سعد بن عمرو الخطاب'},{id:'d',t:'سعد بن وهيب بن عبد مناف'}],ans:'a',fb:'اونيت ٢، م/س ٤٣'},
+{q:'ڤد اوسيا برڤاكه سعد بن ابي وقاص ممولوق إسلام؟',opts:[{id:'a',t:'١٧ تاهون'},{id:'b',t:'٧ تاهون'},{id:'c',t:'٢٧ تاهون'},{id:'d',t:'١٢ تاهون'}],ans:'a',fb:'انتارا تيݢ اورڠ ترأول — م/س ٤٣'},
+{q:'اڤاكه كاءستيميواءن سعد بن ابي وقاص دالم بيدڠ ڤپراڠن؟',opts:[{id:'a',t:'ڤمانه ڤرتام دالم إسلام دان اورڠ ڤرتام ترکنا ڤانه'},{id:'b',t:'ڤنوڠڬڠ كودا ڤرتام دالم إسلام'},{id:'c',t:'ڤنجاݢ بندرا ڤرتام دالم إسلام'},{id:'d',t:'ڤمبينا كوبو ڤرتام دالم إسلام'}],ans:'a',fb:'اونيت ٢، م/س ٤٣'},
+{q:'سعد بن ابي وقاص منجادي ڤاڠليما ڤرڠ ڤرسي ڤد زمان خليفة يڠ مان؟',opts:[{id:'a',t:'عمر الخطاب'},{id:'b',t:'ابو بكر الصديق'},{id:'c',t:'عثمان بن عفان'},{id:'d',t:'علي بن ابي طالب'}],ans:'a',fb:'اونيت ٢، م/س ٤٤'}]},
+
+{tajuk:'بتول اتاو ساله',type:'tf',items:[
+{q:'سعيد بن زيد اداله اديق ايڤر كڤد عمر الخطاب.',ans:true,fb:'ايستريڽ فاطمة بنت الخطاب — م/س ٤١'},
+{q:'باڤا سعيد بن زيد، ياءيت زيد بن عمرو، منولق ڤڽمبهن برهالا سبلوم كداتڠن إسلام.',ans:true,fb:'اونيت ١، م/س ٤١'},
+{q:'سعيد بن زيد منجادي ڤڠينتيڤ ڬرق‌ݢري كافيله قريش سبلوم ڤرڠ أحد.',ans:false,fb:'سبلوم ڤرڠ بدر — م/س ٤٢'},
+{q:'سعيد بن زيد وفات ڤد تاهون ٥١ هجرة دان دكبوميكن د مدينه.',ans:true,fb:'وفات د العقيق — م/س ٤٢'},
+{q:'داتوق سعد بن ابي وقاص اداله باڤا سودارا كڤد آمنة، ايبو رسول الله ﷺ.',ans:true,fb:'وهيب بن عبد مناف — م/س ٤٣'},
+{q:'سعد بن ابي وقاص منيڠݢلكن إسلام كتيك ايبوڽ موݢوق لاڤر.',ans:false,fb:'باݢيندا ككل تݢوه دڠن إسلام — م/س ٤٤'},
+{q:'رسول الله ﷺ منجاديكن كدوا ايبو باڤا باݢيندا سباݢاي جامينن كڤد سعد دالم ڤرڠ أحد.',ans:true,fb:'م/س ٤٣'},
+{q:'سعد بن ابي وقاص دكبوميكن د العقيق.',ans:false,fb:'دكبوميكن د البقيع — م/س ٤٥'}]},
+
+{tajuk:'ايسي تمڤت كوسوڠ',type:'isi',items:[
+{pre:'سعيد بن زيد برݢلر',post:'.',bank:['أبو الأعور','أبو حامد','ذو النورين','أبو تراب'],ans:'أبو الأعور',fb:'م/س ٤١'},
+{pre:'ايستري سعيد بن زيد برنام',post:'، اديق كڤد عمر الخطاب.',bank:['فاطمة بنت الخطاب','حمنة بنت سفيان','فاطمة بنت أسد','رقية'],ans:'فاطمة بنت الخطاب',fb:'م/س ٤١'},
+{pre:'سعيد بن زيد وفات ڤد هاري',post:'تاهون ٥١ هجرة.',bank:['جمعة','ايسنين','خميس','سبتو'],ans:'جمعة',fb:'م/س ٤٢'},
+{pre:'سعيد بن زيد منجادي ڤڠينتيڤ ڬرق‌ݢري كافيله قريش سبلوم ڤرڠ',post:'.',bank:['بدر','أحد','خندق','حنين'],ans:'بدر',fb:'م/س ٤٢'},
+{pre:'ايبو سعد بن ابي وقاص برنام',post:'.',bank:['حمنة بنت سفيان','فاطمة بنت أسد','آمنة بنت وهب','فاطمة بنت الخطاب'],ans:'حمنة بنت سفيان',fb:'م/س ٤٣'},
+{pre:'سعد بن ابي وقاص دݢلر',post:'كران كبرانين دان كرندهن هاتيڽ.',bank:['سيڠا يڠ مڽمبوڽيكن كوكوڽ','ڤميليق دوا چهاي','ڤدڠ الله','حجة الإسلام'],ans:'سيڠا يڠ مڽمبوڽيكن كوكوڽ',fb:'م/س ٤٣'},
+{pre:'ايبو سعد بن ابي وقاص',post:'اونتوق ممقسا اڽ منيڠݢلكن إسلام.',bank:['موݢوق لاڤر','برڤينده رومه','مڠاده كڤد قريش','مڽمبوڽيكن هرتاڽ'],ans:'موݢوق لاڤر',fb:'م/س ٤٤'},
+{pre:'سعد بن ابي وقاص وفات ڤد تاهون',post:'هجرة.',bank:['٥٤','٥١','١٧','٤٨'],ans:'٥٤',fb:'م/س ٤٥'}]},
+
+{tajuk:'ڤادنكن',type:'padan',
+rights:[{id:'r1',t:'ݢلرن سعيد بن زيد'},{id:'r2',t:'ݢلرن سعد بن ابي وقاص'},{id:'r3',t:'ايستري سعيد بن زيد'},{id:'r4',t:'ايبو سعد بن ابي وقاص'},{id:'r5',t:'تمڤت وفات سعيد بن زيد'},{id:'r6',t:'تمڤت ڤرکوبورن سعد بن ابي وقاص'},{id:'r7',t:'بيلاڠن حديث يڠ دريوايتكن سعيد بن زيد'},{id:'r8',t:'اوسيا سعد كتيك ممولوق إسلام'}],
+items:[{l:'أبو الأعور',rid:'r1',fb:'م/س ٤١'},{l:'سيڠا يڠ مڽمبوڽيكن كوكوڽ',rid:'r2',fb:'م/س ٤٣'},{l:'فاطمة بنت الخطاب',rid:'r3',fb:'م/س ٤١'},{l:'حمنة بنت سفيان',rid:'r4',fb:'م/س ٤٣'},{l:'العقيق',rid:'r5',fb:'م/س ٤٢'},{l:'البقيع',rid:'r6',fb:'م/س ٤٥'},{l:'٤٨ حديث',rid:'r7',fb:'م/س ٤٢'},{l:'١٧ تاهون',rid:'r8',fb:'م/س ٤٣'}]},
+
+{tajuk:'سوسون مڠيكوت اوروتن',type:'susun',items:[
+{q:'سوسون ڤريستيوا هيدوڤ سعد بن ابي وقاص:',steps:['ممولوق إسلام ڤد اوسيا ١٧ تاهون','ايبوڽ موݢوق لاڤر ممقساڽ مورتد','منجادي ڤمانه دالم ڤرڠ أحد','منجادي ڤاڠليما ڤرڠ ڤرسي','وفات ڤد تاهون ٥٤ هجرة'],fb:'م/س ٤٣–٤٥'},
+{q:'سوسون ڤريستيوا هيدوڤ سعيد بن زيد:',steps:['بركهوين دڠن فاطمة بنت الخطاب','منجادي ڤڠينتيڤ سبلوم ڤرڠ بدر','منولق جواتن ݢابنور دمشق','وفات ڤد تاهون ٥١ هجرة'],fb:'م/س ٤١–٤٢'},
+{q:'سوسون دوا صحابة اين مڠيكوت تاهون وفات:',steps:['سعيد بن زيد (٥١ هجرة)','سعد بن ابي وقاص (٥٤ هجرة)'],fb:'م/س ٤٢، ٤٥'},
+{q:'سوسون لڠكه سعد مڠهادڤي اوجين ايبوڽ:',steps:['ايبوڽ اڠݢن ماكن دان مينوم','سعد تتڤ تݢوه دڠن ايمانڽ','سعد ككل برلمه لمبوت دان ملايان ايبوڽ دڠن بايق','ايبوڽ اخيرڽ ماكن سمولا'],fb:'م/س ٤٤'},
+{q:'سوسون ڤريستيوا ڤرڠ أحد يڠ ملیبتکن سعد:',steps:['تنترا إسلام مڠهادڤي سراڠن قريش','سعد ممانه منتڠ موسوه','رسول الله ﷺ منجاديكن ايبو باڤاڽ جامينن','سعد ترسبار سباݢاي ڤمانه ترباءيق'],fb:'م/س ٤٣'},
+{q:'سوسون اڠك ڤنتيڠ ڤلاجرن اين دري كچيل ك بسر:',steps:['١٧ (اوسيا سعد مموق إسلام)','٤٨ (حديث سعيد بن زيد)','٥١ (تاهون وفات سعيد)','٥٤ (تاهون وفات سعد)'],fb:'م/س ٤١–٤٥'},
+{q:'سوسون كدودوقن كتورونن سعد بن ابي وقاص:',steps:['وهيب بن عبد مناف (داتوق)','آمنة بنت وهب (سڤوڤو)','رسول الله ﷺ'],fb:'م/س ٤٣'},
+{q:'سوسون تيندقن سعيد بن زيد كتيك دتاورکن جواتن:',steps:['تاورن جواتن ݢابنور دمشق دترما درڤد خليفة','سعيد منيمبڠ تڠݢوڠجواب جواتن ايت','سعيد منولق جواتن ترسبوت','سعيد تروس هيدوڤ سدرهان'],fb:'م/س ٤٢'}]},
+
+{tajuk:'كنل ڤستي',type:'kenal',items:[
+{q:'سياڤاكه اكو؟ اكو منولق جواتن ݢابنور دمشق والاوڤون اي جواتن يڠ تيڠڬي.',opts:[{id:'a',t:'سعيد بن زيد'},{id:'b',t:'سعد بن ابي وقاص'},{id:'c',t:'أحنف بن قيس'},{id:'d',t:'معاوية'}],ans:'a',fb:'م/س ٤٢'},
+{q:'سياڤاكه اكو؟ اكو ڤمانه ڤرتام دالم إسلام دان اورڠ ڤرتام ترکنا ڤانه.',opts:[{id:'a',t:'سعد بن ابي وقاص'},{id:'b',t:'سعيد بن زيد'},{id:'c',t:'علي بن ابي طالب'},{id:'d',t:'عمر الخطاب'}],ans:'a',fb:'م/س ٤٣'},
+{q:'كنل ڤستي توكوه اين: باڤاڽ منولق ڤڽمبهن برهالا والاوڤون إسلام بلوم داتڠ.',opts:[{id:'a',t:'سعيد بن زيد'},{id:'b',t:'سعد بن ابي وقاص'},{id:'c',t:'عثمان بن عفان'},{id:'d',t:'أحنف بن قيس'}],ans:'a',fb:'زيد بن عمرو بن نفيل — م/س ٤١'},
+{q:'كنل ڤستي تمڤت اين: د سيني سعيد بن زيد مڠهيمبوسکن نفس ترأخير.',opts:[{id:'a',t:'العقيق'},{id:'b',t:'البقيع'},{id:'c',t:'كوفة'},{id:'d',t:'دمشق'}],ans:'a',fb:'م/س ٤٢'},
+{q:'كنل ڤستي اوجين اين: اي داتڠ دري اورڠ يڠ ڤاليڠ ديچينتاءي، بوكن دري موسوه.',opts:[{id:'a',t:'ايبو سعد موݢوق لاڤر اونتوق ممقساڽ منيڠݢلكن إسلام'},{id:'b',t:'سعد دتاون اوليه قريش'},{id:'c',t:'سعد دحاولو كلوار دري مكه'},{id:'d',t:'سعد دلوچوتكن جواتن ڤاڠليما'}],ans:'a',fb:'م/س ٤٤'},
+{q:'كنل ڤستي تندا كاءستيميواءن اين: رسول الله ﷺ منجاديكن ايبو باڤا باݢيندا سباݢاي جامينن.',opts:[{id:'a',t:'سعد بن ابي وقاص دالم ڤرڠ أحد'},{id:'b',t:'سعيد بن زيد سبلوم ڤرڠ بدر'},{id:'c',t:'علي بن ابي طالب د حديبية'},{id:'d',t:'عثمان بن عفان سماس تبوك'}],ans:'a',fb:'م/س ٤٣'},
+{q:'كنل ڤستي توݢس اين: اي ممرلوكن كبرانين، كتليتين دان كراحسياءن سبلوم ڤرڠ بدر.',opts:[{id:'a',t:'مڠينتيڤ ڬرق‌ݢري كافيله قريش'},{id:'b',t:'ممباهاݢي هرتا رمڤسن'},{id:'c',t:'منوليس وحيو'},{id:'d',t:'مڽوسون مصحف'}],ans:'a',fb:'م/س ٤٢'},
+{q:'كنل ڤستي ݢلرن اين: مقصودڽ برانی تتاڤي تيدق سومبوڠ.',opts:[{id:'a',t:'سيڠا يڠ مڽمبوڽيكن كوكوڽ'},{id:'b',t:'أبو الأعور'},{id:'c',t:'ذو النورين'},{id:'d',t:'حجة الإسلام'}],ans:'a',fb:'م/س ٤٣'}]},
+
+{tajuk:'كسن دان سبب',type:'ks',items:[
+{q:'اڤاكه كسن سيكڤ سعيد بن زيد منولق جواتن ݢابنور دان مڠاڤا؟',kesan:[{id:'k1',t:'باݢيندا منجادي چونتوه اورڠ يڠ تيدق ݢيلاكن ڤڠكت'},{id:'k2',t:'باݢيندا دحوكوم اوليه خليفة'},{id:'k3',t:'باݢيندا دحاولو كلوار دري مدينه'},{id:'k4',t:'باݢيندا كهيلڠن سموا هرتاڽ'}],sebab:[{id:'s1',t:'كران باݢيندا سدر جواتن اداله اماناه برت يڠ اكن دسوءال د اخيرة'},{id:'s2',t:'كران باݢيندا تيدق ڤندي منتدبير'},{id:'s3',t:'كران باݢيندا سدڠ ساكيت'},{id:'s4',t:'كران باݢيندا اڠݢن برڤينده رومه'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٢'},
+{q:'اڤاكه كسن ايبو سعد موݢوق لاڤر، دان اڤ ڤنديرين سعد؟',kesan:[{id:'k1',t:'سعد ككل تݢوه دڠن إسلام تتاڤي تتڤ ملايان ايبوڽ دڠن بايق'},{id:'k2',t:'سعد منيڠݢلكن إسلام دمي ايبوڽ'},{id:'k3',t:'سعد مماره دان منيڠݢلكن ايبوڽ'},{id:'k4',t:'سعد ممقسا ايبوڽ ممولوق إسلام'}],sebab:[{id:'s1',t:'كران تاعت كڤد ايبو باڤا تيدق ترماسوق دالم ڤركارا يڠ منتڠ الله'},{id:'s2',t:'كران سعد تيدق مڽايڠي ايبوڽ'},{id:'s3',t:'كران ايبوڽ بوكن كتورونن قريش'},{id:'s4',t:'كران رسول الله ﷺ ملارڠ باݢيندا ملايان ايبوڽ'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٤'},
+{q:'اڤاكه كسن كماهيرن ممانه سعد ترهادڤ تنترا إسلام دالم ڤرڠ أحد؟',kesan:[{id:'k1',t:'باريسن موسوه داڤت دتاهن دري حمڤير كڤد رسول الله ﷺ'},{id:'k2',t:'ڤرڠ ايت دتمتكن تنڤا ڤرتمڤورن'},{id:'k3',t:'موسوه تروس ممولوق إسلام'},{id:'k4',t:'تنترا إسلام مندڤت هرتا رمڤسن'}],sebab:[{id:'s1',t:'كران ڤانه بوليه مڠنا موسوه دري جارق جاءوه سبلوم مريك ممارا'},{id:'s2',t:'كران موسوه تيادا سنجات لڠسوڠ'},{id:'s3',t:'كران چواچ ترلالو ڤانس'},{id:'s4',t:'كران سعد براد سأورڠ ديري د مدن ڤرڠ'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٣'},
+{q:'مڠاڤاكه سعيد بن زيد دڤيليه اونتوق مڠينتيڤ كافيله قريش، دان اڤ كسنڽ؟',kesan:[{id:'k1',t:'ماكلومت ڬرق‌ݢري موسوه سمڤاي كڤد تنترا إسلام'},{id:'k2',t:'كافيله قريش تروس مڽره'},{id:'k3',t:'ڤرڠ بدر داڤت دايلقكن'},{id:'k4',t:'قريش ممولوق إسلام'}],sebab:[{id:'s1',t:'كران باݢيندا برانی، تليتي دان بوليه دڤرچايا مڽيمڤن راحسيا'},{id:'s2',t:'كران باݢيندا مڠنالي جالن ك شام'},{id:'s3',t:'كران باݢيندا سأورڠ ڤداݢڠ'},{id:'s4',t:'كران باݢيندا اديق ايڤر عمر'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٢'},
+{q:'اڤاكه كسن ݢلرن «سيڠا يڠ مڽمبوڽيكن كوكوڽ» ترهادڤ ݢمبرن ديري سعد؟',kesan:[{id:'k1',t:'باݢيندا دكنڠ سباݢاي اورڠ يڠ برانی نامون رنده هاتي'},{id:'k2',t:'باݢيندا دكنڠ سباݢاي اورڠ يڠ سومبوڠ'},{id:'k3',t:'باݢيندا دكنڠ سباݢاي اورڠ يڠ ڤنتاكوت'},{id:'k4',t:'باݢيندا دكنڠ سباݢاي اورڠ يڠ كاي'}],sebab:[{id:'s1',t:'كران كوكو يڠ دسمبوڽيكن برمقصود ككواتن يڠ تيدق دتونجوق‌تونجوقكن'},{id:'s2',t:'كران باݢيندا تيدق ڤرنه برڤرڠ'},{id:'s3',t:'كران باݢيندا مڽمبوڽيكن هرتاڽ'},{id:'s4',t:'كران باݢيندا سنتياس برديام ديري'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٣'},
+{q:'اڤاكه كسن ڤرلنتيقن سعد سباݢاي ڤاڠليما ڤرڠ ڤرسي؟',kesan:[{id:'k1',t:'ولايه إسلام برتمبه لواس ك عراق دان ڤرسي'},{id:'k2',t:'مدينه دتيڠݢلكن كوسوڠ'},{id:'k3',t:'خليفة عمر ملتقكن جواتن'},{id:'k4',t:'ڤرڠ ايت دباتلكن'}],sebab:[{id:'s1',t:'كران باݢيندا ممڤوڽاءي ڤڠالمن دان كماهيرن ڤپراڠن يڠ تيڠڬي'},{id:'s2',t:'كران باݢيندا كتورونن راج ڤرسي'},{id:'s3',t:'كران تيادا صحابة لاءين يڠ برسدیا'},{id:'s4',t:'كران باݢيندا ڤاليڠ كاي دكالڠن صحابة'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٤'},
+{q:'اڤاكه كسن باڤا سعيد بن زيد منولق ڤڽمبهن برهالا سبلوم إسلام داتڠ؟',kesan:[{id:'k1',t:'كلوارݢڽ لبيه موده منريما اجرن توحيد اڤابيلا إسلام داتڠ'},{id:'k2',t:'كلوارݢڽ دحاولو كلوار دري مكه'},{id:'k3',t:'كلوارݢڽ منولق إسلام'},{id:'k4',t:'كلوارݢڽ منجادي ڤميمڤين قريش'}],sebab:[{id:'s1',t:'كران هاتي يڠ سوده منولق كباتيلن لبيه بردیا منريما كبنرن'},{id:'s2',t:'كران مريك تاكوتكن قريش'},{id:'s3',t:'كران مريك ممڤوڽاءي هرتا يڠ باڽق'},{id:'s4',t:'كران مريك تيڠݢل جاءوه دري كعبة'}],ansK:'k1',ansS:'s1',fb:'م/س ٤١'},
+{q:'اڤاكه كسن سعيد بن زيد مريوايتكن ٤٨ حديث؟',kesan:[{id:'k1',t:'سومبڠنڽ منمبه سيمڤنن سونه نبي ﷺ اونتوق ݢنراسي سلڤسڽ'},{id:'k2',t:'باݢيندا دلنتيق منجادي خليفة'},{id:'k3',t:'باݢيندا دبري هرتا يڠ باڽق'},{id:'k4',t:'باݢيندا دلاراڠ برڤرڠ'}],sebab:[{id:'s1',t:'كران حديث اداله سومبر روجوقن كدوا سلڤس القرءان'},{id:'s2',t:'كران حديث ايت دتوليس دالم مصحف'},{id:'s3',t:'كران باݢيندا ڤاليڠ لام هيدوڤ'},{id:'s4',t:'كران باݢيندا اديق ايڤر عمر'}],ansK:'k1',ansS:'s1',fb:'م/س ٤٢'}]},
+
+{tajuk:'كلاسيفيكاسي',type:'klas',bins:['سعيد بن زيد','سعد بن ابي وقاص'],arah:'ماكلومت اين برككاءن دڠن صحابة يڠ مان؟',items:[
+{t:'برݢلر أبو الأعور',bin:0,fb:'م/س ٤١'},
+{t:'ڤمانه ڤرتام دالم إسلام',bin:1,fb:'م/س ٤٣'},
+{t:'مريوايتكن ٤٨ حديث',bin:0,fb:'م/س ٤٢'},
+{t:'ايبوڽ موݢوق لاڤر ممقساڽ مورتد',bin:1,fb:'م/س ٤٤'},
+{t:'منولق جواتن ݢابنور دمشق',bin:0,fb:'م/س ٤٢'},
+{t:'ڤاڠليما ڤرڠ ڤرسي زمان عمر',bin:1,fb:'م/س ٤٤'},
+{t:'وفات ڤد تاهون ٥١ هجرة د العقيق',bin:0,fb:'م/س ٤٢'},
+{t:'دكبوميكن د ڤرکوبورن البقيع',bin:1,fb:'م/س ٤٥'}]},
+
+{tajuk:'سيتواسي',type:'situasi',items:[
+{q:'ايبو كامو مڽوروه كامو ڤونتيڠ كلس اݢام اونتوق ايكوت برجالن٢. اڤاكه تيندقن يڠ سلاري دڠن ڤنديرين سعد بن ابي وقاص؟',opts:[{id:'a',t:'منولق دڠن لمه لمبوت دان مننڠكن ايبو، سرتا منچاري ماس لاءين اونتوق كلوار برسام'},{id:'b',t:'ايكوت ساج كران تاعت كڤد ايبو واجب دالم سموا حال'},{id:'c',t:'مماره دان تيدق برچاكڤ دڠن ايبو'},{id:'d',t:'مڽمبوڽيكن ديري دري ايبو'}],ans:'a',fb:'تاعت كڤد ايبو باڤا بوكن دالم ڤركارا منتڠ الله — م/س ٤٤'},
+{q:'كامو دتاورکن جواتن ڤڠاواس سيكوله تتاڤي كامو تاهو كامو تيدق داڤت ملقساناكنڽ دڠن بايق. اڤ تيندقن ترباءيق؟',opts:[{id:'a',t:'منولق دڠن جوجور دان منجلسکن سببڽ كڤد ݢورو'},{id:'b',t:'منريماڽ سباب اي منجاديكن كامو ترکنل'},{id:'c',t:'منريماڽ لالو ممبيارکن توݢس ترسبوت'},{id:'d',t:'منولق تنڤا مموساتکن سبارڠ ڤنجلسن'}],ans:'a',fb:'سعيد بن زيد منولق جواتن ݢابنور — م/س ٤٢'},
+{q:'كامو ڤاليڠ ڤندي دالم ڤاسوقن كوءيز سيكوله. اڤاكه سيكڤ يڠ سلاري دڠن ݢلرن «سيڠا يڠ مڽمبوڽيكن كوكوڽ»؟',opts:[{id:'a',t:'ممبنتو ڤاسوقن سچارا برسوڠڬوه تنڤا مڠهبور‌هبوركن ككبوليهن كامو'},{id:'b',t:'ممبريتاهو سموا اورڠ باهاوا كامو ڤاليڠ ڤندي'},{id:'c',t:'مڽمبوڽيكن ككبوليهن كامو دان تيدق ممبنتو'},{id:'d',t:'مموهون سوڤايا كامو ساج يڠ منجواب'}],ans:'a',fb:'م/س ٤٣'},
+{q:'كامو دبري راحسيا ڤرانچڠن كجوتن حاري جادي ݢورو. اڤاكه ڤڠاجرن سعيد بن زيد يڠ ڤاليڠ سسواي؟',opts:[{id:'a',t:'منجاݢ راحسيا ايت دڠن تليتي سهيڠݢ ماس يڠ دتتڤكن'},{id:'b',t:'ممبريتاهو ساتو اورڠ راكن راڤت ساج'},{id:'c',t:'ممبريتاهو ݢورو ايت سوڤايا اي برسدیا'},{id:'d',t:'ممبيارکن راكن لاءين ممبوچور راحسيا ايت'}],ans:'a',fb:'كتليتين ڤڠينتيڤ سبلوم بدر — م/س ٤٢'},
+{q:'كامو دلنتيق منجادي كتوا كومڤولن سوكن دان اهلي كامو ممبواة كسيلاڤن. اڤاكه تيندقن يڠ ڤاليڠ سسواي دڠن سيفت سعد سباݢاي ڤاڠليما؟',opts:[{id:'a',t:'منونجوقكن چارا يڠ بتول دان ممبيمبيڠ مريك دڠن ساور'},{id:'b',t:'مڽالهكن مريك دهادڤن ڤاسوقن لاون'},{id:'c',t:'مڠمبيل عاليه سموا توݢس مريك'},{id:'d',t:'مڽرهکن ككتوءان كڤد اورڠ لاءين'}],ans:'a',fb:'م/س ٤٤'},
+{q:'راكن كامو ممولوق إسلام دان كلوارݢڽ مماره اڽ. اڤاكه سوكوڠن ترباءيق برداسركن كيسه سعد؟',opts:[{id:'a',t:'مڠيڠتكنڽ ككل تݢوه دڠن ايمان سرتا تروس برلاكو بايق كڤد كلوارݢڽ'},{id:'b',t:'مڽوروهڽ منيڠݢلكن رومه كلوارݢڽ سݢرا'},{id:'c',t:'مڽوروهڽ مڽمبوڽيكن ايمانڽ سلاما٢ڽ'},{id:'d',t:'مڽوروهڽ برݢادوه دڠن كلوارݢڽ'}],ans:'a',fb:'م/س ٤٤'},
+{q:'كامو مليهت راكن سكلس مڽيمڤن سمبوڽي ڤنچاڤاين‌ڽ سوڤايا تيدق دڤوجي. اڤ ڤنيلاين كامو؟',opts:[{id:'a',t:'اي سيكڤ رنده هاتي، سلاري دڠن ݢلرن سعد بن ابي وقاص'},{id:'b',t:'اي منونجوقكن اي تيدق يقين ڤد ديري سنديري'},{id:'c',t:'اي سيكڤ ڤنتاكوت'},{id:'d',t:'اي سيكڤ سومبوڠ دالم بنتوق لاءين'}],ans:'a',fb:'م/س ٤٣'},
+{q:'كامو دأوڤه راكن اونتوق منوليس نوتا سالين‌ن يڠ كامو تاهو تيدق تڤت. اڤ تيندقن ترباءيق؟',opts:[{id:'a',t:'منولق دان مننغهكن اڽ منچاري سومبر يڠ سه'},{id:'b',t:'منوليسڽ كران دبايرکن'},{id:'c',t:'منوليسڽ تتاڤي منمبه نوتا كچيل'},{id:'d',t:'ممبيارکن راكن لاءين منوليسڽ'}],ans:'a',fb:'كتليتين دان اماناه — م/س ٤٢'}]},
+
+{tajuk:'كسن ساله',type:'salah',items:[
+{words:['سعيد','بن','زيد','برݢلر','ذو','النورين'],wrong:4,repl:[{id:'a',t:'أبو الأعور'},{id:'b',t:'أبو حامد'},{id:'c',t:'حجة الإسلام'},{id:'d',t:'أبو تراب'}],ansR:'a',fb:'م/س ٤١'},
+{words:['سعيد','بن','زيد','مريوايتكن','٥٤','بواه','حديث'],wrong:4,repl:[{id:'a',t:'٤٨'},{id:'b',t:'٥١'},{id:'c',t:'١٧'},{id:'d',t:'٨٠'}],ansR:'a',fb:'م/س ٤٢'},
+{words:['سعيد','بن','زيد','مڠينتيڤ','كافيله','قريش','سبلوم','ڤرڠ','أحد'],wrong:8,repl:[{id:'a',t:'بدر'},{id:'b',t:'خندق'},{id:'c',t:'حنين'},{id:'d',t:'تبوك'}],ansR:'a',fb:'م/س ٤٢'},
+{words:['نام','سبنر','سعد','بن','ابي','وقاص','اياله','سعد','بن','زيد'],wrong:9,repl:[{id:'a',t:'مالك'},{id:'b',t:'عمرو'},{id:'c',t:'سفيان'},{id:'d',t:'وهيب'}],ansR:'a',fb:'سعد بن مالك الزهري — م/س ٤٣'},
+{words:['سعد','بن','ابي','وقاص','ممولوق','إسلام','ڤد','اوسيا','٢٧','تاهون'],wrong:8,repl:[{id:'a',t:'١٧'},{id:'b',t:'٧'},{id:'c',t:'٤٨'},{id:'d',t:'١٢'}],ansR:'a',fb:'م/س ٤٣'},
+{words:['ايبو','سعد','بن','ابي','وقاص','برنام','فاطمة','بنت','أسد'],wrong:6,repl:[{id:'a',t:'حمنة'},{id:'b',t:'آمنة'},{id:'c',t:'خديجة'},{id:'d',t:'رقية'}],ansR:'a',fb:'حمنة بنت سفيان — م/س ٤٣'},
+{words:['سعد','منجادي','ڤاڠليما','ڤرڠ','ڤرسي','ڤد','زمان','خليفة','عثمان'],wrong:8,repl:[{id:'a',t:'عمر الخطاب'},{id:'b',t:'ابو بكر'},{id:'c',t:'علي'},{id:'d',t:'معاوية'}],ansR:'a',fb:'م/س ٤٤'},
+{words:['سعد','بن','ابي','وقاص','دكبوميكن','د','العقيق'],wrong:6,repl:[{id:'a',t:'البقيع'},{id:'b',t:'مدينه'},{id:'c',t:'كوفة'},{id:'d',t:'مكه'}],ansR:'a',fb:'العقيق اياله تمڤت وفات سعيد بن زيد — م/س ٤٢، ٤٥'}]}
+]};
+
+/* ═══ ڤلاجرن ٤ — مسلمة المجاهدة ═══ */
+const P4={nama:'مسلمة المجاهدة',
+nota:{dalil:{ar:'إِذْ قَالَتِ ٱمْرَأَتُ عِمْرَٰنَ رَبِّ إِنِّى نَذَرْتُ لَكَ مَا فِى بَطْنِى مُحَرَّرًا فَتَقَبَّلْ مِنِّىٓ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ',
+ref:'سورة آل عمران، ٣٥',
+ms:'كتيك ايستري عمران بردعا: «واهاي توهنكو! سسوڠݢوهڽ اكو <mark>ننذركن</mark> اڤ يڠ ادا دالم كندوڠنكو سباݢاي همبا يڠ <mark>خصوص برخدمت</mark> كڤداءمو؛ مك تريماله درڤداكو. سسوڠݢوهڽ اڠكاوله يڠ مها مندڠر لاڬي مها مڠتاهوءي.»',
+src:'اونيت ١، م/س ٥٠'},
+html:`
+<div class="unithead"><h3>اونيت ١ — مريم (م/س ٥٠–٥٣)</h3></div>
+<p>مريم اداله <mark>ايبو كڤد نبي عيسى عليه السلام</mark>. باڤاڽ <mark>عمران</mark> دان ايبوڽ <mark>حنة</mark>. سبلوم مريم دلاهيركن، ايبوڽ برنذر مڽرهکن انقڽ اونتوق <mark>برخدمت د بيت المقدس</mark>. مريم دلتقكن دبواه <mark>جاݢاءن ايستري نبي زكريا</mark>. سماس براد د <mark>محراب</mark>، <mark>ملائكة جبريل</mark> داتڠ منمويڽ دان مڽمڤايكن خبر ككانداڠنڽ.</p>
+<div class="dalil" style="text-align:right"><div class="ayat" style="font-size:1.25rem">قَالَ إِنَّمَآ أَنَا۠ رَسُولُ رَبِّكِ لِأَهَبَ لَكِ غُلَٰمًا زَكِيًّا</div><div class="ref">سورة مريم، ٢٠–٢١ (اونيت ١، م/س ٥١)</div><div class="ms">جبريل برکات: «سسوڠݢوهڽ اكو اوتوسن توهنمو، اونتوق مڠورنياكن كڤدامو سأورڠ انق للاكي يڠ <mark>سوچي</mark>.»</div></div>
+<ul class="isipenting">
+<li>مريم <mark>دچموه ماشاركت</mark> كتيك مڠندوڠ تنڤا سوامي، نامون تتڤ <mark>تابه</mark> دان بردياءم دري كران يقين كڤد الله.</li>
+<li>مريم <mark>منديديق نبي عيسى</mark> ممباچ كتاب سجق كچيل.</li>
+<li>مريم برڤينده ك سبواه <mark>ݢونوڠ د لبنان</mark>، منچاري رزقي دڠن <mark>منونون</mark> دان <mark>منواي</mark> — بوقتي اي براوسها سنديري، تيدق مڠهارڤ بلس كاسيهن.</li>
+<li>مريم اداله <mark>ساتو٢ڽ نام ڤرمڤوان</mark> يڠ دسبوت دالم القرءان.</li></ul>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٢ — آسية (م/س ٥٤–٥٦)</h3></div>
+<p>نام ڤنوهڽ <mark>آسية بنت مزاحم</mark>، ڤرماءيسوري كڤد <mark>فرعون</mark>. بلياو بركهوين ڤد اوسيا <mark>١٢ تاهون</mark>. اڤابيلا باي <mark>نبي موسى</mark> دجومڤاي، آسيةله يڠ <mark>ممبلا</mark> دان مموهون سوڤايا باي ايت دڤليهارا، بوكن دبونوه. اڤابيلا كبنرن سمڤاي كڤداڽ، آسية <mark>برايمان تنڤا راݢو</mark> والاوڤون سوامیڽ مڠاكو ديري توهن.</p>
+<div class="dalil" style="text-align:right"><div class="ayat" style="font-size:1.25rem">رَبِّ ٱبْنِ لِى عِندَكَ بَيْتًا فِى ٱلْجَنَّةِ</div><div class="ref">سورة التحريم، ١١ (اونيت ٢، م/س ٥٦)</div><div class="ms">«واهاي توهنكو! بينالاه اونتوقكو دسيسيمو سبواه <mark>رومه دالم شرݢ</mark>.»</div></div>
+<ul class="isipenting"><li>آسية <mark>دسيقسا</mark> اتس ارهن فرعون، دلقساناكن اوليه <mark>هامان</mark>.</li>
+<li>بلياو <mark>وفات دالم كأداءن ترسڽوم</mark> سمبيل مڠاݢوڠكن الله — بوقتي ايمان لبيه كوات درڤد سيقسا.</li></ul>
+<h3>ڤربنديڠن دوا مسلمة</h3>
+<table><tr><th>ڤركارا</th><th>مريم</th><th>آسية</th></tr>
+<tr><td>ڤرتالين</td><td>ايبو نبي عيسى ع.س</td><td>ڤرماءيسوري فرعون؛ ايبو اڠكت نبي موسى ع.س</td></tr>
+<tr><td>ايبو / باڤا</td><td>حنة / عمران</td><td>بنت مزاحم</td></tr>
+<tr><td>اوجين</td><td>چموهن ماشاركت</td><td>سيقساءن سوامي سنديري</td></tr>
+<tr><td>سيكڤ</td><td>تابه، سبر، براوسها سنديري</td><td>برانی، تݢس، تيدق ݢونچڠ ايمانڽ</td></tr>
+<tr><td>دالم القرءان</td><td>ساتو٢ڽ نام ڤرمڤوان دسبوت</td><td>چونتوه اورڠ برايمان (التحريم ١١)</td></tr></table>
+<h3>ڤتا مايندا</h3>
+<div class="mmap"><ul><li><span class="n0">مسلمة المجاهدة</span><ul>
+<li><span class="n1">مريم</span><ul><li>عمران & حنة</li><li>نذر ايبو — بيت المقدس</li><li>جاݢاءن ايستري نبي زكريا</li><li>جبريل د محراب</li><li>دچموه — تتڤ تابه</li><li>ݢونوڠ د لبنان: منونون & منواي</li></ul></li>
+<li><span class="n1">آسية</span><ul><li>بنت مزاحم</li><li>بركهوين اوسيا ١٢</li><li>ممبلا باي نبي موسى</li><li>برايمان تنڤا راݢو</li><li>دسيقسا اوليه هامان</li><li>وفات ترسڽوم — التحريم ١١</li></ul></li></ul></li></ul></div>
+<div class="tipbox"><h3>تيڤ ڤمبلاجرن</h3>
+<p><b>ايڠت كلوارݢ مريم:</b> «<b>ع</b>مران باڤا · <b>ح</b>نة ايبو» — «ع-ح» سڤرتي «<b>ع</b>ا<b>ح</b>» بونڽيڽ ڤندق.</p>
+<p><b>ايمڤت اوجين مريم:</b> <mark>نذر · محراب · چموهن · ݢونوڠ</mark> — «ن-م-چ-ݢ».</p>
+<p><b>اڠك آسية:</b> ١٢ (اوسيا بركهوين) · التحريم ١١ (ايات ڤڠيقتيرافن). دوا اڠك كچيل، موده دايڠت.</p>
+<p><b>بيذاكن:</b> مريـ<b>م</b> — <b>م</b>حراب. آ<b>س</b>ية — <b>س</b>يقسا.</p></div>
+`},
+kuiz:[
+{tajuk:'اوبجيكتيف',type:'mcq',items:[
+{q:'سياڤاكه باڤا كڤد مريم؟',opts:[{id:'a',t:'عمران'},{id:'b',t:'زكريا'},{id:'c',t:'مزاحم'},{id:'d',t:'هامان'}],ans:'a',fb:'اونيت ١، م/س ٥٠'},
+{q:'اڤاكه نذر يڠ دبواة اوليه ايبو مريم؟',opts:[{id:'a',t:'مڽرهکن انقڽ اونتوق برخدمت د بيت المقدس'},{id:'b',t:'مڽرهکن هرتاڽ كڤد فقير مسكين'},{id:'c',t:'برڤواس سلاما ستاهون'},{id:'d',t:'برهجره ك لبنان'}],ans:'a',fb:'سورة آل عمران ٣٥ — م/س ٥٠'},
+{q:'دمانا مريم برتمو دڠن ملائكة جبريل؟',opts:[{id:'a',t:'د محراب'},{id:'b',t:'د ݢونوڠ لبنان'},{id:'c',t:'د استان فرعون'},{id:'d',t:'د بيت المقدس ساج'}],ans:'a',fb:'سورة مريم ٢٠–٢١ — م/س ٥١'},
+{q:'اڤاكه ڤكرجاءن مريم كتيك تيڠݢل د ݢونوڠ د لبنان؟',opts:[{id:'a',t:'منونون دان منواي'},{id:'b',t:'برنياݢ كاءين'},{id:'c',t:'مڠاجر د سيكوله'},{id:'d',t:'ممليهارا كمبيڠ'}],ans:'a',fb:'اونيت ١، م/س ٥٢'},
+{q:'اڤاكه نام ڤنوه آسية؟',opts:[{id:'a',t:'آسية بنت مزاحم'},{id:'b',t:'آسية بنت عمران'},{id:'c',t:'آسية بنت حنة'},{id:'d',t:'آسية بنت هامان'}],ans:'a',fb:'اونيت ٢، م/س ٥٤'},
+{q:'ڤد اوسيا برڤاكه آسية بركهوين دڠن فرعون؟',opts:[{id:'a',t:'١٢ تاهون'},{id:'b',t:'١١ تاهون'},{id:'c',t:'١٧ تاهون'},{id:'d',t:'٢٠ تاهون'}],ans:'a',fb:'اونيت ٢، م/س ٥٤'},
+{q:'سياڤاكه يڠ ملقساناكن سيقساءن كأتس آسية؟',opts:[{id:'a',t:'هامان'},{id:'b',t:'مزاحم'},{id:'c',t:'قارون'},{id:'d',t:'زكريا'}],ans:'a',fb:'اونيت ٢، م/س ٥٦'},
+{q:'اڤاكه كاءستيميواءن مريم برككاءن دڠن القرءان؟',opts:[{id:'a',t:'ساتو٢ڽ نام ڤرمڤوان يڠ دسبوت دالم القرءان'},{id:'b',t:'ساتو٢ڽ ڤرمڤوان يڠ منجادي نبي'},{id:'c',t:'ڤرمڤوان ڤرتام يڠ مڠحافل القرءان'},{id:'d',t:'ڤرمڤوان ڤرتام يڠ منوليس مصحف'}],ans:'a',fb:'اونيت ١، م/س ٥٣'}]},
+
+{tajuk:'بتول اتاو ساله',type:'tf',items:[
+{q:'مريم اداله ايبو كڤد نبي عيسى عليه السلام.',ans:true,fb:'م/س ٥٠'},
+{q:'ايبو مريم برنام حنة.',ans:true,fb:'م/س ٥٠'},
+{q:'مريم دلتقكن دبواه جاݢاءن ايستري نبي زكريا.',ans:true,fb:'م/س ٥٠'},
+{q:'مريم مڠهيندركن ديري درڤد ماشاركت كران مراس ماله دڠن تودوهن مريك.',ans:false,fb:'مريم تتڤ تابه دان يقين كڤد الله — م/س ٥١'},
+{q:'مريم منديديق نبي عيسى ممباچ كتاب سجق كچيل.',ans:true,fb:'م/س ٥٢'},
+{q:'آسية اداله ڤرماءيسوري كڤد فرعون.',ans:true,fb:'م/س ٥٤'},
+{q:'آسية مموهون سوڤايا باي نبي موسى دبونوه.',ans:false,fb:'آسية ممبلا دان مموهون سوڤايا دڤليهارا — م/س ٥٥'},
+{q:'آسية وفات دالم كأداءن ترسڽوم سمبيل مڠاݢوڠكن الله.',ans:true,fb:'م/س ٥٦'}]},
+
+{tajuk:'ايسي تمڤت كوسوڠ',type:'isi',items:[
+{pre:'ايبو مريم برنذر مڽرهکن انقڽ اونتوق برخدمت د',post:'.',bank:['بيت المقدس','كعبة','ݢونوڠ لبنان','استان فرعون'],ans:'بيت المقدس',fb:'م/س ٥٠'},
+{pre:'ملائكة',post:'داتڠ منمويي مريم د محراب.',bank:['جبريل','ميكاءيل','إسرافيل','عزراءيل'],ans:'جبريل',fb:'م/س ٥١'},
+{pre:'مريم برڤينده ك سبواه ݢونوڠ د',post:'.',bank:['لبنان','مصر','ڤرسي','يمن'],ans:'لبنان',fb:'م/س ٥٢'},
+{pre:'مريم منچاري رزقي دڠن',post:'دان منواي.',bank:['منونون','برنياݢ','مڠاجر','ممنچيڠ'],ans:'منونون',fb:'م/س ٥٢'},
+{pre:'آسية اداله ايبو اڠكت كڤد نبي',post:'.',bank:['موسى','عيسى','هارون','زكريا'],ans:'موسى',fb:'م/س ٥٥'},
+{pre:'آسية دسيقسا اتس ارهن',post:'.',bank:['فرعون','هامان','قارون','مزاحم'],ans:'فرعون',fb:'ڤلقسانا سيقساءن اياله هامان — م/س ٥٦'},
+{pre:'دوعا آسية مموهون سبواه رومه د',post:'دسيسي الله.',bank:['شرݢ','بيت المقدس','مكه','مصر'],ans:'شرݢ',fb:'سورة التحريم ١١ — م/س ٥٦'},
+{pre:'نذر ايبو مريم دچريتاكن دالم سورة',post:'ايات ٣٥.',bank:['آل عمران','مريم','التحريم','التوبة'],ans:'آل عمران',fb:'م/س ٥٠'}]},
+
+{tajuk:'ڤادنكن',type:'padan',
+rights:[{id:'r1',t:'باڤا كڤد مريم'},{id:'r2',t:'ايبو كڤد مريم'},{id:'r3',t:'ملائكة يڠ منمويي مريم'},{id:'r4',t:'تمڤت مريم برتمو ملائكة'},{id:'r5',t:'باڤا كڤد آسية'},{id:'r6',t:'ملقساناکن سيقساءن كأتس آسية'},{id:'r7',t:'انق اڠكت آسية'},{id:'r8',t:'انق كڤد مريم'}],
+items:[{l:'عمران',rid:'r1',fb:'م/س ٥٠'},{l:'حنة',rid:'r2',fb:'م/س ٥٠'},{l:'جبريل',rid:'r3',fb:'م/س ٥١'},{l:'محراب',rid:'r4',fb:'م/س ٥١'},{l:'مزاحم',rid:'r5',fb:'م/س ٥٤'},{l:'هامان',rid:'r6',fb:'م/س ٥٦'},{l:'نبي موسى ع.س',rid:'r7',fb:'م/س ٥٥'},{l:'نبي عيسى ع.س',rid:'r8',fb:'م/س ٥٠'}]},
+
+{tajuk:'سوسون مڠيكوت اوروتن',type:'susun',items:[
+{q:'سوسون ڤريستيوا هيدوڤ مريم:',steps:['ايبوڽ برنذر سماس مڠندوڠ','مريم دلتق دبواه جاݢاءن ايستري نبي زكريا','جبريل منمويي مريم د محراب','مريم دچموه ماشاركت','مريم منديديق نبي عيسى ممباچ كتاب'],fb:'م/س ٥٠–٥٢'},
+{q:'سوسون ڤريستيوا هيدوڤ آسية:',steps:['بركهوين دڠن فرعون ڤد اوسيا ١٢ تاهون','ممبلا باي نبي موسى دري دبونوه','برايمان كڤد الله تنڤا راݢو','دسيقسا اتس ارهن فرعون','وفات دالم كأداءن ترسڽوم'],fb:'م/س ٥٤–٥٦'},
+{q:'سوسون لڠكه مريم مڠهادڤي چموهن:',steps:['ماشاركت مموات تودوهن ترهادڤڽ','مريم بردياءم دري دان بربالیق كڤد الله','مريم برڤينده ك ݢونوڠ د لبنان','مريم منچاري رزقي دڠن منونون دان منواي'],fb:'م/س ٥١–٥٢'},
+{q:'سوسون اوروتن كتورونن دان جاݢاءن مريم:',steps:['عمران دان حنة','مريم','نبي عيسى ع.س'],fb:'م/س ٥٠'},
+{q:'سوسون لڠكه آسية ممبلا نبي موسى:',steps:['باي دجومڤاي دهاڽوتكن د سوڠاي','فرعون برچادڠ ممبونوه باي ايت','آسية مموهون سوڤايا باي ايت دڤليهارا','نبي موسى دبسركن دالم استان'],fb:'م/س ٥٥'},
+{q:'سوسون سومبر دليل ڤلاجرن اين مڠيكوت سوسونن دالم القرءان:',steps:['سورة آل عمران، ٣٥','سورة مريم، ٢٠–٢١','سورة التحريم، ١١'],fb:'م/س ٥٠، ٥١، ٥٦'},
+{q:'سوسون سيكڤ يڠ دتونجوقكن آسية كتيك اوجينڽ سمكين برت:',steps:['منريما كبنرن دڠن يقين','مڽتاكن ايمانڽ والاوڤون بربهاي','برتاهن كتيك دسيقسا','بردعا مموهون رومه دالم شرݢ'],fb:'م/س ٥٦'},
+{q:'سوسون ڤرانن مريم سباݢاي سأورڠ ايبو:',steps:['مڠندوڠ دڠن ايذين الله','ملاهيركن نبي عيسى ع.س','منديديقڽ ممباچ كتاب','ممبسركنڽ دڠن هاصيل تيتيق ڤلوهڽ سنديري'],fb:'م/س ٥٢'}]},
+
+{tajuk:'كنل ڤستي',type:'kenal',items:[
+{q:'سياڤاكه اكو؟ اكو ساتو٢ڽ نام ڤرمڤوان يڠ دسبوت دالم القرءان.',opts:[{id:'a',t:'مريم'},{id:'b',t:'آسية'},{id:'c',t:'حنة'},{id:'d',t:'فاطمة'}],ans:'a',fb:'م/س ٥٣'},
+{q:'سياڤاكه اكو؟ اكو ممبلا سأورڠ باي درڤد دبونوه، ولحال سواميكو يڠ مموري ڤرينته ايت.',opts:[{id:'a',t:'آسية'},{id:'b',t:'مريم'},{id:'c',t:'حنة'},{id:'d',t:'خديجة'}],ans:'a',fb:'م/س ٥٥'},
+{q:'كنل ڤستي تمڤت اين: مريم برتمو دڠن ملائكة جبريل د سيني.',opts:[{id:'a',t:'محراب'},{id:'b',t:'ݢونوڠ لبنان'},{id:'c',t:'استان فرعون'},{id:'d',t:'ڤاسر بيت المقدس'}],ans:'a',fb:'م/س ٥١'},
+{q:'كنل ڤستي توكوه اين: اي ملقساناکن سيقساءن كأتس ڤرماءيسوري رجاڽ سنديري.',opts:[{id:'a',t:'هامان'},{id:'b',t:'مزاحم'},{id:'c',t:'عمران'},{id:'d',t:'زكريا'}],ans:'a',fb:'م/س ٥٦'},
+{q:'كنل ڤستي ايات اين: «واهاي توهنكو! بينالاه اونتوقكو دسيسيمو سبواه رومه دالم شرݢ.»',opts:[{id:'a',t:'سورة التحريم، ١١ — دوعا آسية'},{id:'b',t:'سورة آل عمران، ٣٥ — نذر ايبو مريم'},{id:'c',t:'سورة مريم، ٢٠ — كات٢ جبريل'},{id:'d',t:'سورة التوبة، ٢٥ — ڤرڠ حنين'}],ans:'a',fb:'م/س ٥٦'},
+{q:'كنل ڤستي سيكڤ اين: منچاري رزقي دڠن اوسها سنديري ولاوڤون دالم كسوسهن.',opts:[{id:'a',t:'مريم منونون دان منواي د ݢونوڠ لبنان'},{id:'b',t:'آسية ممبلا نبي موسى'},{id:'c',t:'حنة برنذر'},{id:'d',t:'مريم برديام د محراب'}],ans:'a',fb:'م/س ٥٢'},
+{q:'كنل ڤستي اوجين اين: اي داتڠ درڤد ليده ماشاركت، بوكن درڤد سنجات.',opts:[{id:'a',t:'چموهن ماشاركت ترهادڤ مريم'},{id:'b',t:'سيقساءن هامان ترهادڤ آسية'},{id:'c',t:'نذر ايبو مريم'},{id:'d',t:'ڤرڤيندهن ك لبنان'}],ans:'a',fb:'م/س ٥١'},
+{q:'كنل ڤستي: نبي يڠ ايستريڽ منجاݢ مريم سماس كچيل.',opts:[{id:'a',t:'نبي زكريا ع.س'},{id:'b',t:'نبي موسى ع.س'},{id:'c',t:'نبي عيسى ع.س'},{id:'d',t:'نبي هارون ع.س'}],ans:'a',fb:'م/س ٥٠'}]},
+
+{tajuk:'كسن دان سبب',type:'ks',items:[
+{q:'اڤاكه كسن نذر ايبو مريم ترهادڤ كهيدوڤن مريم؟',kesan:[{id:'k1',t:'مريم دبسركن دالم سواسان عبادة دان دديديق منجاݢ كسوچين ديري'},{id:'k2',t:'مريم دبسركن دالم استان'},{id:'k3',t:'مريم دحنتر برنياݢ سجق كچيل'},{id:'k4',t:'مريم دحاولو كلوار دري كامڤوڠڽ'}],sebab:[{id:'s1',t:'كران اي دنذركن اونتوق برخدمت د بيت المقدس سجق دالم كندوڠن'},{id:'s2',t:'كران كلوارݢڽ ميسکين'},{id:'s3',t:'كران اي انق سولوڠ'},{id:'s4',t:'كران اي دأمبيل اوليه فرعون'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٠'},
+{q:'اڤاكه كسن سيكڤ تابه مريم كتيك دچموه ماشاركت؟',kesan:[{id:'k1',t:'كبنرن اخيرڽ ترسرله دان كدودوقنڽ دمولياكن الله'},{id:'k2',t:'ماشاركت تروس مڠحاولوڽ'},{id:'k3',t:'مريم مڠاكو ملاكوكن كسالهن'},{id:'k4',t:'مريم برهنتي بريبادة'}],sebab:[{id:'s1',t:'كران اي مڽرهکن ڤمبيلاءن ديريڽ سڤنوهڽ كڤد الله، بوكن كڤد ليده مأنسي'},{id:'s2',t:'كران اي ممبالس دڠن كات٢ يڠ لبيه كراس'},{id:'s3',t:'كران اي مموهون بنتوان راج'},{id:'s4',t:'كران اي مڽمبوڽيكن دري سلاما٢ڽ'}],ansK:'k1',ansS:'s1',fb:'م/س ٥١'},
+{q:'اڤاكه كسن مريم برڤينده ك ݢونوڠ د لبنان؟',kesan:[{id:'k1',t:'مريم داڤت مندیدیق انقڽ دالم كأداءن تنڠ دان منچاري رزقي سنديري'},{id:'k2',t:'مريم كهيلڠن سموا هرتاڽ'},{id:'k3',t:'مريم برهنتي منديديق نبي عيسى'},{id:'k4',t:'مريم منجادي ڤداݢڠ كاي'}],sebab:[{id:'s1',t:'كران تمڤت ايت جاءوه درڤد ݢڠݢوان دان اي بوليه منونون سرتا منواي د سيتو'},{id:'s2',t:'كران د سيتو ادا استان'},{id:'s3',t:'كران د سيتو ادا بيت المقدس'},{id:'s4',t:'كران اي دأوندڠ اوليه ڤمرينته لبنان'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٢'},
+{q:'اڤاكه كسن ڤمبلاءن آسية ترهادڤ باي نبي موسى؟',kesan:[{id:'k1',t:'نبي موسى تروس هيدوڤ دان دبسركن دالم استان فرعون'},{id:'k2',t:'نبي موسى دحنتر ك لبنان'},{id:'k3',t:'فرعون ممولوق إسلام'},{id:'k4',t:'آسية دلنتيق منجادي راج'}],sebab:[{id:'s1',t:'كران آسية مموهون كڤد فرعون سوڤايا باي ايت دڤليهارا، بوكن دبونوه'},{id:'s2',t:'كران فرعون تيدق تاهو تنتڠ باي ايت'},{id:'s3',t:'كران باي ايت انق كندوڠ فرعون'},{id:'s4',t:'كران هامان ملارڠ ڤمبونوهن ايت'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٥'},
+{q:'اڤاكه كسن آسية مڽتاكن ايمانڽ سچارا تربوك؟',kesan:[{id:'k1',t:'بلياو دسيقسا اتس ارهن فرعون'},{id:'k2',t:'بلياو دبري ݢنجرن اوليه فرعون'},{id:'k3',t:'بلياو دلنتيق منجادي ڤناسيهت استان'},{id:'k4',t:'بلياو دحنتر ك لبنان'}],sebab:[{id:'s1',t:'كران فرعون مڠاكو ديريڽ توهن دان تيدق داڤت منريما ايمان ڤرماءيسوريڽ'},{id:'s2',t:'كران هامان چمبورو كڤداڽ'},{id:'s3',t:'كران بلياو ممبنتو نبي موسى ملاريكن ديري'},{id:'s4',t:'كران بلياو منولق برݢلر ڤرماءيسوري'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٦'},
+{q:'مڠاڤاكه آسية وفات دالم كأداءن ترسڽوم، دان اڤ ايرتيڽ؟',kesan:[{id:'k1',t:'اي منونجوقكن كتنڠن هاتي اورڠ يڠ يقين دڠن جنجي الله'},{id:'k2',t:'اي منونجوقكن بلياو تيدق مراسا ساكيت لڠسوڠ'},{id:'k3',t:'اي منونجوقكن بلياو تله معافكن فرعون'},{id:'k4',t:'اي منونجوقكن بلياو ملوڤاكن دوعاڽ'}],sebab:[{id:'s1',t:'كران بلياو تله مموهون رومه د شرݢ دان يقين ڤرمينتاءنڽ دترما'},{id:'s2',t:'كران بلياو تيدق سدركن ديري'},{id:'s3',t:'كران سيقساءن ايت ريڠن'},{id:'s4',t:'كران هامان ممبريكن معاف كڤداڽ'}],ansK:'k1',ansS:'s1',fb:'سورة التحريم ١١ — م/س ٥٦'},
+{q:'اڤاكه كسن مريم منديديق نبي عيسى ممباچ كتاب سجق كچيل؟',kesan:[{id:'k1',t:'نبي عيسى ممبسر دڠن اساس علمو دان اݢام يڠ كوكوه'},{id:'k2',t:'نبي عيسى منجادي ڤداݢڠ'},{id:'k3',t:'نبي عيسى برڤينده ك مصر'},{id:'k4',t:'نبي عيسى منجادي راج'}],sebab:[{id:'s1',t:'كران ديديقن اول درڤد ايبو مننتوكن اراه هيدوڤ سأورڠ انق'},{id:'s2',t:'كران بلياو تيدق برسكوله'},{id:'s3',t:'كران بلياو تيدق مموڽاءي راكن'},{id:'s4',t:'كران بلياو تيڠݢل د ݢونوڠ'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٢'},
+{q:'اڤاكه كسن مريم منچاري رزقي سنديري دڠن منونون دان منواي؟',kesan:[{id:'k1',t:'بلياو تيدق برݢنتوڠ كڤد بلس كاسيهن اورڠ لاءين'},{id:'k2',t:'بلياو منجادي اورڠ ڤاليڠ كاي د لبنان'},{id:'k3',t:'بلياو ملوڤاكن عبادة'},{id:'k4',t:'بلياو منيڠݢلكن نبي عيسى'}],sebab:[{id:'s1',t:'كران اوسها سنديري منجاݢ مروءه دان كموليأن ديري'},{id:'s2',t:'كران اي دلاراڠ منريما بنتوان'},{id:'s3',t:'كران اي ممڤوڽاءي هرتا ڤوساك'},{id:'s4',t:'كران اي دبايرکن اوليه ماشاركت'}],ansK:'k1',ansS:'s1',fb:'م/س ٥٢'}]},
+
+{tajuk:'كلاسيفيكاسي',type:'klas',bins:['مريم','آسية'],arah:'ماكلومت اين برككاءن دڠن سياڤا؟',items:[
+{t:'ايبو كڤد نبي عيسى ع.س',bin:0,fb:'م/س ٥٠'},
+{t:'ڤرماءيسوري كڤد فرعون',bin:1,fb:'م/س ٥٤'},
+{t:'برتمو ملائكة جبريل د محراب',bin:0,fb:'م/س ٥١'},
+{t:'ممبلا باي نبي موسى ع.س',bin:1,fb:'م/س ٥٥'},
+{t:'منونون دان منواي د ݢونوڠ لبنان',bin:0,fb:'م/س ٥٢'},
+{t:'دسيقسا اوليه هامان',bin:1,fb:'م/س ٥٦'},
+{t:'دنذركن اونتوق برخدمت د بيت المقدس',bin:0,fb:'م/س ٥٠'},
+{t:'بردعا مموهون رومه دالم شرݢ',bin:1,fb:'م/س ٥٦'}]},
+
+{tajuk:'سيتواسي',type:'situasi',items:[
+{q:'كامو دتودوه مڽالين كرجا رومه ولحال كامو تيدق ملاكوكنڽ. اڤاكه تيندقن يڠ سلاري دڠن سيكڤ مريم؟',opts:[{id:'a',t:'ككل تنڠ، منجلسکن دڠن بايق كڤد ݢورو دان يقين كبنرن اكن ترسرله'},{id:'b',t:'مماره دان مموات تودوهن بالس'},{id:'c',t:'مڠاكو ساج سوڤايا سلساي'},{id:'d',t:'برهنتي داتڠ ك سيكوله'}],ans:'a',fb:'م/س ٥١'},
+{q:'كامو ممرلوكن واڠ اونتوق ڤرالاتن سيكوله. اڤاكه چارا يڠ ڤاليڠ حمڤير دڠن تلادن مريم؟',opts:[{id:'a',t:'ممبنتو كرجا يڠ حلال مڠيكوت كمامڤوان اونتوق مندڤتكنڽ'},{id:'b',t:'ممينتا واڠ درڤد سموا جيرن'},{id:'c',t:'مڠمبيل واڠ سيمڤنن اديق'},{id:'d',t:'منوڠڬو سسياڤا ممبريكن سچارا ڤرچوما'}],ans:'a',fb:'مريم منونون دان منواي — م/س ٥٢'},
+{q:'ايبو باڤا كامو سيبوق دان اديق كامو تيدق ڤندي ممباچ. اڤاكه تيندقن يڠ سلاري دڠن ڤرانن مريم؟',opts:[{id:'a',t:'ملواڠکن ماس مڠاجرڽ ممباچ سديكيت دمي سديكيت'},{id:'b',t:'مڠاداو كڤد ايبو باڤا سوڤايا مريك مماره اديق'},{id:'c',t:'ممبيارکن اڽ سهيڠݢ چوكوڤ اومور'},{id:'d',t:'مڽوروهڽ منونتيڠ ۏيديو ساج'}],ans:'a',fb:'مريم منديديق نبي عيسى — م/س ٥٢'},
+{q:'كتوا كلس مڠارهکن سسواتو يڠ ساله دري سݢي اݢام. اڤاكه ڤنديرين يڠ سلاري دڠن آسية؟',opts:[{id:'a',t:'منولق ارهن ايت دڠن سوڤن، والاوڤون كامو مموڠكين دمارهي'},{id:'b',t:'مماتوهيڽ كران اي كتوا كلس'},{id:'c',t:'مماتوهيڽ تتاڤي مڠادو كمودين'},{id:'d',t:'دياءم دان ملاريكن ديري'}],ans:'a',fb:'آسية برايمان والاوڤون سوامیڽ فرعون — م/س ٥٦'},
+{q:'كامو مليهت كوچيڠ چدر دان راكن كامو ماهو مڽاكيتيڽ لاڬي. اڤاكه تيندقن يڠ ڤاليڠ حمڤير دڠن سيكڤ آسية؟',opts:[{id:'a',t:'مڠحالڠ ڤربواتن ايت دان ممليهارا كوچيڠ ايت'},{id:'b',t:'ملیهت ساج كران بوكن كوچيڠ كامو'},{id:'c',t:'برݢادوه دڠن راكن ايت'},{id:'d',t:'ممبيارکن كوچيڠ ايت لاري'}],ans:'a',fb:'آسية ممبلا باي نبي موسى — م/س ٥٥'},
+{q:'كامو دبولي دان راكن مڽوروه كامو مڠيكوت ساج سوڤايا سلامت. اڤاكه ڤڠاجرن آسية يڠ ڤاليڠ سسواي؟',opts:[{id:'a',t:'ڤنديرين يڠ بنر ڤرلو دڤرتاهنكن، والاوڤون سوكر — سرتا مموهون بنتوان اورڠ دواس'},{id:'b',t:'ايكوت ساج سوڤايا تيدق دݢڠڬو'},{id:'c',t:'ممبالس بولي ايت دڠن بولي يڠ لبيه توروق'},{id:'d',t:'مڽمبوڽيكن ماسئله ايت سلاما٢ڽ'}],ans:'a',fb:'م/س ٥٦'},
+{q:'كامو دمينتا مڽيمڤن جانجي كڤد الله، ميثالڽ برجنجي ممباچ القرءان ستياڤ هاري. اڤ يڠ ڤاليڠ ڤنتيڠ؟',opts:[{id:'a',t:'منوناءيكن جانجي ايت كران نذر دان جانجي كڤد الله واجب دتوناءيكن'},{id:'b',t:'ملوڤاكنڽ جك سيبوق'},{id:'c',t:'مڠݢنتيكنڽ دڠن ڤركارا لاءين سسوك هاتي'},{id:'d',t:'ممبريتاهو راكن سوڤايا مريك مموجي'}],ans:'a',fb:'نذر ايبو مريم — م/س ٥٠'},
+{q:'راكن كامو داتڠ درڤد كلوارݢ يڠ سوسه دان مالو منريما بنتوان. اڤاكه چارا ممبنتو يڠ ڤاليڠ منجاݢ مروءهڽ؟',opts:[{id:'a',t:'ممبنتو سچارا برهيمة تنڤا مندده كأداءنڽ كڤد اورڠ لاءين'},{id:'b',t:'مموموم كن كڤرلوانڽ دهادڤن كلس'},{id:'c',t:'ممبيارکنڽ كران اي مالو'},{id:'d',t:'مڽوروهڽ ممينتا سنديري كڤد ݢورو'}],ans:'a',fb:'مريم منجاݢ مروءه دڠن براوسها سنديري — م/س ٥٢'}]},
+
+{tajuk:'كسن ساله',type:'salah',items:[
+{words:['باڤا','كڤد','مريم','برنام','زكريا'],wrong:4,repl:[{id:'a',t:'عمران'},{id:'b',t:'مزاحم'},{id:'c',t:'هامان'},{id:'d',t:'عيسى'}],ansR:'a',fb:'م/س ٥٠'},
+{words:['ايبو','مريم','برنذر','مڽرهکن','انقڽ','برخدمت','د','كعبة'],wrong:7,repl:[{id:'a',t:'بيت المقدس'},{id:'b',t:'ݢونوڠ لبنان'},{id:'c',t:'استان فرعون'},{id:'d',t:'مدينه'}],ansR:'a',fb:'م/س ٥٠'},
+{words:['ملائكة','ميكاءيل','داتڠ','منمويي','مريم','د','محراب'],wrong:1,repl:[{id:'a',t:'جبريل'},{id:'b',t:'إسرافيل'},{id:'c',t:'عزراءيل'},{id:'d',t:'مالك'}],ansR:'a',fb:'م/س ٥١'},
+{words:['مريم','برڤينده','ك','سبواه','ݢونوڠ','د','مصر'],wrong:6,repl:[{id:'a',t:'لبنان'},{id:'b',t:'شام'},{id:'c',t:'يمن'},{id:'d',t:'ڤرسي'}],ansR:'a',fb:'م/س ٥٢'},
+{words:['آسية','اداله','ڤرماءيسوري','كڤد','هامان'],wrong:4,repl:[{id:'a',t:'فرعون'},{id:'b',t:'مزاحم'},{id:'c',t:'قارون'},{id:'d',t:'عمران'}],ansR:'a',fb:'م/س ٥٤'},
+{words:['آسية','بركهوين','ڤد','اوسيا','١٧','تاهون'],wrong:4,repl:[{id:'a',t:'١٢'},{id:'b',t:'١١'},{id:'c',t:'٢٠'},{id:'d',t:'٣٥'}],ansR:'a',fb:'م/س ٥٤'},
+{words:['آسية','اداله','ايبو','اڠكت','كڤد','نبي','عيسى'],wrong:6,repl:[{id:'a',t:'موسى'},{id:'b',t:'هارون'},{id:'c',t:'زكريا'},{id:'d',t:'يوسف'}],ansR:'a',fb:'م/س ٥٥'},
+{words:['دوعا','آسية','دچريتاكن','دالم','سورة','آل','عمران'],wrong:5,repl:[{id:'a',t:'التحريم'},{id:'b',t:'مريم'},{id:'c',t:'التوبة'},{id:'d',t:'البقرة'}],ansR:'a',fb:'سورة التحريم ١١ — م/س ٥٦'}]}
+]};
+
+/* ═══ ڤلاجرن ٥ — توكوه٢ إسلام ═══ */
+const P5={nama:'توكوه٢ إسلام',
+nota:{dalil:{ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',
+ref:'حديث رواية مسلم',
+ms:'باراڠسياڤا منمڤوه سواتو جالن اونتوق منونتوت <mark>علمو</mark>، نسچاي الله موداهكن باڬيڽ جالن ك <mark>شرݢ</mark>.',
+src:'حديث تمبهن، بوكن درڤد بوكو تيك — سيلا سمق دڠن ݢورو'},
+html:`
+<div class="unithead"><h3>اونيت ١ — امام الغزالي (م/س ٦٠–٦٣)</h3></div>
+<table><tr><th>ڤركارا</th><th>ماكلومت</th></tr>
+<tr><td>نام</td><td>محمد بن محمد بن محمد بن أحمد الطوسي، <mark>أبو حامد</mark></td></tr>
+<tr><td>لاهير</td><td><mark>طوس، خراسان</mark> — تاهون <mark>٤٥٠ هجرة / ١٠٥٨ مسيحي</mark></td></tr>
+<tr><td>وفات</td><td>هاري <mark>ايسنين، ١٤ جمادى الآخرة ٥٠٥ هجرة / ١١١١ مسيحي</mark></td></tr>
+<tr><td>اصل ݢلرن</td><td>درڤد نام كامڤوڠ <mark>غزالة</mark></td></tr>
+<tr><td>باڤا</td><td>سأورڠ <mark>ڤنونون بنڠ</mark> يڠ سنتياس بردعا اݢر انقڽ منجادي علماء</td></tr>
+<tr><td>ݢورو</td><td><mark>أبي نصر الإسماعيلي</mark></td></tr>
+<tr><td>ݢلرن</td><td><mark>حجة الإسلام</mark> — مهير دالم فقه، منطق دان فلسفة</td></tr>
+<tr><td>جواتن</td><td><mark>نائب چنسلور</mark> مدرسة <mark>نظامية بغداد</mark> ڤد تاهون <mark>٤٨٠ هجرة</mark></td></tr>
+<tr><td>كاريا</td><td>حمڤير <mark>١٠٠ بواه</mark>؛ يڠ ترکنل <mark>إحياء علوم الدين</mark></td></tr></table>
+<ul class="isipenting">
+<li>بلياو <mark>ملتقكن جواتن</mark> يڠ تيڠڬي ايت كران مراس نيتڽ <mark>تيدق اخلاص</mark> — ڤلاجرن بسر تنتڠ منجاݢ نية دالم برعلمو.</li>
+<li>ڤد اخير حياتڽ بلياو <mark>مننكوني حديث</mark> صحيح البخاري دان صحيح مسلم.</li></ul>
+<hr class="route">
+<div class="unithead"><h3>اونيت ٢ — ابن خلدون (م/س ٦٤–٦٦)</h3></div>
+<table><tr><th>ڤركارا</th><th>ماكلومت</th></tr>
+<tr><td>نام</td><td><mark>عبد الرحمن</mark> @ <mark>ولي الدين</mark></td></tr>
+<tr><td>لاهير</td><td><mark>تونس</mark> — <mark>١ رمضان ٧٣٢ هجرة / ٢٧ مي ١٣٣٢ مسيحي</mark></td></tr>
+<tr><td>وفات</td><td><mark>٢٦ رمضان ٨٠٨ هجرة / ١٦ مچ ١٤٠٦ مسيحي</mark>، د <mark>باب النصر، قاهرة</mark></td></tr>
+<tr><td>مڠحافل القرءان</td><td>ڤد اوسيا <mark>٩ تاهون</mark></td></tr>
+<tr><td>ايلمو اول</td><td><mark>علمو فلق</mark> دان <mark>كجوروتراءن</mark> ڤد اوسيا <mark>١٤ تاهون</mark></td></tr>
+<tr><td>جواتن</td><td><mark>مفتي مذهب مالكي</mark> د مصر؛ <mark>ڤناسيهت</mark> كڤد راج ناصر، ڤوترا راج ظاهر برقوق د شام</td></tr>
+<tr><td>مولا مڠارڠ</td><td>ڤد اوسيا <mark>٤٥ تاهون</mark></td></tr>
+<tr><td>كاريا اݢوڠ</td><td><mark>المقدمة</mark> — سياڤ دالم <mark>٥ بولن</mark>، تاهون <mark>٧٧٩ هجرة / ١٣٧٧ مسيحي</mark></td></tr>
+<tr><td>جوملة كاريا</td><td>انتارا <mark>٨٠ هيڠݢ ١٠٠ بواه</mark></td></tr></table>
+<h3>ڤربنديڠن دوا توكوه</h3>
+<table><tr><th>ڤركارا</th><th>امام الغزالي</th><th>ابن خلدون</th></tr>
+<tr><td>ݢلرن</td><td>حجة الإسلام</td><td>ولي الدين</td></tr>
+<tr><td>تمڤت لاهير</td><td>طوس، خراسان</td><td>تونس</td></tr>
+<tr><td>تاهون لاهير</td><td>٤٥٠ هجرة</td><td>٧٣٢ هجرة</td></tr>
+<tr><td>بيدڠ اوتام</td><td>فقه، منطق، فلسفة، تصوف</td><td>سجاره، مشاركت، فلق</td></tr>
+<tr><td>كاريا اݢوڠ</td><td>إحياء علوم الدين</td><td>المقدمة</td></tr>
+<tr><td>جواتن</td><td>نائب چنسلور نظامية بغداد</td><td>مفتي مذهب مالكي د مصر</td></tr>
+<tr><td>وفات</td><td>٥٠٥ هجرة</td><td>٨٠٨ هجرة، قاهرة</td></tr></table>
+<h3>ڤتا مايندا</h3>
+<div class="mmap"><ul><li><span class="n0">توكوه٢ إسلام</span><ul>
+<li><span class="n1">امام الغزالي</span><ul><li>طوس، خراسان — ٤٥٠ه</li><li>باڤا ڤنونون بنڠ</li><li>ݢورو: أبي نصر الإسماعيلي</li><li>حجة الإسلام</li><li>نظامية بغداد ٤٨٠ه</li><li>إحياء علوم الدين</li><li>وفات ٥٠٥ه</li></ul></li>
+<li><span class="n1">ابن خلدون</span><ul><li>تونس — ٧٣٢ه</li><li>حافظ القرءان اوسيا ٩</li><li>فلق & كجوروتراءن اوسيا ١٤</li><li>مفتي مالكي د مصر</li><li>المقدمة — ٥ بولن، ٧٧٩ه</li><li>وفات ٨٠٨ه، قاهرة</li></ul></li></ul></li></ul></div>
+<div class="tipbox"><h3>تيڤ ڤمبلاجرن</h3>
+<p><b>تاهون الغزالي:</b> <mark>٤٥٠ → ٤٨٠ → ٥٠٥</mark> — لاهير، جواتن، وفات. ناءيق ٣٠ كمودين ٢٥.</p>
+<p><b>تاهون ابن خلدون:</b> <mark>٧٣٢ → ٧٧٩ → ٨٠٨</mark> — لاهير، المقدمة، وفات.</p>
+<p><b>اوسيا ابن خلدون:</b> <mark>٩ · ١٤ · ٤٥</mark> — حافظ · فلق · مولا مڠارڠ.</p>
+<p><b>بيذاكن كاريا:</b> الغزالي = <b>إ</b>حياء (اݢام/روحاني). ابن خلدون = <b>ا</b>لمقدمة (سجاره/مشاركت).</p></div>
+`},
+kuiz:[
+{tajuk:'اوبجيكتيف',type:'mcq',items:[
+{q:'دمانا امام الغزالي دلاهيركن؟',opts:[{id:'a',t:'طوس، خراسان'},{id:'b',t:'تونس'},{id:'c',t:'بغداد'},{id:'d',t:'قاهرة'}],ans:'a',fb:'اونيت ١، م/س ٦٠'},
+{q:'اڤاكه ݢلرن امام الغزالي؟',opts:[{id:'a',t:'حجة الإسلام'},{id:'b',t:'ولي الدين'},{id:'c',t:'ذو النورين'},{id:'d',t:'أبو الأعور'}],ans:'a',fb:'اونيت ١، م/س ٦١'},
+{q:'اڤاكه كاريا امام الغزالي يڠ ڤاليڠ ترکنل؟',opts:[{id:'a',t:'إحياء علوم الدين'},{id:'b',t:'المقدمة'},{id:'c',t:'صحيح البخاري'},{id:'d',t:'كتاب الأم'}],ans:'a',fb:'اونيت ١، م/س ٦٢'},
+{q:'اڤاكه ڤكرجاءن باڤا امام الغزالي؟',opts:[{id:'a',t:'ڤنونون بنڠ'},{id:'b',t:'ڤداݢڠ كاءين'},{id:'c',t:'ڤتاني'},{id:'d',t:'ݢورو مدرسة'}],ans:'a',fb:'اونيت ١، م/س ٦٠'},
+{q:'ڤد اوسيا برڤاكه ابن خلدون مڠحافل القرءان؟',opts:[{id:'a',t:'٩ تاهون'},{id:'b',t:'١٤ تاهون'},{id:'c',t:'٤٥ تاهون'},{id:'d',t:'١٧ تاهون'}],ans:'a',fb:'اونيت ٢، م/س ٦٤'},
+{q:'اڤاكه كاريا اݢوڠ ابن خلدون؟',opts:[{id:'a',t:'المقدمة'},{id:'b',t:'إحياء علوم الدين'},{id:'c',t:'الرسالة'},{id:'d',t:'الموطأ'}],ans:'a',fb:'اونيت ٢، م/س ٦٥'},
+{q:'برڤا لاماكه ماس يڠ دأمبيل اونتوق مڽياڤكن كتاب المقدمة؟',opts:[{id:'a',t:'٥ بولن'},{id:'b',t:'٥ تاهون'},{id:'c',t:'٩ بولن'},{id:'d',t:'١٤ بولن'}],ans:'a',fb:'تاهون ٧٧٩ه — م/س ٦٥'},
+{q:'اڤاكه جواتن ابن خلدون د مصر؟',opts:[{id:'a',t:'مفتي مذهب مالكي'},{id:'b',t:'نائب چنسلور نظامية'},{id:'c',t:'ݢابنور قاهرة'},{id:'d',t:'ڤاڠليما تنترا'}],ans:'a',fb:'اونيت ٢، م/س ٦٥'}]},
+
+{tajuk:'بتول اتاو ساله',type:'tf',items:[
+{q:'ݢلرن «الغزالي» براسل درڤد نام كامڤوڠ غزالة.',ans:true,fb:'م/س ٦٠'},
+{q:'امام الغزالي دلاهيركن ڤد تاهون ٤٥٠ هجرة برساماءن ١٠٥٨ مسيحي.',ans:true,fb:'م/س ٦٠'},
+{q:'امام الغزالي ككل ممݢڠ جواتن د مدرسة نظامية سهيڠݢ اخير حياتڽ.',ans:false,fb:'بلياو ملتقكن جواتن كران مراس نيتڽ تيدق اخلاص — م/س ٦٢'},
+{q:'ڤد اخير حياتڽ، امام الغزالي مننكوني حديث صحيح البخاري دان صحيح مسلم.',ans:true,fb:'م/س ٦٣'},
+{q:'ابن خلدون دلاهيركن د قاهرة، مصر.',ans:false,fb:'دلاهيركن د تونس؛ وفات د قاهرة — م/س ٦٤، ٦٦'},
+{q:'ابن خلدون مڠواساءي علمو فلق دان كجوروتراءن ڤد اوسيا ١٤ تاهون.',ans:true,fb:'م/س ٦٤'},
+{q:'ابن خلدون مولا مڠارڠ كتاب ڤد اوسيا ٤٥ تاهون.',ans:true,fb:'م/س ٦٥'},
+{q:'ابن خلدون منجادي ڤناسيهت كڤد راج ناصر، ڤوترا راج ظاهر برقوق د شام.',ans:true,fb:'م/س ٦٥'}]},
+
+{tajuk:'ايسي تمڤت كوسوڠ',type:'isi',items:[
+{pre:'امام الغزالي دلاهيركن د',post:'، خراسان.',bank:['طوس','تونس','بغداد','قاهرة'],ans:'طوس',fb:'م/س ٦٠'},
+{pre:'ݢورو امام الغزالي برنام',post:'.',bank:['أبي نصر الإسماعيلي','أبو حامد','ولي الدين','ظاهر برقوق'],ans:'أبي نصر الإسماعيلي',fb:'م/س ٦١'},
+{pre:'امام الغزالي دلنتيق سباݢاي نائب چنسلور مدرسة',post:'ڤد تاهون ٤٨٠ هجرة.',bank:['نظامية بغداد','الأزهر','القرويين','نظامية طوس'],ans:'نظامية بغداد',fb:'م/س ٦١'},
+{pre:'امام الغزالي مڠحاصيلكن حمڤير',post:'بواه كاريا.',bank:['١٠٠','٤٨','٨٠٨','٥٠٥'],ans:'١٠٠',fb:'م/س ٦٢'},
+{pre:'ابن خلدون دلاهيركن ڤد ١ رمضان تاهون',post:'هجرة.',bank:['٧٣٢','٨٠٨','٧٧٩','٤٥٠'],ans:'٧٣٢',fb:'م/س ٦٤'},
+{pre:'ابن خلدون وفات د',post:'، قاهرة.',bank:['باب النصر','باب الفتوح','باب زويلة','باب المقدس'],ans:'باب النصر',fb:'م/س ٦٦'},
+{pre:'كتاب المقدمة دسياڤكن ڤد تاهون',post:'هجرة.',bank:['٧٧٩','٧٣٢','٨٠٨','٤٨٠'],ans:'٧٧٩',fb:'م/س ٦٥'},
+{pre:'ابن خلدون منجادي مفتي مذهب',post:'د مصر.',bank:['مالكي','شافعي','حنفي','حنبلي'],ans:'مالكي',fb:'م/س ٦٥'}]},
+
+{tajuk:'ڤادنكن',type:'padan',
+rights:[{id:'r1',t:'ݢلرن امام الغزالي'},{id:'r2',t:'ݢلرن لاءين ابن خلدون'},{id:'r3',t:'كاريا اݢوڠ امام الغزالي'},{id:'r4',t:'كاريا اݢوڠ ابن خلدون'},{id:'r5',t:'تمڤت كلاهيرن امام الغزالي'},{id:'r6',t:'تمڤت كلاهيرن ابن خلدون'},{id:'r7',t:'ݢورو امام الغزالي'},{id:'r8',t:'تمڤت وفات ابن خلدون'}],
+items:[{l:'حجة الإسلام',rid:'r1',fb:'م/س ٦١'},{l:'ولي الدين',rid:'r2',fb:'م/س ٦٤'},{l:'إحياء علوم الدين',rid:'r3',fb:'م/س ٦٢'},{l:'المقدمة',rid:'r4',fb:'م/س ٦٥'},{l:'طوس، خراسان',rid:'r5',fb:'م/س ٦٠'},{l:'تونس',rid:'r6',fb:'م/س ٦٤'},{l:'أبي نصر الإسماعيلي',rid:'r7',fb:'م/س ٦١'},{l:'باب النصر، قاهرة',rid:'r8',fb:'م/س ٦٦'}]},
+
+{tajuk:'سوسون مڠيكوت اوروتن',type:'susun',items:[
+{q:'سوسون ڤريستيوا هيدوڤ امام الغزالي:',steps:['دلاهيركن د طوس ڤد تاهون ٤٥٠ هجرة','منونتوت علمو دڠن أبي نصر الإسماعيلي','دلنتيق د نظامية بغداد ڤد تاهون ٤٨٠ هجرة','ملتقكن جواتن كران مراس نيتڽ تيدق اخلاص','مننكوني حديث ڤد اخير حياتڽ'],fb:'م/س ٦٠–٦٣'},
+{q:'سوسون ڤريستيوا هيدوڤ ابن خلدون:',steps:['دلاهيركن د تونس ڤد تاهون ٧٣٢ هجرة','مڠحافل القرءان ڤد اوسيا ٩ تاهون','مڠواساءي علمو فلق ڤد اوسيا ١٤ تاهون','مولا مڠارڠ ڤد اوسيا ٤٥ تاهون','مڽياڤكن المقدمة ڤد تاهون ٧٧٩ هجرة'],fb:'م/س ٦٤–٦٥'},
+{q:'سوسون دوا توكوه اين مڠيكوت تاهون كلاهيرن:',steps:['امام الغزالي (٤٥٠ هجرة)','ابن خلدون (٧٣٢ هجرة)'],fb:'م/س ٦٠، ٦٤'},
+{q:'سوسون تاهون ڤنتيڠ امام الغزالي:',steps:['٤٥٠ هجرة — دلاهيركن','٤٨٠ هجرة — دلنتيق د نظامية','٥٠٥ هجرة — وفات'],fb:'م/س ٦٠–٦٣'},
+{q:'سوسون تاهون ڤنتيڠ ابن خلدون:',steps:['٧٣٢ هجرة — دلاهيركن','٧٧٩ هجرة — المقدمة سياڤ','٨٠٨ هجرة — وفات'],fb:'م/س ٦٤–٦٦'},
+{q:'سوسون اوسيا ڤنچاڤاين ابن خلدون:',steps:['٩ تاهون — مڠحافل القرءان','١٤ تاهون — علمو فلق دان كجوروتراءن','٤٥ تاهون — مولا مڠارڠ'],fb:'م/س ٦٤–٦٥'},
+{q:'سوسون ڤرجالنن كرجايا ابن خلدون:',steps:['منونتوت علمو د تونس','منجادي ڤناسيهت راج ناصر د شام','منجادي مفتي مذهب مالكي د مصر','وفات د باب النصر، قاهرة'],fb:'م/س ٦٥–٦٦'},
+{q:'سوسون لڠكه امام الغزالي منچاري كأخلاصن:',steps:['ممݢڠ جواتن تيڠڬي د نظامية بغداد','مراس نيتڽ تيدق اخلاص','ملتقكن جواتن ترسبوت','مننكوني علمو حديث ڤد اخير حياتڽ'],fb:'م/س ٦٢–٦٣'}]},
+
+{tajuk:'كنل ڤستي',type:'kenal',items:[
+{q:'سياڤاكه اكو؟ اكو ملتقكن جواتن يڠ تيڠڬي كران مراس نيتكو تيدق اخلاص.',opts:[{id:'a',t:'امام الغزالي'},{id:'b',t:'ابن خلدون'},{id:'c',t:'سعيد بن زيد'},{id:'d',t:'أحنف بن قيس'}],ans:'a',fb:'م/س ٦٢'},
+{q:'سياڤاكه اكو؟ اكو مڠحافل القرءان ڤد اوسيا ٩ تاهون دان مڠواساءي علمو فلق ڤد اوسيا ١٤ تاهون.',opts:[{id:'a',t:'ابن خلدون'},{id:'b',t:'امام الغزالي'},{id:'c',t:'سعد بن ابي وقاص'},{id:'d',t:'أبي نصر الإسماعيلي'}],ans:'a',fb:'م/س ٦٤'},
+{q:'كنل ڤستي كتاب اين: اي مڠهوبوڠكن علمو اݢام دڠن كبرسيهن هاتي دان اخلاق.',opts:[{id:'a',t:'إحياء علوم الدين'},{id:'b',t:'المقدمة'},{id:'c',t:'صحيح مسلم'},{id:'d',t:'الموطأ'}],ans:'a',fb:'م/س ٦٢'},
+{q:'كنل ڤستي كتاب اين: اي مڠكاجي سجاره دان ڤمبينأن مشاركت مأنسي.',opts:[{id:'a',t:'المقدمة'},{id:'b',t:'إحياء علوم الدين'},{id:'c',t:'كتاب الأم'},{id:'d',t:'الرسالة'}],ans:'a',fb:'م/س ٦٥'},
+{q:'كنل ڤستي تمڤت اين: امام الغزالي مڠاجر د سيني ڤد تاهون ٤٨٠ هجرة.',opts:[{id:'a',t:'مدرسة نظامية بغداد'},{id:'b',t:'الأزهر، قاهرة'},{id:'c',t:'مدرسة القرويين'},{id:'d',t:'بيت المقدس'}],ans:'a',fb:'م/س ٦١'},
+{q:'كنل ڤستي ݢلرن اين: مقصودڽ «بوقتي/حجه باڬي إسلام».',opts:[{id:'a',t:'حجة الإسلام'},{id:'b',t:'ولي الدين'},{id:'c',t:'أبو حامد'},{id:'d',t:'الطوسي'}],ans:'a',fb:'م/س ٦١'},
+{q:'كنل ڤستي توكوه اين: باڤاڽ سأورڠ ڤنونون بنڠ يڠ سنتياس بردعا اݢر انقڽ منجادي علماء.',opts:[{id:'a',t:'امام الغزالي'},{id:'b',t:'ابن خلدون'},{id:'c',t:'سعيد بن زيد'},{id:'d',t:'عثمان بن عفان'}],ans:'a',fb:'م/س ٦٠'},
+{q:'كنل ڤستي كوتا اين: ابن خلدون مڠحيمبوسکن نفس ترأخير د سيني.',opts:[{id:'a',t:'قاهرة'},{id:'b',t:'تونس'},{id:'c',t:'دمشق'},{id:'d',t:'بغداد'}],ans:'a',fb:'باب النصر — م/س ٦٦'}]},
+
+{tajuk:'كسن دان سبب',type:'ks',items:[
+{q:'اڤاكه كسن دعا باڤا امام الغزالي، دان مڠاڤا اي ڤنتيڠ؟',kesan:[{id:'k1',t:'انقڽ منجادي علماء بسر يڠ دكنڠ سهيڠݢ كيني'},{id:'k2',t:'انقڽ منجادي ڤداݢڠ يڠ كاي'},{id:'k3',t:'انقڽ منجادي ڤاڠليما تنترا'},{id:'k4',t:'انقڽ منجادي راج'}],sebab:[{id:'s1',t:'كران دعا ايبو باڤا يڠ برترسن دسرتاي اوسها منديديق انق'},{id:'s2',t:'كران كلوارݢڽ كاي راي'},{id:'s3',t:'كران بلياو مواريثي جواتن باڤاڽ'},{id:'s4',t:'كران بلياو تيدق ڤرلو بكرجا'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٠'},
+{q:'اڤاكه كسن امام الغزالي ملتقكن جواتنڽ د نظامية؟',kesan:[{id:'k1',t:'بلياو مندالمي علمو روحاني دان مڠحاصيلكن إحياء علوم الدين'},{id:'k2',t:'بلياو برهنتي منونتوت علمو'},{id:'k3',t:'بلياو منجادي ڤناسيهت راج'},{id:'k4',t:'بلياو برڤينده ك تونس'}],sebab:[{id:'s1',t:'كران بلياو ماهو ممبرسيهکن نية دان منونتوت علمو سمات‌مات كران الله'},{id:'s2',t:'كران بلياو دلوچوتكن جواتن'},{id:'s3',t:'كران بلياو ساكيت'},{id:'s4',t:'كران بلياو تيدق ديسوكاءي ڤلاجر'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٢'},
+{q:'اڤاكه كسن ابن خلدون مڠحافل القرءان سجق كچيل؟',kesan:[{id:'k1',t:'بلياو ممڤوڽاءي اساس علمو يڠ كوكوه اونتوق بيدڠ لاءين'},{id:'k2',t:'بلياو تيدق ڤرلو بلاجر لاڬي'},{id:'k3',t:'بلياو منجادي ايمام ماسجد سهاج'},{id:'k4',t:'بلياو برهنتي بلاجر ڤد اوسيا ١٤'}],sebab:[{id:'s1',t:'كران حافظن القرءان ملاتيه ايڠتن، كدسڤلينن دان كتليتين'},{id:'s2',t:'كران القرءان مڠاندوڠي رومو فلق'},{id:'s3',t:'كران بلياو تيدق مموڽاءي ݢورو لاءين'},{id:'s4',t:'كران بلياو انق راج'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٤'},
+{q:'اڤاكه كسن كتاب المقدمة ترهادڤ علمو ڤڠتاهوان؟',kesan:[{id:'k1',t:'اي منجادي روجوقن ڤنتيڠ دالم كاجين سجاره دان مشاركت'},{id:'k2',t:'اي منجادي كتاب حكوم فقه اوتام'},{id:'k3',t:'اي مڠݢنتيكن كتاب حديث'},{id:'k4',t:'اي دݢوناكن سباݢاي كتاب اوبت'}],sebab:[{id:'s1',t:'كران اي مڠكاجي چارا مشاركت مأنسي دبينا دان رونتوه'},{id:'s2',t:'كران اي دتوليس دالم ماس يڠ سيڠكت'},{id:'s3',t:'كران اي دتوليس د مصر'},{id:'s4',t:'كران اي دتوليس اوليه سأورڠ مفتي'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٥'},
+{q:'اڤاكه كسن امام الغزالي مندالمي فقه، منطق دان فلسفة سكاليݢوس؟',kesan:[{id:'k1',t:'بلياو ماميڤو منجواب ككليروان ڤميكيرن ڤد زمانڽ'},{id:'k2',t:'بلياو منولق سموا علمو دنيا'},{id:'k3',t:'بلياو مڽببكن ڤرڤچاهن مذهب'},{id:'k4',t:'بلياو برهنتي مڠاجر'}],sebab:[{id:'s1',t:'كران اونتوق منجواب سسواتو فهمن، كيت ڤرلو مماهمينڽ ترلبيه دهولو'},{id:'s2',t:'كران بلياو ماهو منجادي راج'},{id:'s3',t:'كران بلياو ماهو منولق كسموا كتاب لام'},{id:'s4',t:'كران بلياو دڤقسا اوليه ڤمرينته'}],ansK:'k1',ansS:'s1',fb:'م/س ٦١'},
+{q:'اڤاكه كسن ابن خلدون برخدمت سباݢاي مفتي دان ڤناسيهت؟',kesan:[{id:'k1',t:'علمو يڠ دميليقيڽ داڤت دمنفعتكن اونتوق ماشاركت دان ڤمرينتهن'},{id:'k2',t:'بلياو برهنتي مڠارڠ كتاب'},{id:'k3',t:'بلياو منجادي راج مصر'},{id:'k4',t:'بلياو مننڠݢلكن تونس سلاما٢ڽ تنڤا سببب'}],sebab:[{id:'s1',t:'كران علمو يڠ برمنفعت ڤرلو دلقساناكن، بوكن دسيمڤن سهاج'},{id:'s2',t:'كران بلياو ممرلوكن واڠ'},{id:'s3',t:'كران بلياو دڤقسا اوليه راج'},{id:'s4',t:'كران بلياو تيدق داڤت مڠارڠ لاڬي'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٥'},
+{q:'اڤاكه كسن امام الغزالي مننكوني حديث ڤد اخير حياتڽ؟',kesan:[{id:'k1',t:'بلياو مڠمبالیکن سݢالا علمو كڤد سومبر اصل — القرءان دان سونه'},{id:'k2',t:'بلياو ممبطلکن سموا كارياڽ'},{id:'k3',t:'بلياو برهنتي بريبادة'},{id:'k4',t:'بلياو برڤينده ك تونس'}],sebab:[{id:'s1',t:'كران حديث اداله ڤنجلس كڤد القرءان دان اساس كڤد سموا علمو اݢام'},{id:'s2',t:'كران بلياو تيدق لاڬي ممهمي فلسفة'},{id:'s3',t:'كران بلياو دلاراڠ مڠاجر'},{id:'s4',t:'كران بلياو ماهو منجادي مفتي'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٣'},
+{q:'اڤاكه كسن ابن خلدون مڽياڤكن المقدمة دالم ماس ٥ بولن سهاج؟',kesan:[{id:'k1',t:'اي منونجوقكن ڤرسدياءن علمو يڠ ڤنجڠ سبلوم اي مولا منوليس'},{id:'k2',t:'اي منونجوقكن كتاب ايت تيدق لڠكڤ'},{id:'k3',t:'اي منونجوقكن بلياو تيدق منوليس سنديري'},{id:'k4',t:'اي منونجوقكن كتاب ايت ڤندق سهاج'}],sebab:[{id:'s1',t:'كران بلياو مولا مڠارڠ ڤد اوسيا ٤٥، سسوده برتاهون٢ مڠومڤول علمو دان ڤڠالمن'},{id:'s2',t:'كران بلياو منوليس دڠن ترݢسا‌ݢسا'},{id:'s3',t:'كران بلياو مڽالين كتاب لاءين'},{id:'s4',t:'كران بلياو تيدق ادا كرجا لاءين'}],ansK:'k1',ansS:'s1',fb:'م/س ٦٥'}]},
+
+{tajuk:'كلاسيفيكاسي',type:'klas',bins:['امام الغزالي','ابن خلدون'],arah:'ماكلومت اين برككاءن دڠن توكوه يڠ مان؟',items:[
+{t:'برݢلر حجة الإسلام',bin:0,fb:'م/س ٦١'},
+{t:'مڠارڠ كتاب المقدمة',bin:1,fb:'م/س ٦٥'},
+{t:'دلاهيركن د طوس، خراسان',bin:0,fb:'م/س ٦٠'},
+{t:'دلاهيركن د تونس ڤد ١ رمضان',bin:1,fb:'م/س ٦٤'},
+{t:'نائب چنسلور مدرسة نظامية بغداد',bin:0,fb:'م/س ٦١'},
+{t:'مفتي مذهب مالكي د مصر',bin:1,fb:'م/س ٦٥'},
+{t:'مڠارڠ كتاب إحياء علوم الدين',bin:0,fb:'م/س ٦٢'},
+{t:'وفات د باب النصر، قاهرة',bin:1,fb:'م/س ٦٦'}]},
+
+{tajuk:'سيتواسي',type:'situasi',items:[
+{q:'كامو بلاجر برسوڠڬوه هاڽ اڤابيلا ادا حاديه. اڤاكه ڤڠاجرن امام الغزالي يڠ ڤاليڠ سسواي؟',opts:[{id:'a',t:'ممبتولكن نية اݢر بلاجر كران الله، بوكن كران حاديه سمات‌مات'},{id:'b',t:'برهنتي بلاجر جك تيادا حاديه'},{id:'c',t:'ممينتا حاديه يڠ لبيه بسر'},{id:'d',t:'بلاجر هاڽ اونتوق مڠالهکن راكن'}],ans:'a',fb:'بلياو ملتقكن جواتن كران نية — م/س ٦٢'},
+{q:'كامو ديبري كڤرچاياءن منجادي ڤڠاواس، تتاڤي كامو مولا سوك ديڤوجي. اڤ تيندقن ترباءيق؟',opts:[{id:'a',t:'منيليق سمولا نية دان تروس ملقساناکن توݢس دڠن اخلاص'},{id:'b',t:'ملتقكن جواتن سرتا مرتا'},{id:'c',t:'منروسکن كران ڤوجين ايت بايق'},{id:'d',t:'ممينتا ڤوجين يڠ لبيه باڽق'}],ans:'a',fb:'م/س ٦٢'},
+{q:'كامو ماهو منوليس بوكو سچارا سنديري تتاڤي بارو برأوسيا ١٢ تاهون. اڤاكه ڤڠاجرن ابن خلدون؟',opts:[{id:'a',t:'ترسکن مڠومڤول علمو دان ڤڠالمن دهولو — كارياڽ لاهير سسوده برتاهون٢ برسدیا'},{id:'b',t:'تولیس سݢرا كران عمور بوكن حالڠن'},{id:'c',t:'تيدق ڤرلو منوليس لڠسوڠ'},{id:'d',t:'سالين كتاب اورڠ لاءين دهولو'}],ans:'a',fb:'بلياو مولا مڠارڠ ڤد اوسيا ٤٥ — م/س ٦٥'},
+{q:'راكن كامو ممڤرتيكايكن كڤرچاياءن اݢام دڠن حجه يڠ كامو تيدق فهم. اڤاكه چارا امام الغزالي؟',opts:[{id:'a',t:'ممڤلاجري حجه ايت دهولو، لالو منجاوبڽ دڠن علمو، بوكن دڠن مارة'},{id:'b',t:'مڠلقكن راكن ايت سلاما٢ڽ'},{id:'c',t:'مڠاكو ساج بهاوا كامو ساله'},{id:'d',t:'ممبالس دڠن مڠجيكڽ'}],ans:'a',fb:'م/س ٦١'},
+{q:'كامو ڤندي ماتماتيك تتاڤي لمه سجاره. اڤاكه ڤڠاجرن دري ابن خلدون؟',opts:[{id:'a',t:'ڤلباݢاي بيدڠ سالیڠ ملڠكڤي — علمو سجاره ممبنتو كيت مماهمي مشاركت هاري اين'},{id:'b',t:'چوكوڤ مننكوني ساتو بيدڠ سهاج'},{id:'c',t:'سجاره تيدق ڤنتيڠ اونتوق ڤلاجر'},{id:'d',t:'تيڠݢلكن ماتماتيك دان ݢنتيكن دڠن سجاره'}],ans:'a',fb:'بلياو مڠواساءي فلق، سجاره دان فقه — م/س ٦٤–٦٥'},
+{q:'ايبو باڤا كامو سلالو مندعاكن كجايأن كامو. اڤاكه تڠݢوڠجواب كامو، برداسركن كيسه باڤا امام الغزالي؟',opts:[{id:'a',t:'مليڠكڤي دعا مريك دڠن اوسها دان كسوڠڬوهن كامو سنديري'},{id:'b',t:'مڠهارڤكن دعا مريك سهاج'},{id:'c',t:'ممينتا مريك بردعا لبيه باڽق'},{id:'d',t:'تيدق ڤرلو بلاجر كران دعا سوده چوكوڤ'}],ans:'a',fb:'م/س ٦٠'},
+{q:'كامو مڠحافل ڤلاجرن دڠن سرتا مرتا سبلوم ڤڤريقساءن سهاج. اڤاكه چدڠن ترباءيق برداسركن تابيعت دوا توكوه اين؟',opts:[{id:'a',t:'مڠومڤول علمو سديكيت دمي سديكيت سچارا برترسن سڤنجڠ تاهون'},{id:'b',t:'مڠحافل سمالم سبلوم ڤڤريقساءن سهاج'},{id:'c',t:'ممباچ نوتا اورڠ لاءين ڤد هاري ڤڤريقساءن'},{id:'d',t:'مڠحارڤ نصيب بايق'}],ans:'a',fb:'م/س ٦٤–٦٥'},
+{q:'كامو مندڤت كڤوجين كران كرجا كومڤولن يڠ سبنرڽ دبنتو راكن. اڤ تيندقن يڠ ڤاليڠ جوجور؟',opts:[{id:'a',t:'مڽتاكن سومبڠن راكن ايت دڠن تربوك دان ممبتولكن اڠڬڤن ايت'},{id:'b',t:'منريما ڤوجين ايت كران كامو كتوا كومڤولن'},{id:'c',t:'برديام دري كران تيادا سسياڤا تاهو'},{id:'d',t:'ممبري سديكيت واڠ كڤد راكن ايت'}],ans:'a',fb:'كأخلاصن دان كجوجورن — م/س ٦٢'}]},
+
+{tajuk:'كسن ساله',type:'salah',items:[
+{words:['امام','الغزالي','دلاهيركن','د','تونس'],wrong:4,repl:[{id:'a',t:'طوس'},{id:'b',t:'بغداد'},{id:'c',t:'قاهرة'},{id:'d',t:'دمشق'}],ansR:'a',fb:'م/س ٦٠'},
+{words:['ݢلرن','امام','الغزالي','اياله','ولي','الدين'],wrong:4,repl:[{id:'a',t:'حجة'},{id:'b',t:'أبو'},{id:'c',t:'ذو'},{id:'d',t:'سيف'}],ansR:'a',fb:'حجة الإسلام — م/س ٦١'},
+{words:['امام','الغزالي','مڠارڠ','كتاب','المقدمة'],wrong:4,repl:[{id:'a',t:'إحياء علوم الدين'},{id:'b',t:'صحيح مسلم'},{id:'c',t:'كتاب الأم'},{id:'d',t:'الموطأ'}],ansR:'a',fb:'المقدمة اداله كاريا ابن خلدون — م/س ٦٢، ٦٥'},
+{words:['امام','الغزالي','دلنتيق','د','نظامية','بغداد','ڤد','تاهون','٥٠٥','هجرة'],wrong:8,repl:[{id:'a',t:'٤٨٠'},{id:'b',t:'٤٥٠'},{id:'c',t:'٧٧٩'},{id:'d',t:'٨٠٨'}],ansR:'a',fb:'٥٠٥ه اياله تاهون وفات — م/س ٦١، ٦٣'},
+{words:['ابن','خلدون','مڠحافل','القرءان','ڤد','اوسيا','١٤','تاهون'],wrong:6,repl:[{id:'a',t:'٩'},{id:'b',t:'٤٥'},{id:'c',t:'١٧'},{id:'d',t:'١٢'}],ansR:'a',fb:'١٤ اياله اوسيا مڠواساءي فلق — م/س ٦٤'},
+{words:['ابن','خلدون','منجادي','مفتي','مذهب','شافعي','د','مصر'],wrong:5,repl:[{id:'a',t:'مالكي'},{id:'b',t:'حنفي'},{id:'c',t:'حنبلي'},{id:'d',t:'ظاهري'}],ansR:'a',fb:'م/س ٦٥'},
+{words:['كتاب','المقدمة','دسياڤكن','دالم','ماس','٥','تاهون'],wrong:6,repl:[{id:'a',t:'بولن'},{id:'b',t:'هاري'},{id:'c',t:'ميڠڬو'},{id:'d',t:'جم'}],ansR:'a',fb:'٥ بولن — م/س ٦٥'},
+{words:['ابن','خلدون','وفات','د','باب','النصر،','بغداد'],wrong:6,repl:[{id:'a',t:'قاهرة'},{id:'b',t:'تونس'},{id:'c',t:'دمشق'},{id:'d',t:'طوس'}],ansR:'a',fb:'م/س ٦٦'}]}
+]};
+
+const DATA=[P1,P2,P3,P4,P5];
+/* ═══ ݢلوساري ═══ */
+const GLOS=[
+{f:0,t:'حنين',d:'لمبه انتارا مكه دان طائف، تمڤت برلاكوڽ ڤرڠ حنين ڤد ١٠ شوال ٨ هجرة. (م/س ٢)'},
+{f:0,t:'هوازن',d:'قبيله عرب يڠ مڠتواءي ڤاكتن منتڠ اومت إسلام دالم ڤرڠ حنين، برسام ثقيف، جشم دان سعد بن بكر. (م/س ٢)'},
+{f:0,t:'ثقيف',d:'قبيله ڤندودوق كوتا طائف؛ سكوتو هوازن دالم ڤرڠ حنين دان ڤيهق يڠ دكڤوڠ دالم ڤرڠ طائف. (م/س ٢، ٦)'},
+{f:0,t:'مالك بن عوف',d:'ڤميمڤين هوازن دان ثقيف؛ مڽره دان ممولوق إسلام ڤد اخير ڤرڠ طائف. (م/س ٣، ٨)'},
+{f:0,t:'مؤلف',d:'ݢولوڠن يڠ بارو ممولوق إسلام؛ سراماي ٢،٠٠٠ اورڠ مڽرتاي تنترا إسلام دالم ڤرڠ حنين. (م/س ٣)'},
+{f:0,t:'سراڠن هندڤ',d:'ستراتيݢي مڽرڠ سچارا تيبا٢ دري تمڤت ترسمبوڽي؛ دݢوناكن موسوه د لمبه حنين. (م/س ٣)'},
+{f:0,t:'الجعرانة',d:'تمڤت كيرا٢ ١٠ باتو د اوتارا مكه؛ هرتا رمڤسن ڤرڠ حنين دكومڤول دان دباهاݢي د سيني. (م/س ٤)'},
+{f:0,t:'تاونن ڤرڠ',d:'اورڠ يڠ دتاون دالم ڤپراڠن؛ ٦،٠٠٠ اورڠ دتاون دالم ڤرڠ حنين، ٨٠ درڤداڽ ممولوق إسلام. (م/س ٤)'},
+{f:0,t:'كوبو',d:'بينأن ڤرتاهنن يڠ كوكوه؛ طائف مموڽاءي كوبو دان بكالن ماكنن اونتوق ستاهون. (م/س ٦)'},
+{f:0,t:'كڤوڠن',d:'تيندقن مڠڤوڠ سسبواه تمڤت سوڤايا موسوه تيدق داڤت كلوار اتاو مندڤت بكالن؛ طائف دكڤوڠ ٢٠ هاري ٢٠ مالم. (م/س ٧)'},
+{f:0,t:'تبوك',d:'كاوسن د سبله اوتارا سمننجوڠ عرب؛ تمڤت ڤرڠ ترأخير يڠ دسرتاي رسول الله ﷺ ڤد رجب ٩ هجرة. (م/س ١٠)'},
+{f:0,t:'هرقل',d:'راج روم يڠ مڠتواءي ڤاكتن منتڠ اومت إسلام دالم ڤرڠ تبوك. (م/س ١٠)'},
+{f:0,t:'منافق',d:'ݢولوڠن يڠ منونجوقكن ديري برايمان تتاڤي مڽمبوڽيكن ككوفورن؛ مريك ممبري العسن كڤاناسن اونتوق تيدق ك تبوك. (م/س ١٣–١٤)'},
+{f:0,t:'ايلة',d:'كاوسن دبواه ڤمرينتهن يوحنا بن رؤبة يڠ مموهون جامينن كسلامتن دڠن ممبايركن جزية. (م/س ١٢)'},
+{f:0,t:'جزية',d:'بايرن يڠ دكناكن كأتس ڤندودوق بوكن إسلام دبواه ڤرليندوڠن كرجاءن إسلام. (م/س ١٢)'},
+{f:1,t:'خليفة',d:'ڤميمڤين تراتس كرجاءن إسلام يڠ مڠݢنتيكن ڤمرينتهن سلڤس رسول الله ﷺ. (م/س ٣٠)'},
+{f:1,t:'ذو النورين',d:'«ڤميليق دوا چهاي» — ݢلرن عثمان بن عفان كران بركهوين دڠن دوا اورڠ ڤوتري رسول الله ﷺ. (م/س ٣٠)'},
+{f:1,t:'مجليس شورى',d:'مجليس ڤرمشوارتن يڠ ملنتيق عثمان بن عفان سباݢاي خليفة ڤد تاهون ٢٣ هجرة. (م/س ٣١)'},
+{f:1,t:'مصحف عثماني',d:'نسخه القرءان يڠ دسوسون ڤد زمان عثمان اونتوق مڽراݢمكن باچاءن اومت إسلام. (م/س ٣٣)'},
+{f:1,t:'عبدالله بن سبأ',d:'توكوه يڠ مڽيبركن حاسوتن دان فتنه منتڠ خليفة عثمان بن عفان. (م/س ٣٢)'},
+{f:1,t:'أحنف بن قيس',d:'ڤميمڤين ڤرلواسن ولايه إسلام ك چيڤروس ڤد زمان عثمان. (م/س ٣٣)'},
+{f:1,t:'كرم الله وجهه',d:'ݢلرن علي بن ابي طالب، برمقصود «سموݢ الله مموليا كن وجهڽ». (م/س ٣٥)'},
+{f:1,t:'بني هاشم',d:'كتورونن كلوارݢ رسول الله ﷺ؛ علي بن ابي طالب براسل درڤد كتورونن اين. (م/س ٣٥)'},
+{f:1,t:'كوفة',d:'كوتا د عراق يڠ دجاديكن ڤوست ڤنتدبيرن كرجاءن إسلام ڤد زمان علي بن ابي طالب. (م/س ٣٦)'},
+{f:1,t:'قصاص',d:'حوكومن بالسن يڠ ستيمڤال؛ معاوية مندسق اي دلقساناكن كأتس ڤمبونوه عثمان. (م/س ٣٦)'},
+{f:1,t:'ڤرڠ صفين',d:'ڤرتمڤورن انتارا ڤيهق علي بن ابي طالب دان ڤيهق معاوية بن ابي سفيان. (م/س ٣٦)'},
+{f:1,t:'ڤنوليس وحيو',d:'صحابة يڠ دأمانهكن منوليس ايات القرءان يڠ دترونكن؛ علي بن ابي طالب سالاه سأورڠڽ. (م/س ٣٧)'},
+{f:2,t:'مبشرين بالجنة',d:'ڤارا صحابة يڠ دبريتاكن خبر ݢمبيرا اكن ممڤرأوليه شرݢ سماس مريك ماسيه هيدوڤ. (م/س ٤١)'},
+{f:2,t:'أبو الأعور',d:'ݢلرن سعيد بن زيد القرشي. (م/س ٤١)'},
+{f:2,t:'زيد بن عمرو بن نفيل',d:'باڤا كڤد سعيد بن زيد؛ منولق ڤڽمبهن برهالا سبلوم كداتڠن إسلام. (م/س ٤١)'},
+{f:2,t:'العقيق',d:'تمڤت وفات سعيد بن زيد ڤد هاري جمعة تاهون ٥١ هجرة. (م/س ٤٢)'},
+{f:2,t:'سعد بن مالك الزهري',d:'نام سبنر سعد بن ابي وقاص. (م/س ٤٣)'},
+{f:2,t:'سيڠا يڠ مڽمبوڽيكن كوكوڽ',d:'ݢلرن سعد بن ابي وقاص — برانی نامون رنده هاتي. (م/س ٤٣)'},
+{f:2,t:'وهيب بن عبد مناف',d:'داتوق سعد بن ابي وقاص دان باڤا سودارا كڤد آمنة، ايبو رسول الله ﷺ. (م/س ٤٣)'},
+{f:2,t:'البقيع',d:'ڤرکوبورن د مدينه؛ تمڤت سعد بن ابي وقاص دكبوميكن ڤد تاهون ٥٤ هجرة. (م/س ٤٥)'},
+{f:3,t:'مسلمة المجاهدة',d:'واني مسلمة يڠ برجواڠ منڤرتاهنكن ايمان دان كبنرن. (م/س ٤٩)'},
+{f:3,t:'مريم',d:'ايبو كڤد نبي عيسى ع.س؛ ساتو٢ڽ نام ڤرمڤوان يڠ دسبوت دالم القرءان. (م/س ٥٠، ٥٣)'},
+{f:3,t:'نذر',d:'جانجي كڤد الله اونتوق ملاكوكن سسواتو كبايكن؛ ايبو مريم برنذر مڽرهکن انقڽ برخدمت د بيت المقدس. (م/س ٥٠)'},
+{f:3,t:'محراب',d:'روءڠ عبادة؛ تمڤت مريم برتمو دڠن ملائكة جبريل. (م/س ٥١)'},
+{f:3,t:'حنة',d:'ايبو كڤد مريم؛ اصطري عمران. (م/س ٥٠)'},
+{f:3,t:'آسية بنت مزاحم',d:'ڤرماءيسوري فرعون يڠ برايمان كڤد الله دان ممبلا نبي موسى ع.س. (م/س ٥٤–٥٥)'},
+{f:3,t:'هامان',d:'اورڠ يڠ ملقساناکن سيقساءن كأتس آسية اتس ارهن فرعون. (م/س ٥٦)'},
+{f:4,t:'حجة الإسلام',d:'ݢلرن امام الغزالي كران كماهيرنڽ دالم فقه، منطق دان فلسفة. (م/س ٦١)'},
+{f:4,t:'غزالة',d:'نام كامڤوڠ يڠ منجادي اصل اوسل ݢلرن «الغزالي». (م/س ٦٠)'},
+{f:4,t:'نظامية بغداد',d:'مدرسة ترکنل د بغداد؛ امام الغزالي دلنتيق سباݢاي نائب چنسلور د سيني ڤد تاهون ٤٨٠ هجرة. (م/س ٦١)'},
+{f:4,t:'إحياء علوم الدين',d:'كاريا امام الغزالي يڠ ڤاليڠ ترکنل، مڠهوبوڠكن علمو اݢام دڠن كبرسيهن هاتي دان اخلاق. (م/س ٦٢)'},
+{f:4,t:'ولي الدين',d:'ݢلرن لاءين باڬي ابن خلدون، يڠ نام سبنرڽ عبد الرحمن. (م/س ٦٤)'},
+{f:4,t:'المقدمة',d:'كاريا اݢوڠ ابن خلدون تنتڠ سجاره دان ڤمبينأن مشاركت؛ سياڤ دالم ٥ بولن ڤد تاهون ٧٧٩ هجرة. (م/س ٦٥)'},
+{f:4,t:'علمو فلق',d:'علمو تنتڠ بينتڠ دان چكراوالا؛ دكواساءي ابن خلدون ڤد اوسيا ١٤ تاهون. (م/س ٦٤)'},
+{f:4,t:'باب النصر',d:'كاوسن د قاهرة، مصر؛ تمڤت وفات ابن خلدون ڤد ٢٦ رمضان ٨٠٨ هجرة. (م/س ٦٦)'}
+];
+/* ═══ ݢاريس ماس ═══ */
+const MASA=[
+{h:'ݢاريس ماس ١ — ڤرڠ٢ اخير رسول الله ﷺ',note:'تاهون ٨–٩ هجرة. ڤرهاتيكن: حنين دان طائف دالم بولن يڠ سام.',items:[
+{d:'١٠ شوال ٨ هجرة',t:'<b>ڤرڠ حنين</b> — ١٢،٠٠٠ تنترا إسلام لاون هوازن & ثقيف دبواه مالك بن عوف. سراڠن هندڤ، سيدنا عباس مڽرو سمولا تنترا، إسلام منڠ. ١٤ شهيد، ٦،٠٠٠ تاونن.'},
+{d:'شوال ٨ هجرة',t:'<b>ڤرڠ طائف</b> — كڤوڠن ٢٠ هاري ٢٠ مالم. انچمن اتس كبون اڠݢور. مالك بن عوف مڽره دان مموق إسلام.'},
+{d:'شوال ٨ هجرة',t:'<b>د الجعرانة</b> — هرتا رمڤسن دباهاݢي، تاونن دبيبسكن، رسول الله ﷺ مڠرجاكن عمرة.'},
+{d:'ذوالقعدة ٨ هجرة',t:'رسول الله ﷺ ڤولڠ ك مدينه.'},
+{d:'رجب ٩ هجرة',t:'<b>ڤرڠ تبوك</b> — ٣٠،٠٠٠ تنترا (١٠،٠٠٠ بركودا) مڠهادڤي روم دبواه هرقل. عثمان درما ١،٠٠٠ دينار. ڤرڠ ترأخير رسول الله ﷺ.'},
+{d:'رجب–شعبان ٩ هجرة',t:'٢٠ هاري د تبوك. روم اوندور تنڤا برتمڤور. ايلة (يوحنا بن رؤبة) ممبايركن جزية.'},
+{d:'—',t:'<i>اونيت ٤ (حجة الوداع) دان اونيت ٥ (كوفاتن نبي ﷺ) بلوم دمواتكن.</i>'}]},
+{h:'ݢاريس ماس ٢ — خليفة إسلام',note:'ڤرهاتيكن هوبوڠن: عثمان دلنتيق ٢٣ه، ممرينته ١٢ تاهون، وفات ٣٥ه.',items:[
+{d:'٦ تاهون سلڤس كلاهيرن نبي ﷺ',t:'كلاهيرن <b>عثمان بن عفان</b>.'},
+{d:'٢١ تاهون سبلوم هجرة (٦٠٢ مسيحي)',t:'كلاهيرن <b>علي بن ابي طالب</b>، انق فاطمة بنت أسد دري بني هاشم.'},
+{d:'٢٣ هجرة',t:'عثمان بن عفان دلنتيق سباݢاي <b>خليفة كتيݢ</b> اوليه مجليس شورى.'},
+{d:'زمان عثمان',t:'ڤرلواسن ولايه: أرمينيا، أفريقا اوتارا، چيڤروس (أحنف بن قيس). ڤڽوسونن <b>مصحف عثماني</b>. اذان ڤرتام هاري جمعة. حق تانه دكمباليكن كڤد رعيت.'},
+{d:'اخير زمان عثمان',t:'حاسوتن <b>عبدالله بن سبأ</b> ترسبار؛ رومه خليفة دكڤوڠ <b>٢٢ هاري</b>.'},
+{d:'١٨ ذوالحجة ٣٥ هجرة',t:'عثمان بن عفان دتيكم اوليه الغفاري كتيك ممباچ القرءان، ڤد اوسيا <b>٨٢ تاهون</b>.'},
+{d:'٣٥ هجرة',t:'<b>علي بن ابي طالب</b> دلنتيق سباݢاي خليفة كأمڤت. مڽياست ڤمبونوهن عثمان مڠيكوت سالورن اوندڠ٢؛ ڤوست ڤنتدبيرن دڤينداهکن ك <b>كوفة</b>.'},
+{d:'زمان علي',t:'معاوية د دمشق مندسق قصاص دلقساناكن ترلبيه دهولو → <b>ڤرڠ صفين</b>.'}]},
+{h:'ݢاريس ماس ٣ — دوا صحابة مبشرين بالجنة',note:'اوروتن وفات: سعيد (٥١ه) دهولو، كمودين سعد (٥٤ه).',items:[
+{d:'سبلوم هجرة',t:'<b>سعد بن ابي وقاص</b> ممولوق إسلام ڤد اوسيا <b>١٧ تاهون</b>، انتارا تيݢ اورڠ ترأول. ايبوڽ موݢوق لاڤر ممقساڽ مورتد — سعد ككل تݢوه.'},
+{d:'سبلوم ڤرڠ بدر (٢ هجرة)',t:'<b>سعيد بن زيد</b> مڠينتيڤ ڬرق‌ݢري كافيله قريش.'},
+{d:'ڤرڠ أحد (٣ هجرة)',t:'رسول الله ﷺ برسبدا كڤد سعد: «ڤانهله واهاي سعد، ايبو باڤاكو منجادي جامينن باڬيمو.»'},
+{d:'زمان خليفة عمر',t:'سعد بن ابي وقاص دلنتيق سباݢاي <b>ڤاڠليما ڤرڠ ڤرسي</b>.'},
+{d:'زمان خليفة',t:'سعيد بن زيد <b>منولق جواتن ݢابنور دمشق</b>.'},
+{d:'٥١ هجرة',t:'سعيد بن زيد وفات ڤد هاري جمعة د <b>العقيق</b>، دكبوميكن د مدينه. مريوايتكن ٤٨ حديث.'},
+{d:'٥٤ هجرة',t:'سعد بن ابي وقاص وفات، دكبوميكن د <b>البقيع</b>.'}]},
+{h:'ݢاريس ماس ٤ — دوا مسلمة المجاهدة',note:'زمان سبلوم كراسولن نبي محمد ﷺ. اوروتن دالم سجاره: آسية (زمان نبي موسى) سبلوم مريم (زمان نبي عيسى).',items:[
+{d:'زمان نبي موسى ع.س',t:'<b>آسية بنت مزاحم</b> بركهوين دڠن فرعون ڤد اوسيا <b>١٢ تاهون</b>.'},
+{d:'زمان نبي موسى ع.س',t:'باي موسى دجومڤاي؛ آسية <b>ممبلا</b> سوڤايا باي ايت دڤليهارا، بوكن دبونوه.'},
+{d:'زمان نبي موسى ع.س',t:'آسية <b>برايمان تنڤا راݢو</b> → دسيقسا اتس ارهن فرعون اوليه هامان → وفات دالم كأداءن <b>ترسڽوم</b>. (سورة التحريم ١١)'},
+{d:'زمان نبي عيسى ع.س',t:'ايبو مريم، <b>حنة</b>، برنذر مڽرهکن انقڽ برخدمت د بيت المقدس. (سورة آل عمران ٣٥)'},
+{d:'زمان نبي عيسى ع.س',t:'مريم دبواه جاݢاءن ايستري نبي زكريا؛ <b>جبريل</b> منمويڽ د محراب. (سورة مريم ٢٠–٢١)'},
+{d:'زمان نبي عيسى ع.س',t:'مريم دچموه ماشاركت — تتڤ تابه. برڤينده ك <b>ݢونوڠ د لبنان</b>: منونون دان منواي. منديديق نبي عيسى ممباچ كتاب.'}]},
+{h:'ݢاريس ماس ٥ — دوا توكوه إسلام',note:'جارق انتارا كدواڽ كيرا٢ ٢٨٢ تاهون (٤٥٠ه → ٧٣٢ه).',items:[
+{d:'٤٥٠ هجرة / ١٠٥٨ مسيحي',t:'<b>امام الغزالي</b> دلاهيركن د طوس، خراسان. باڤاڽ سأورڠ ڤنونون بنڠ.'},
+{d:'زمان مودا',t:'منونتوت علمو دڠن <b>أبي نصر الإسماعيلي</b>؛ مندالمي فقه، منطق دان فلسفة → برݢلر <b>حجة الإسلام</b>.'},
+{d:'٤٨٠ هجرة',t:'دلنتيق سباݢاي <b>نائب چنسلور</b> مدرسة نظامية بغداد.'},
+{d:'سلڤس ٤٨٠ هجرة',t:'<b>ملتقكن جواتن</b> كران مراس نيتڽ تيدق اخلاص. مڠحاصيلكن حمڤير ١٠٠ كاريا، ترماسوق <b>إحياء علوم الدين</b>.'},
+{d:'ايسنين، ١٤ جمادى الآخرة ٥٠٥ هجرة / ١١١١ مسيحي',t:'امام الغزالي وفات. ڤد اخير حياتڽ مننكوني صحيح البخاري دان صحيح مسلم.'},
+{d:'١ رمضان ٧٣٢ هجرة / ٢٧ مي ١٣٣٢ مسيحي',t:'<b>ابن خلدون</b> دلاهيركن د تونس.'},
+{d:'اوسيا ٩ تاهون',t:'مڠحافل القرءان.'},
+{d:'اوسيا ١٤ تاهون',t:'مڠواساءي علمو فلق دان كجوروتراءن.'},
+{d:'اوسيا ٤٥ تاهون',t:'مولا مڠارڠ كتاب.'},
+{d:'٧٧٩ هجرة / ١٣٧٧ مسيحي',t:'<b>المقدمة</b> سياڤ دالم ماس <b>٥ بولن</b>.'},
+{d:'٢٦ رمضان ٨٠٨ هجرة / ١٦ مچ ١٤٠٦ مسيحي',t:'ابن خلدون وفات د <b>باب النصر، قاهرة</b>. مڠحاصيلكن انتارا ٨٠ هيڠݢ ١٠٠ كاريا.'}]}
+];
+/* expose state for testing/debug (harmless in production) */
+window.DATA=DATA;window.GLOS=GLOS;window.MASA=MASA;
+Object.defineProperty(window,'S',{get:()=>S,set:v=>{S=v;}});
+Object.defineProperty(window,'curF',{get:()=>curF,set:v=>{curF=v;}});
+boot();
+
+
+</script>
+
+</body>
+</html>
