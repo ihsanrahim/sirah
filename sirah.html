@@ -46,7 +46,7 @@ button{font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer}
 #themebtn{min-width:46px;min-height:40px;border:1.5px solid var(--line);border-radius:2rem;background:var(--chip);font-size:1.1rem}
 
 /* ── progress strip ──────────────────────── */
-#progress{background:var(--paper);border-bottom:1px dashed var(--line);padding:.45rem .8rem .55rem;font-size:.86rem}
+#progress{border-top:1px dashed var(--line);padding:.45rem .8rem .55rem;font-size:.86rem;max-height:38vh;overflow-y:auto}
 #progtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem}
 #progcount{font-weight:700;color:var(--head)}
 #progcorrect{color:var(--ok);font-weight:700}
@@ -186,20 +186,20 @@ footer{color:var(--muted);font-size:.75rem;text-align:center;padding:1rem;line-h
 </head>
 <body>
 <header id="topbar">
-  <div id="brand"><h1 class="brand">سيره درجه 6 ◆ رحله علمو</h1><button id="themebtn" aria-label="توكر تيما">🌙</button></div>
+  <div id="brand"><h1 class="brand">سيره درجه ٦ ◆ رحله علمو</h1><button id="themebtn" aria-label="توكر تيما">🌙</button></div>
   <nav id="navtabs">
     <button class="navtab on" data-page="nota">نوتا</button>
     <button class="navtab" data-page="kuiz">كويز</button>
     <button class="navtab" data-page="masa">ݢاريس ماس</button>
     <button class="navtab" data-page="glos">ݢلوساري</button>
   </nav>
-</header>
-<div id="progress">
-  <div id="progtop">
-    <span id="progcount"></span><span id="progcorrect" hidden></span><span id="savedline"></span>
+  <div id="progress">
+    <div id="progtop">
+      <span id="progcount"></span><span id="progcorrect" hidden></span><span id="savedline"></span>
+    </div>
+    <div id="segwrap"></div>
   </div>
-  <div id="segwrap"></div>
-</div>
+</header>
 <main>
   <section id="page-nota"><div class="fasaltabs" id="ftabs-nota"></div><div id="body-nota"></div></section>
   <section id="page-kuiz" hidden><div class="fasaltabs" id="ftabs-kuiz"></div><div id="body-kuiz"></div></section>
@@ -1424,7 +1424,6 @@ boot();
 window.DATA=DATA;window.GLOS=GLOS;window.MASA=MASA;
 Object.defineProperty(window,'S',{get:()=>S,set:v=>{S=v;}});
 Object.defineProperty(window,'curF',{get:()=>curF,set:v=>{curF=v;}});
-boot();
 
 
 </script>
