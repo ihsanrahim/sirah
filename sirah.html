@@ -454,7 +454,23 @@ function optBtn(t,cls){const b=document.createElement('button');b.className=cls|
 function buildQ(fi,si,sec,qi,item){
   const seed=KEY+fi+'-'+si+'-'+qi; const cur=getAns(fi,si,qi);
   const head=span(''),body=[];
-  const pick=(v)=>{setAns(fi,si,qi,v);};
+  const pick=(v)=>{
+    setAns(fi,si,qi,v);
+    /* if this question was already graded wrong and is still open (unlocked),
+       clear its stale ✗ mark and hidden-answer box the moment the answer
+       changes, so it visibly returns to "unanswered" while they retry —
+       correct questions are locked and never reach this path. */
+    const g=S.grade[sKey(fi,si)];
+    if(g){
+      const qEl=document.getElementById('q-'+fi+'-'+si+'-'+qi);
+      if(qEl&&!qEl.classList.contains('locked')){
+        qEl.querySelectorAll('.okmark,.badmark').forEach(x=>{x.classList.remove('okmark');x.classList.remove('badmark');});
+        const mk=qEl.querySelector('.markline');if(mk){mk.hidden=true;mk.textContent='';mk.classList.remove('ok');mk.classList.remove('bad');}
+        const rv=qEl.querySelector('.reveal');if(rv){rv.hidden=true;}
+        const ab=qEl.querySelector('.ansbox');if(ab){ab.hidden=true;ab.innerHTML='';}
+      }
+    }
+  };
   if(sec.type==='mcq'||sec.type==='kenal'||sec.type==='situasi'){
     head.innerHTML=loc(item.q);
     const wrap=document.createElement('div');wrap.className='opts';
@@ -580,17 +596,21 @@ function paintSection(fi,si){
   const scoreEl=el.querySelector('.score');const body=el.querySelector('.qbody');
   /* clear marks first — classList only, never overwrite className (bug #4) */
   body.classList.remove('locked');
+  el.querySelectorAll('.q').forEach(x=>x.classList.remove('locked'));
   el.querySelectorAll('.okmark,.badmark').forEach(x=>{x.classList.remove('okmark');x.classList.remove('badmark');});
   el.querySelectorAll('.markline').forEach(x=>{x.hidden=true;x.textContent='';x.classList.remove('ok');x.classList.remove('bad');});
   el.querySelectorAll('.reveal').forEach(x=>{x.hidden=true;x.textContent=loc('تونجوق جواڤن');});
   el.querySelectorAll('.ansbox').forEach(x=>{x.hidden=true;x.innerHTML='';});
   if(!g){scoreEl.textContent='';scoreEl.classList.remove('perfect');return;}
-  body.classList.add('locked');
   scoreEl.textContent=AR(g.score)+' / '+AR(sec.items.length);
   scoreEl.classList.toggle('perfect',g.score===sec.items.length);
   sec.items.forEach((item,qi)=>{
     const qEl=document.getElementById('q-'+fi+'-'+si+'-'+qi);if(!qEl)return;
     const ok=!!g.res[qi];const v=getAns(fi,si,qi);
+    /* correct questions lock in place; wrong ones stay editable so a child can
+       pick a different answer immediately, instead of the whole section being
+       frozen until "Cuba Lagi" — see pick() below for the matching un-mark. */
+    if(ok)qEl.classList.add('locked');
     /* mark ONLY the child's own choice */
     const mark=(sel)=>{if(sel)sel.classList.add(ok?'okmark':'badmark');};
     if(sec.type==='mcq'||sec.type==='kenal'||sec.type==='situasi'||sec.type==='tf'){
